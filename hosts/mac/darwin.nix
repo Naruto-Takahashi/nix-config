@@ -112,7 +112,13 @@
   programs.zsh.enable = true;
 
   # Tailscale クライアントデーモン (LaunchDaemon として自動起動・常駐化)
+  # 以前の接続ステート (/var/db/tailscale) を読み込み、同じ Tailscale IP を維持する
   services.tailscale.enable = true;
+  launchd.daemons.tailscaled.serviceConfig.ProgramArguments = pkgs.lib.mkForce [
+    "/bin/sh"
+    "-c"
+    "/bin/wait4path /nix/store && exec ${pkgs.tailscale}/bin/tailscaled --statedir=/var/db/tailscale"
+  ];
 
   # sudo の認証に Touch ID を有効化 (macOS 標準の pam_tid.so を sudo_local 経由で使用)
   security.pam.services.sudo_local.touchIdAuth = true;
