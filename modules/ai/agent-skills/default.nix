@@ -41,6 +41,8 @@ let
   localSkills = {
     # デスクトップペット「もちペット」の開発・拡張の知見と手順 (Naruto-Takahashi/mochi-pet、プライベート)
     mochi-pet = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/mochi-pet/skills/mochi-pet";
+    # 学術スライド (輪講・学会・審査会) を DADS Wine で作る手順と判断基準 (Naruto-Takahashi/academic-slides、ローカルのみ)
+    academic-slides = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/academic-slides/skills/academic-slides";
   };
 
   deployLocalSkill = name: path: {
