@@ -20,6 +20,7 @@ let
   anthropicsSkillsSrc = skillSources.anthropic-skills;
   vercelAgentSkillsSrc = skillSources.vercel-agent-skills;
   mattpocockSkillsSrc = skillSources.mattpocock-skills;
+  imozuruSkillsSrc = skillSources.imozuru-skills;
 
   orcaChatSkillsDir =
     if pkgs.stdenv.hostPlatform.isDarwin then
@@ -75,6 +76,11 @@ let
     ]
   );
 
+  # 注意: 問いが検索語として外部の検索サービスに送られるため、機密性のある調べ物には使わない。
+  researchSkillsFiles = lib.mkIf cfg.enableResearchSkills (
+    deploySkill "imozuru" "${imozuruSkillsSrc}/skills/imozuru"
+  );
+
   workflowSkillsFiles = lib.mkIf cfg.enableWorkflowSkills (
     lib.mkMerge [
       (deploySkill "grill-me" "${mattpocockSkillsSrc}/skills/productivity/grill-me")
@@ -107,6 +113,12 @@ in
       description = "コードベース設計・アーキテクチャ改善スキル (improve-codebase-architecture / codebase-design) を配置するかどうか。";
     };
 
+    enableResearchSkills = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "リサーチスキル (imozuru: 引用をたどって一次情報まで調べる) を配置するかどうか。";
+    };
+
     enableLocalSkills = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -126,6 +138,7 @@ in
       frontendSkillsFiles
       architectureSkillsFiles
       workflowSkillsFiles
+      researchSkillsFiles
       localSkillsFiles
     ];
   };

@@ -56,6 +56,22 @@
         "type": "github"
       }
     },
+    "imozuru-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795666502,
+        "narHash": "sha256-Bb6jSbA8EJ1UKbxdvlvFo9tnL+H6wE9XSmzjrinse70=",
+        "owner": "MaryCache",
+        "repo": "imozuru",
+        "rev": "d33a9d8b261293b6051ec74f135f6b726d58b1be",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MaryCache",
+        "repo": "imozuru",
+        "type": "github"
+      }
+    },
     "kanagawa-dragon-yazi": {
       "flake": false,
       "locked": {
@@ -129,6 +145,7 @@
         "anthropic-skills": "anthropic-skills",
         "darwin": "darwin",
         "home-manager": "home-manager",
+        "imozuru-skills": "imozuru-skills",
         "kanagawa-dragon-yazi": "kanagawa-dragon-yazi",
         "mattpocock-skills": "mattpocock-skills",
         "nix-index-database": "nix-index-database",
