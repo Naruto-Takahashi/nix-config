@@ -36,6 +36,11 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
+    # 一次情報までたどるリサーチスキル (MIT)
+    imozuru-skills = {
+      url = "github:MaryCache/imozuru";
+      flake = false;
+    };
 
     # Pre-built nix-index データベース (command-not-found / comma 高速化)
     nix-index-database = {
@@ -69,6 +74,7 @@
             anthropic-skills
             vercel-agent-skills
             mattpocock-skills
+            imozuru-skills
             ;
         };
       };
