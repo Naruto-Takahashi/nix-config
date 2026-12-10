@@ -1,0 +1,26 @@
+# docs-site-design の配色 (ライト) を D2 のクラスにしたもの。
+# 使い方: 図の d2 ファイルの先頭で `...@style` と書いて取り込み、各箱に `class: blue` のように付ける。
+# 配色の差し替え: 下の vars.p の値 (面 f / 縁 s / 文字 ink など) を書き換えるだけでよい。クラスの定義は触らない。
+# 色の意味は固定しない。文書ごとに「この色=この役割」を決めて、図の凡例か本文で示す (決めないなら gray だけで描く)。
+vars: {
+  d2-config: { pad: 32 }
+  p: {
+    ink: "#2b3138"; muted: "#6b7480"; line: "#7d8793"; rule: "#c4c8cd"; soft: "#f5f6f8"
+    blue-f: "#ebf0f5";   blue-s: "#7d95b0"      # スレート
+    green-f: "#ecf1ed";  green-s: "#8aa392"     # セージ
+    purple-f: "#f0eef4"; purple-s: "#9a92b2"    # モーヴ
+    red-f: "#f6edea";    red-s: "#b98578"       # クレイ
+    orange-f: "#f6f0e3"; orange-s: "#bb9a62"    # サンド
+  }
+}
+classes: {
+  blue:   { style: { fill: ${p.blue-f};   stroke: ${p.blue-s};   border-radius: 3; font-color: ${p.ink}; font-size: 16; bold: false; stroke-width: 1 } }
+  green:  { style: { fill: ${p.green-f};  stroke: ${p.green-s};  border-radius: 3; font-color: ${p.ink}; font-size: 16; bold: false; stroke-width: 1 } }
+  purple: { style: { fill: ${p.purple-f}; stroke: ${p.purple-s}; border-radius: 3; font-color: ${p.ink}; font-size: 16; bold: false; stroke-width: 1 } }
+  red:    { style: { fill: ${p.red-f};    stroke: ${p.red-s};    border-radius: 3; font-color: ${p.ink}; font-size: 16; bold: false; stroke-width: 1 } }
+  orange: { style: { fill: ${p.orange-f}; stroke: ${p.orange-s}; border-radius: 3; font-color: ${p.ink}; font-size: 16; bold: false; stroke-width: 1 } }
+  gray:   { style: { fill: ${p.soft};     stroke: ${p.rule};     border-radius: 3; font-color: ${p.ink}; font-size: 16; bold: false; stroke-width: 1 } }
+  scope:  { style: { fill: transparent; stroke: ${p.rule}; stroke-dash: 5; stroke-width: 1; border-radius: 0; font-color: ${p.muted}; font-size: 14; bold: false } }
+  edge:   { style: { stroke: ${p.line}; stroke-width: 1; font-color: ${p.muted}; font-size: 14; italic: false } }
+  fail:   { style: { stroke: ${p.red-s}; stroke-width: 1; stroke-dash: 4; font-color: ${p.red-s}; font-size: 14; italic: false } }
+}

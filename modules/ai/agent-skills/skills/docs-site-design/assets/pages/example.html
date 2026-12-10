@@ -1,0 +1,43 @@
+<section data-page="example">
+  <h1>ページの例</h1>
+  <p class="lead">部品の見本。ページを書くときは、これを複製して中身を差し替える。見出し(h2)が3つ以上あると、目次ブロックと黒い番号が、自動で付く。</p>
+  <p class="src">根拠:docs/xxx.md、path/to/code.py(確認日:2026-01-01)。</p>
+
+  <h2>図と文章</h2>
+  <div class="panel svgwrap">
+  <svg viewBox="0 0 860 220" width="860" role="img" aria-labelledby="ex-t">
+    <title id="ex-t">利用者からサービスを通って処理側へつながる例</title>
+    <rect class="box b-g" x="0" y="60" width="200" height="90" rx="12"/><text class="t t-h" x="100" y="100" text-anchor="middle">利用者</text><text class="t-s" x="100" y="124" text-anchor="middle">外部の役割に緑</text>
+    <rect class="box b-b" x="330" y="60" width="200" height="90" rx="12"/><text class="t t-h" x="430" y="100" text-anchor="middle">サービス</text><text class="t-s" x="430" y="124" text-anchor="middle">主役の役割に青</text>
+    <rect class="box b-q" x="330" y="170" width="200" height="40" rx="12"/><text class="t" x="430" y="196" text-anchor="middle">判断は灰の四角</text>
+    <path class="edge" d="M200 105 H330" marker-end="url(#ar)"/><text class="edge-l" x="265" y="95" text-anchor="middle">mTLS</text>
+    <path class="edge" d="M530 105 H690" marker-end="url(#ar)"/>
+    <rect class="box b-b" x="690" y="60" width="170" height="90" rx="12"/><text class="t t-h" x="775" y="100" text-anchor="middle">処理側</text><text class="t-s" x="775" y="124" text-anchor="middle">色の意味は凡例で決める</text>
+  </svg>
+  </div>
+  <ul class="pts">
+    <li>太字は<b>灰のマーカー</b>になる。黄色は、本当に目立たせたい所だけに<mark>mark要素</mark>で付ける。</li>
+    <li>コードや名前は <code>code</code> で。</li>
+  </ul>
+
+  <h2>手順と流れ</h2>
+  <ol class="seq">
+    <li><b>手順の項目名</b>1文で、何をするか。<small>なぜそうするか(任意)。</small></li>
+    <li><b>次の手順</b>手順の番号は「1 2 3」の控えめな数字。「01」は目次と大見出しだけ。</li>
+  </ol>
+  <div class="flow">
+    <div class="node"><b>箱A</b>薄い灰の面だけ。色は塗らない</div><div class="arr">→</div>
+    <div class="node"><b>箱B</b>流れは5つまで。1行に収める</div>
+  </div>
+  <h3>小見出しは黒い縦線</h3>
+  <div class="callout">注意書きは、縦線なしの薄い灰の面。</div>
+  <div class="callout orange">未確認・提案は、薄い橙の面。</div>
+  <div class="callout red">失敗や危険は、薄い赤の面。</div>
+
+  <h2>表</h2>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>項目</th><th>値</th><th>意味</th></tr>
+    <tr><td class="m">--OPTION</td><td>既定</td><td>外枠なし、罫線だけ。</td></tr>
+    <tr><td class="m">--OTHER</td><td>なし</td><td>行の間は余白を広めに。</td></tr>
+  </table></div>
+</section>

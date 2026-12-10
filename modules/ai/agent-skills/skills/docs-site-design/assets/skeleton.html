@@ -1,0 +1,108 @@
+<title>サイト名 図表集</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/*CSS*/
+</style>
+
+<!-- 図の矢印。SVG は path に marker-end="url(#ar)" を付けて使う。失敗の線は #ar-r -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+  <marker id="ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red-s)"/></marker>
+</defs></svg>
+
+<header class="hdr"><div class="hdr-in">
+  <button id="menu" aria-expanded="false" aria-controls="side">メニュー</button>
+  <a class="brand" href="#top">サイト名<small>図表集</small></a><span class="sp"></span><span class="where" id="where"></span>
+</div></header>
+
+<div class="shell">
+  <nav class="side" aria-label="ページ一覧" id="side"></nav>
+  <main id="main">
+
+<section data-page="top">
+  <h1>図表集</h1>
+  <p class="lead">このサイトで何が分かるか、1〜2文で。</p>
+  <div id="cards"></div>
+</section>
+
+<!--PAGES-->
+
+  </main>
+</div>
+<button id="totop" type="button" aria-label="ページの先頭へ戻る" title="先頭へ">↑</button>
+
+<script>
+(function(){
+  /* ===== 設定: ページと分類。g=大分類、s=小分類(任意。連続するページを同じ小分類にする)。順番がそのまま前後リンクの順 ===== */
+  var GROUPS=[{k:'view',n:'外観',d:'全体像。実装を知らなくても分かる粒度。'},{k:'impl',n:'実装',d:'コードを読んで描いた内部。開発者向け。'}];
+  var PAGES=[
+    {id:'top',t:'目次',g:'top'},
+    {id:'example',t:'ページの例',g:'view',s:'全体',d:'部品の見本。'}
+  ];
+  /* ===== ここから下は共通 ===== */
+  var byId={};PAGES.forEach(function(p,i){p.i=i;byId[p.id]=p});
+  var has=function(id){return !!document.querySelector('section[data-page="'+id+'"]')};
+
+  // 左メニュー: 大分類(太字+下線)> 小分類(灰の文字、リンクではない)> ページ
+  var h='<div class="grp top-link"><a href="#top" data-id="top">目次</a></div>';
+  GROUPS.forEach(function(g){
+    h+='<div class="grp"><h3>'+g.n+'</h3>';var ps='';
+    PAGES.filter(function(p){return p.g===g.k}).forEach(function(p){
+      if(p.s&&p.s!==ps){ps=p.s;h+='<div class="sub">'+p.s+'</div>'}
+      h+='<a href="#'+p.id+'" data-id="'+p.id+'">'+p.t+'</a>';
+    });h+='</div>';
+  });
+  document.getElementById('side').innerHTML=h;
+
+  // 目次ページのカード
+  var c='';GROUPS.forEach(function(g){
+    c+='<h2>'+g.n+'</h2><p class="note">'+g.d+'</p><div class="cards">';var qs='';
+    PAGES.filter(function(p){return p.g===g.k}).forEach(function(p){
+      if(p.s&&p.s!==qs){qs=p.s;c+='<p class="subh">'+p.s+'</p>'}
+      c+='<a class="card" href="#'+p.id+'"><b>'+p.t+'</b><span>'+p.d+'</span></a>';
+    });c+='</div>';
+  });
+  document.getElementById('cards').innerHTML=c;
+
+  function scrollTo_(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+  function route(){
+    var id=(location.hash||'#top').slice(1);if(!byId[id]||!has(id))id='top';
+    document.querySelectorAll('section[data-page]').forEach(function(s){s.classList.toggle('on',s.getAttribute('data-page')===id)});
+    document.querySelectorAll('#side a').forEach(function(a){if(a.getAttribute('data-id')===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    var sec=document.querySelector('section[data-page="'+id+'"]');
+    ['.pn','.ptoc'].forEach(function(q){var o=sec.querySelector(q);if(o)o.remove()});
+    var hs=sec.querySelectorAll('h2');
+
+    if(id!=='top'){
+      // パンくず(家のアイコン › 分類 › ページ名)
+      var cr=sec.querySelector('.crumb');
+      if(!cr){cr=document.createElement('p');cr.className='crumb';sec.insertBefore(cr,sec.firstChild)}
+      var gg=GROUPS.filter(function(x){return x.k===byId[id].g})[0];
+      cr.innerHTML='<a href="#top" class="home" aria-label="目次"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M3.5 6.8V13.5h3.2V9.5h2.6v4h3.2V6.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>目次</a><i>›</i><span>'+gg.n+'</span><i>›</i><span class="cur">'+byId[id].t+'</span>';
+      // 前後のページ(小さく、箱なし)
+      var pv=PAGES[byId[id].i-1],nx=PAGES[byId[id].i+1],q='';
+      if(pv&&pv.id!=='top'&&has(pv.id))q+='<a href="#'+pv.id+'"><small>← 前のページ</small><b>'+pv.t+'</b></a>';
+      if(nx&&has(nx.id))q+='<a class="nx" href="#'+nx.id+'"><small>次のページ →</small><b>'+nx.t+'</b></a>';
+      var d=document.createElement('div');d.className='pn';d.innerHTML=q;sec.appendChild(d);
+    }
+    // 見出しが3つ以上のページだけ: 番号つき目次ブロック + 大見出しに黒い番号
+    var numbered=hs.length>=3&&id!=='top';sec.classList.toggle('numbered',numbered);
+    hs.forEach(function(x,k){x.id='h-'+id+'-'+k;if(numbered&&!x.querySelector('.ht'))x.innerHTML='<span class="ht">'+x.innerHTML+'</span>'});
+    if(numbered){
+      var pt=document.createElement('nav');pt.className='ptoc';pt.setAttribute('aria-label','このページの目次');
+      var t='<p>目次</p><ol>';hs.forEach(function(x){t+='<li><a href="#" data-to="'+x.id+'">'+x.textContent+'</a></li>'});
+      pt.innerHTML=t+'</ol>';hs[0].parentNode.insertBefore(pt,hs[0]);
+    }
+    document.getElementById('where').textContent=byId[id].t;
+    document.getElementById('side').classList.remove('open');document.getElementById('menu').setAttribute('aria-expanded','false');
+    window.scrollTo(0,0);
+  }
+  document.getElementById('main').addEventListener('click',function(e){var a=e.target.closest('.ptoc a[data-to]');if(!a)return;e.preventDefault();scrollTo_(a.getAttribute('data-to'))});
+  document.getElementById('menu').addEventListener('click',function(){var n=document.getElementById('side');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false')});
+  var b=document.getElementById('totop');
+  addEventListener('scroll',function(){b.classList.toggle('show',scrollY>500)},{passive:true});
+  b.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+  addEventListener('hashchange',route);route();
+})();
+</script>

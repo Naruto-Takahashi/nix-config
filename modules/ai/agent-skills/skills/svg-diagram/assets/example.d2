@@ -1,0 +1,17 @@
+# 見本: リクエストの流れ。複製して書き換える。
+...@style
+direction: right
+
+client: クライアント { class: green }
+prod: 本番環境 {
+  class: scope
+  label.near: top-left
+  gw: API ゲートウェイ { class: blue }
+  worker: ワーカー { class: blue }
+  db: データベース { shape: cylinder; class: purple }
+  dlq: 再試行キュー { class: red }
+}
+client -> prod.gw: HTTPS { class: edge }
+prod.gw -> prod.worker: job { class: edge }
+prod.worker -> prod.db: 書き込み { class: edge }
+prod.worker -> prod.dlq: 失敗 { class: fail }
