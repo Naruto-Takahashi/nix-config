@@ -84,6 +84,7 @@ let
   workflowSkillsFiles = lib.mkIf cfg.enableWorkflowSkills (
     lib.mkMerge [
       (deploySkill "grill-me" "${mattpocockSkillsSrc}/skills/productivity/grill-me")
+      (deploySkill "grilling" "${mattpocockSkillsSrc}/skills/productivity/grilling")
       (deploySkill "diagnosing-bugs" "${mattpocockSkillsSrc}/skills/engineering/diagnosing-bugs")
       (deploySkill "skill-creator" "${anthropicsSkillsSrc}/skills/skill-creator")
       (deploySkill "xlsx" "${anthropicsSkillsSrc}/skills/xlsx")
@@ -128,7 +129,7 @@ in
     enableWorkflowSkills = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "開発ワークフロー・データ解析スキル (grill-me, diagnosing-bugs, skill-creator, xlsx, pdf) を配置するかどうか。";
+      description = "開発ワークフロー・データ解析スキル (grill-me, grilling, diagnosing-bugs, skill-creator, xlsx, pdf) を配置するかどうか。";
     };
   };
 
