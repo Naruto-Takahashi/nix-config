@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" font-family="'Noto Sans JP','Hiragino Sans',sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">図のタイトル(1文で結論)</title>
+  <desc id="d">図を見られない人向けの説明(80字を目安に、何がどうなっているか)。</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4d4d4d"/></marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0017c1"/></marker>
+  </defs>
+  <!-- 表示幅 = viewBox 幅 (720) で作る。文字は 16px 以上 (DADS) -->
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#1a1a1a">結論を言い切る見出し(1行)</text>
+  <!-- 通常の箱: 白地+濃い灰の枠 / 要点の箱: key の塗り+白字+枠も key。強調は1つだけ -->
+  <rect x="40"  y="104" width="180" height="96" rx="8" fill="#fff" stroke="#4d4d4d" stroke-width="2"/>
+  <text x="130" y="144" font-size="20" font-weight="700" fill="#1a1a1a" text-anchor="middle">ステップ 1</text>
+  <text x="130" y="174" font-size="16" fill="#4d4d4d" text-anchor="middle">補足(1行)</text>
+  <line x1="224" y1="152" x2="264" y2="152" stroke="#4d4d4d" stroke-width="2.5" marker-end="url(#ah)"/>
+  <rect x="270" y="104" width="180" height="96" rx="8" fill="#0017c1" stroke="#0017c1" stroke-width="2"/>
+  <text x="360" y="144" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">ステップ 2</text>
+  <text x="360" y="174" font-size="16" fill="#ffffff" text-anchor="middle">ここが要点</text>
+  <line x1="454" y1="152" x2="494" y2="152" stroke="#0017c1" stroke-width="2.5" marker-end="url(#ak)"/>
+  <rect x="500" y="104" width="180" height="96" rx="8" fill="#fff" stroke="#4d4d4d" stroke-width="2"/>
+  <text x="590" y="144" font-size="20" font-weight="700" fill="#1a1a1a" text-anchor="middle">ステップ 3</text>
+  <text x="590" y="174" font-size="16" fill="#4d4d4d" text-anchor="middle">補足(1行)</text>
+  <!-- 注記: 色だけに頼らず、強調箇所に言葉も添える。凡例にしない -->
+  <text x="360" y="244" font-size="16" fill="#0017c1" text-anchor="middle" font-weight="700">▲ 注目する箇所の説明を直接ここに書く</text>
+</svg>

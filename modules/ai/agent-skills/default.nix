@@ -48,6 +48,8 @@ let
     docs-site-design = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/nix-config/modules/ai/agent-skills/skills/docs-site-design";
     # 技術記事・学術スライド向けの SVG の図 (D2 + docs-site-design の配色)。実体はこのリポジトリの skills/ 以下
     svg-diagram = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/nix-config/modules/ai/agent-skills/skills/svg-diagram";
+    # デジタル庁デザインシステム (DADS) の知見で作る、一目で分かる図 (強調1色・直接ラベル・コントラスト検査つき)
+    dads-figure = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/nix-config/modules/ai/agent-skills/skills/dads-figure";
   };
 
   deployLocalSkill = name: path: {

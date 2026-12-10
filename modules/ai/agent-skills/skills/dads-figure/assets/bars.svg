@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" font-family="'Noto Sans JP','Hiragino Sans',sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">B は A の 1/4 で済む</title>
+  <desc id="d">A は 80、B は 20。B の値は A の4分の1。</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#1a1a1a">B は A の 1/4 で済む</text>
+  <!-- 比べる対象は同じ高さ・同じ起点。値は棒の端に直接書く。強調1色、他はグレー -->
+  <text x="40" y="130" font-size="20" font-weight="700" fill="#4d4d4d">A</text>
+  <rect x="80" y="104" width="480" height="40" fill="#767676"/>
+  <text x="572" y="133" font-size="20" font-weight="700" fill="#1a1a1a">80</text>
+  <text x="40" y="200" font-size="20" font-weight="700" fill="#0017c1">B</text>
+  <rect x="80" y="174" width="120" height="40" fill="#0017c1"/>
+  <text x="212" y="203" font-size="20" font-weight="700" fill="#0017c1">20</text>
+  <line x1="80" y1="88" x2="80" y2="230" stroke="#949494" stroke-width="2"/>
+  <text x="80" y="262" font-size="16" fill="#4d4d4d">単位や条件はここに1行で</text>
+</svg>

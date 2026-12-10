@@ -11,7 +11,11 @@
 | :--- | :--- | :--- |
 | 上流 (flake input) | find-skills / frontend-design / web-design-guidelines / codebase-design / improve-codebase-architecture / imozuru / grill-me / grilling / diagnosing-bugs / skill-creator / xlsx / pdf | `flake.lock` で固定 |
 | 自作 (他リポジトリ) | mochi-pet / academic-slides | `~/ghq/github.com/Naruto-Takahashi/` 以下 |
-| 自作 (このリポジトリ) | [docs-site-design](skills/docs-site-design/SKILL.md) / [svg-diagram](skills/svg-diagram/SKILL.md) | `skills/` 以下 |
+| 自作 (このリポジトリ) | [docs-site-design](skills/docs-site-design/SKILL.md) / [svg-diagram](skills/svg-diagram/SKILL.md) / [dads-figure](skills/dads-figure/SKILL.md) | `skills/` 以下 |
+
+## dads-figure
+
+デジタル庁デザインシステム (DADS) のコントラスト・色覚多様性・文字・余白・角の規則を、図づくりの手順に落としたスキル。強調1色・直接ラベル・装飾なしで「一目で分かる」図を、手書き SVG のテンプレート (`assets/`) から作る。`scripts/contrast.py` で色の比を、`scripts/render.sh` で PNG 化を行う。根拠は `references/dads-rules.md`。`svg-diagram` (D2) とは独立で、ボックスが多く自動配置したい図だけ D2 に任せる。
 
 ## svg-diagram
 

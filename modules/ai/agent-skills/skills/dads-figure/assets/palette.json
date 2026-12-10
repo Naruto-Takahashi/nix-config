@@ -1,0 +1,29 @@
+{
+  "_doc": "DADS のトークンから図に必要な分だけ抜いたパレット。key を差し替えれば別の色になる (DADS Wine は key=#85023E)。",
+  "rules": {
+    "テキスト": {"min": 4.5, "roles": ["ink", "sub", "muted", "key", "warn", "ok"]},
+    "非テキスト": {"min": 3.0, "roles": ["line", "key", "warn", "ok", "hatch"]}
+  },
+  "themes": {
+    "light": {
+      "bg": "#ffffff",
+      "colors": {
+        "ink": "#1a1a1a", "sub": "#4d4d4d", "muted": "#767676",
+        "line": "#949494", "hatch": "#767676", "grid": "#e6e6e6", "surface": "#f2f2f2",
+        "key": "#0017c1", "key-tint": "#d9e6ff",
+        "warn": "#ac3e00", "ok": "#197a4b"
+      },
+      "pairs": [["key", "key-tint"], ["ink", "key-tint"], ["ink", "surface"], ["sub", "surface"]]
+    },
+    "dark": {
+      "bg": "#1a1a1a",
+      "colors": {
+        "ink": "#f2f2f2", "sub": "#cccccc", "muted": "#b3b3b3",
+        "line": "#949494", "hatch": "#999999", "grid": "#333333", "surface": "#262626",
+        "key": "#9db7f9", "key-tint": "#00118f",
+        "warn": "#ffa66d", "ok": "#71c598"
+      },
+      "pairs": [["ink", "key-tint"], ["key", "surface"], ["ink", "surface"]]
+    }
+  }
+}
