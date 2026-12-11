@@ -108,8 +108,9 @@ in
       OBSIDIAN_VAULT_PATH = cfg.vaultPath;
     };
 
-    # Claude Code と Antigravity CLI 両方のグローバル指示に最小ポインタを注入
+    # Claude Code, Codex CLI, Antigravity CLI 各々のグローバル指示に最小ポインタを注入
     programs.claudeCode.extraInstructions = [ obsidianBrainInstructions ];
+    programs.codexCli.extraInstructions = [ obsidianBrainInstructions ];
     programs.antigravityCli.extraInstructions = [ obsidianBrainInstructions ];
 
     # Vault 自体が持つ .agents/skills/obsidian-brain/SKILL.md を

@@ -60,7 +60,6 @@
       inherit pkgs;
       inherit (config.platform.wsl) windowsHome;
     })
-    codex
     wsl-open # Windowsの規定のアプリでファイルを開くためのコマンド
     sshfs # SSH経由でリモートホストのファイルシステムをマウントするためのツール (raspi-* エイリアスが使用)
     cava
