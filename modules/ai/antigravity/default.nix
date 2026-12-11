@@ -8,7 +8,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 
@@ -36,10 +35,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [
-      pkgs.antigravity-cli # バイナリ名は agy
-    ];
-
     home.file.".gemini/GEMINI.md".text = lib.concatStringsSep "\n\n" (
       [
         (builtins.readFile ./GEMINI.md)

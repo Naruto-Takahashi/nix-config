@@ -42,9 +42,10 @@
       "rdrkr/tap"
       "dimentium/autoraise"
     ];
-    # WM 周り (インフラ) だけを cask で管理する。aerospace は CLI が /opt/homebrew/bin に入り、
+    # WM 周りと Codex CLI を cask で管理する。aerospace は CLI が /opt/homebrew/bin に入り、
     # アクセシビリティ権限も /Applications 固定のパスで安定する。
     casks = [
+      "codex" # Codex CLI (更新は brew upgrade --cask codex)
       "karabiner-elements" # キーボードリマップ (設定は modules/input/karabiner から配置)
       "aerospace" # タイリングウィンドウマネージャ
       "aerospacebar" # AeroSpaceのワークスペースをメニューバーに表示 (rdrkr/tap。設定は手動，modules/wm/aerospace/README.md参照)

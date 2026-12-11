@@ -8,7 +8,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 
@@ -32,8 +31,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ pkgs.codex ];
-
     home.file.".codex/AGENTS.md".text = lib.concatStringsSep "\n\n" (
       [
         (builtins.readFile ./AGENTS.md)

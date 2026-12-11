@@ -7,7 +7,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 
@@ -31,8 +30,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ pkgs.claude-code ];
-
     home.file.".claude/CLAUDE.md".text = lib.concatStringsSep "\n\n" (
       [
         (builtins.readFile ./CLAUDE.md)

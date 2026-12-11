@@ -26,5 +26,5 @@
 
 ## 補足
 
-- アプリは Homebrew cask で宣言する (WM 周りと小さなユーティリティだけ)。それ以外は手動インストール。手動で入れるアプリの一覧は `darwin.nix` のコメントにある。
+- WM 周りと小さなユーティリティ、Codex CLI は Homebrew cask で宣言する。Codex の更新は `brew update && brew upgrade --cask codex` で行う。Claude Code と Antigravity CLI は各自のインストーラーで導入する。
 - Mac mini 固有の設定は無い。MacBook と同じ構成を適用する。
