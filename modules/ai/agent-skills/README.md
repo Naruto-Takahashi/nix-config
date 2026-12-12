@@ -15,7 +15,7 @@
 
 ## huashu-motion
 
-プロダクトのローンチ動画を、エージェントが HTML + GSAP で書いて MP4 に書き出すスキル (MIT、`alchaincyf/huashu-motion`)。有料の動画生成 API は使わず、サブスクの Claude Code / Codex の範囲で動く。`bin/om` が repo 直下の `cli/` を使うため、スキルだけでなく repo ごと flake input (`huashu-motion-skills`) として取り込む。書き出しには Node 22+・Chrome・FFmpeg が要る。FFmpeg は `enableVideoSkills` と一緒に `home.packages` で入れる。Chrome はこのリポジトリでは未管理なので、別途入れる。無効化は `programs.agentSkills.enableVideoSkills = false`。
+プロダクトのローンチ動画を、エージェントが HTML + GSAP で書いて MP4 に書き出すスキル (MIT、`alchaincyf/huashu-motion`)。有料の動画生成 API は使わず、サブスクの Claude Code / Codex の範囲で動く。`bin/om` が repo 直下の `cli/` を使うため、スキルだけでなく repo ごと flake input (`huashu-motion-skills`) として取り込む。書き出しには Node 22+・Chrome・FFmpeg が要る。FFmpeg は `enableVideoSkills` と一緒に `home.packages` で入れる。ブラウザは、Mac では `OM_CHROME` (`home.sessionVariables`) で Vivaldi (Chromium 系) を指す。他のホストでは Chrome / Chromium を別途入れる。無効化は `programs.agentSkills.enableVideoSkills = false`。
 
 ## dads-figure
 
