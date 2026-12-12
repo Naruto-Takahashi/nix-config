@@ -42,9 +42,10 @@
       "rdrkr/tap"
       "dimentium/autoraise"
     ];
-    # WM 周りと Codex CLI を cask で管理する。aerospace は CLI が /opt/homebrew/bin に入り、
+    # WM 周りと Codex CLI、Brave を cask で管理する。aerospace は CLI が /opt/homebrew/bin に入り、
     # アクセシビリティ権限も /Applications 固定のパスで安定する。
     casks = [
+      "brave-browser" # huashu-motion の動画書き出し専用 (普段使いは Vivaldi。Vivaldi では書き出しが止まる)
       "codex" # Codex CLI (更新は brew upgrade --cask codex)
       "karabiner-elements" # キーボードリマップ (設定は modules/input/karabiner から配置)
       "aerospace" # タイリングウィンドウマネージャ

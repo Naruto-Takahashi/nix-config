@@ -89,7 +89,7 @@ let
   );
 
   # 注意: bin/om は ../../../cli/om.js を探すため、スキル単体ではなく repo ごと store に入る flake input を使う。
-  # 動画の書き出しには Node 22+・Chrome・FFmpeg が要る (FFmpeg は下の home.packages で入れる。ブラウザは Mac では OM_CHROME で Vivaldi を指す)。
+  # 動画の書き出しには Node 22+・Chrome・FFmpeg が要る (FFmpeg は下の home.packages で入れる。ブラウザ (Chrome / Chromium / Edge / Brave) は未管理。Mac では hosts/mac/darwin.nix の cask で Brave を入れる。Vivaldi は書き出しが止まるので使えない)。
   videoSkillsFiles = lib.mkIf cfg.enableVideoSkills (
     deploySkill "huashu-motion" "${huashuMotionSrc}/skills/huashu-motion"
   );
@@ -155,11 +155,6 @@ in
   config = lib.mkIf cfg.enable {
     # huashu-motion の書き出し (動画・音声の合成) に必要。
     home.packages = lib.mkIf cfg.enableVideoSkills [ pkgs.ffmpeg ];
-
-    # huashu-motion が使うブラウザ。Chrome を入れず、Chromium 系の Vivaldi で代用する (Mac のみ)。
-    home.sessionVariables = lib.mkIf (cfg.enableVideoSkills && pkgs.stdenv.hostPlatform.isDarwin) {
-      OM_CHROME = "/Applications/Vivaldi.app/Contents/MacOS/Vivaldi";
-    };
 
     home.file = lib.mkMerge [
       findSkillsFiles
