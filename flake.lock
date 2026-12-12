@@ -56,6 +56,22 @@
         "type": "github"
       }
     },
+    "huashu-motion-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796906044,
+        "narHash": "sha256-AzlgY59cEmCtgfZz5Jf36SAxXqPZy9MONHzpGCOymBk=",
+        "owner": "alchaincyf",
+        "repo": "huashu-motion",
+        "rev": "eae3d7ff7195b03eba2c386e9c5f163696abc28e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alchaincyf",
+        "repo": "huashu-motion",
+        "type": "github"
+      }
+    },
     "imozuru-skills": {
       "flake": false,
       "locked": {
@@ -145,6 +161,7 @@
         "anthropic-skills": "anthropic-skills",
         "darwin": "darwin",
         "home-manager": "home-manager",
+        "huashu-motion-skills": "huashu-motion-skills",
         "imozuru-skills": "imozuru-skills",
         "kanagawa-dragon-yazi": "kanagawa-dragon-yazi",
         "mattpocock-skills": "mattpocock-skills",

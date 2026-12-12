@@ -21,6 +21,7 @@ let
   vercelAgentSkillsSrc = skillSources.vercel-agent-skills;
   mattpocockSkillsSrc = skillSources.mattpocock-skills;
   imozuruSkillsSrc = skillSources.imozuru-skills;
+  huashuMotionSrc = skillSources.huashu-motion-skills;
 
   orcaChatSkillsDir =
     if pkgs.stdenv.hostPlatform.isDarwin then
@@ -87,6 +88,12 @@ let
     deploySkill "imozuru" "${imozuruSkillsSrc}/skills/imozuru"
   );
 
+  # 注意: bin/om は ../../../cli/om.js を探すため、スキル単体ではなく repo ごと store に入る flake input を使う。
+  # 動画の書き出しには Node 22+・Chrome・FFmpeg が要る (FFmpeg は下の home.packages で入れる。Chrome は未管理)。
+  videoSkillsFiles = lib.mkIf cfg.enableVideoSkills (
+    deploySkill "huashu-motion" "${huashuMotionSrc}/skills/huashu-motion"
+  );
+
   workflowSkillsFiles = lib.mkIf cfg.enableWorkflowSkills (
     lib.mkMerge [
       (deploySkill "grill-me" "${mattpocockSkillsSrc}/skills/productivity/grill-me")
@@ -126,6 +133,12 @@ in
       description = "リサーチスキル (imozuru: 引用をたどって一次情報まで調べる) を配置するかどうか。";
     };
 
+    enableVideoSkills = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "動画制作スキル (huashu-motion: プロダクトのローンチ動画を HTML で作る) を配置するかどうか。";
+    };
+
     enableLocalSkills = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -140,12 +153,16 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    # huashu-motion の書き出し (動画・音声の合成) に必要。
+    home.packages = lib.mkIf cfg.enableVideoSkills [ pkgs.ffmpeg ];
+
     home.file = lib.mkMerge [
       findSkillsFiles
       frontendSkillsFiles
       architectureSkillsFiles
       workflowSkillsFiles
       researchSkillsFiles
+      videoSkillsFiles
       localSkillsFiles
     ];
   };

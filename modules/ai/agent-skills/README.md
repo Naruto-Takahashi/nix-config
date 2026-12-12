@@ -9,9 +9,13 @@
 
 | 種類 | スキル | 実体 |
 | :--- | :--- | :--- |
-| 上流 (flake input) | find-skills / frontend-design / web-design-guidelines / codebase-design / improve-codebase-architecture / imozuru / grill-me / grilling / diagnosing-bugs / skill-creator / xlsx / pdf | `flake.lock` で固定 |
+| 上流 (flake input) | find-skills / frontend-design / web-design-guidelines / codebase-design / improve-codebase-architecture / imozuru / huashu-motion / grill-me / grilling / diagnosing-bugs / skill-creator / xlsx / pdf | `flake.lock` で固定 |
 | 自作 (他リポジトリ) | mochi-pet / academic-slides | `~/ghq/github.com/Naruto-Takahashi/` 以下 |
 | 自作 (このリポジトリ) | [docs-site-design](skills/docs-site-design/SKILL.md) / [svg-diagram](skills/svg-diagram/SKILL.md) / [dads-figure](skills/dads-figure/SKILL.md) | `skills/` 以下 |
+
+## huashu-motion
+
+プロダクトのローンチ動画を、エージェントが HTML + GSAP で書いて MP4 に書き出すスキル (MIT、`alchaincyf/huashu-motion`)。有料の動画生成 API は使わず、サブスクの Claude Code / Codex の範囲で動く。`bin/om` が repo 直下の `cli/` を使うため、スキルだけでなく repo ごと flake input (`huashu-motion-skills`) として取り込む。書き出しには Node 22+・Chrome・FFmpeg が要る。FFmpeg は `enableVideoSkills` と一緒に `home.packages` で入れる。Chrome はこのリポジトリでは未管理なので、別途入れる。無効化は `programs.agentSkills.enableVideoSkills = false`。
 
 ## dads-figure
 

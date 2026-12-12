@@ -41,6 +41,11 @@
       url = "github:MaryCache/imozuru";
       flake = false;
     };
+    # プロダクトのローンチ動画を HTML + GSAP で作るスキル (MIT)。bin/om が repo 直下の cli/ を使うので repo ごと取り込む
+    huashu-motion-skills = {
+      url = "github:alchaincyf/huashu-motion";
+      flake = false;
+    };
 
     # Pre-built nix-index データベース (command-not-found / comma 高速化)
     nix-index-database = {
@@ -75,6 +80,7 @@
             vercel-agent-skills
             mattpocock-skills
             imozuru-skills
+            huashu-motion-skills
             ;
         };
       };
