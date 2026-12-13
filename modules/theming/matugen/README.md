@@ -190,9 +190,7 @@ WSL版の簡略版。YASB/komorebi/ロック画面などWindows固有部分を�
         - tealdeer-config.py / fzf-colors.sh もWSL版と同じ
      3. colors.lua を ~/.config/wezterm/matugen-colors.lua と
         ~/.cache/matugen/colors.lua へコピー
-     4. aerospace-launch-borders (modules/wm/aerospace/launch-borders.sh) を呼び、
-        AeroSpace(JankyBorders)の枠色(120度回転後のmacOSプリセット色 triad)を反映する
-     5. AppKit の NSColorSetUserAccentColor / NSColorSetUserHighlightColor を呼び、
+     4. AppKit の NSColorSetUserAccentColor / NSColorSetUserHighlightColor を呼び、
         macOS 本体のアクセントカラー (Mission Control 選択枠・Finder サイドバー等) も
         同じ 120度回転後の macOS プリセット色へ即時反映する
 ```
@@ -201,15 +199,10 @@ WSL版の簡略版。YASB/komorebi/ロック画面などWindows固有部分を�
   - `ctrl-cmd-w` (または Raycast の "Change Wallpaper" コマンド) → `raycast-wallpaper-picker`
     が起動し、`~/Pictures/Wallpapers` のサムネイルグリッドをフロート表示する。
     選択すると壁紙変更 (`osascript` で System Events に設定) → `matugen-apply` が
-    即座に走り、システムおよび全ターミナル・エディタ・枠線へテーマが同期反映される。
+    即座に走り、システムおよび全ターミナル・エディタへテーマが同期反映される。
 - `home-manager switch` (`darwin-rebuild switch`) のたびに、`home.activation`
   フックがその時点の壁紙で自動的に一度 `matugen-apply` を実行する
   (初回・Automation許可待ちなどで失敗してもビルド自体は止めない)。
-- AeroSpaceの枠色 (`launch-borders.sh`) は **`borders` を都度 `pkill` して
-  再起動しない**。`borders` は起動中に同じコマンドを再実行するとIPC経由で
-  設定を生きたまま更新する仕様のため、`pkill`すると次のインスタンスが
-  上がるまでの一瞬、枠ハイライトが消える。`pgrep -x borders` で起動有無を
-  判定し、起動中ならそのまま同じコマンドを再実行するだけにしている。
 - macOSの `sed` (BSD sed) は `\s` などGNU拡張の正規表現クラスを解釈できず、
   `render-template.sh` の色抽出が黙って失敗する(プレースホルダが残ったまま
   になる)不具合があったため、共通ライブラリ側を `[[:space:]]` (POSIX標準)に
@@ -299,9 +292,8 @@ commit された配色) は、壁紙を変えるたびに手動で1ファイル�
 フォールバックではなく**レンダリング元テンプレート**そのものなので対象外
 (生の色コードが混入していないかだけ `bake_yazi_template` が検査する)。
 
-Hyprland側 (`modules/wm/hyprland/`) のwaybar/hyprlockフォールバックと、
-Mac側 (`modules/wm/aerospace/launch-borders.sh` のAeroSpace枠色フォールバック)
-は、このスクリプトの対象に**まだ入っていない** (WSLとは別ホスト・別壁紙のため、
+Hyprland側 (`modules/wm/hyprland/`) のwaybar/hyprlockフォールバックは、
+このスクリプトの対象に**まだ入っていない** (WSLとは別ホスト・別壁紙のため、
 そのホスト上で実行して確認する必要がある)。
 
 ### 3経路の違いまとめ
@@ -313,7 +305,7 @@ Mac側 (`modules/wm/aerospace/launch-borders.sh` のAeroSpace枠色フォール�
 | 色相回転・プレースホルダ後処理 (yazi/lazygit) | `modules/theming/matugen/lib/` (共通) | `modules/theming/matugen/lib/` (共通) | `modules/theming/matugen/lib/` (共通) |
 | starship 生成方式 | render-template.sh (共通テンプレート) | render-template.sh (共通テンプレート) | render-template.sh (共通テンプレート) |
 | 壁紙変更の入口 | YASBウィジェット / `ALT+W` (Vivaldiポップアップ) / `wallpaper-pick` (fzf) | `ctrl-cmd-w` (Raycastグリッドピッカー) | rofi (`wppicker.sh`) |
-| WM枠色の反映方式 | komorebi.json を sed → 同期 reload | `borders` へ同じコマンドを再実行 (IPCで生きたまま更新) | hyprland の post_hook |
+| WM枠色の反映方式 | komorebi.json を sed → 同期 reload | なし (枠線は廃止) | hyprland の post_hook |
 | 反映先が Windows | あり (/mnt/c へ配置 + sed) | なし | なし |
 
 新しいアプリを追従させたいときは、Material role の参照だけで足りるなら

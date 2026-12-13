@@ -38,7 +38,6 @@
     };
     taps = [
       "nikitabobko/tap"
-      "FelixKratz/formulae"
       "rdrkr/tap"
       "dimentium/autoraise"
     ];
@@ -59,7 +58,6 @@
     # Google Drive / Orca (同名の cask "orca" は plotly 用の別アプリなので使わないこと)。
     # 手順は docs/setup-mac.md の移行チェックリスト。
     brews = [
-      "borders" # アクティブウィンドウの枠線ハイライト用ツール
       "libomp" # LightGBM (PyPI wheel) が必要とする OpenMP ランタイム
     ];
   };

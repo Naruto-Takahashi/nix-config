@@ -14,19 +14,8 @@ default-root-container-orientation = 'auto'
 # キーボードによるフォーカス移動時のみマウスをウィンドウ中央へ追従 (lazy-center) させます．
 focus-follows-mouse.enabled = false
 
-# AeroSpace起動完了時にJankyBorders（アクティブウィンドウ枠線表示ツール）をバックグラウンド実行します．
-# 色はmatugenパレット(~/.cache/matugen/colors.lua)のaccent/mutedに追従します
-# (未生成時はWSL/NixOS側と同じ青ベースのフォールバック値を使います)．
-# 参考: modules/theming/matugen/mac/matugen-apply.sh, modules/wm/aerospace/launch-borders.sh
-after-startup-command = [
-  'exec-and-forget /Users/nalt/.local/bin/aerospace-launch-borders'
-]
-
-# フォーカス変更時にマウスカーソルを追従させ，枠線色を更新する (フローティング中は補色に切り替わる)．
-on-focus-changed = [
-  'move-mouse window-lazy-center',
-  'exec-and-forget /Users/nalt/.local/bin/aerospace-launch-borders'
-]
+# フォーカス変更時にマウスカーソルをウィンドウ中央へ追従させる．
+on-focus-changed = ['move-mouse window-lazy-center']
 
 # モニター間フォーカス変更時にマウスカーソルをモニター中央へ追従させる．
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
@@ -171,8 +160,8 @@ h = 'resize width -50'
 l = 'resize width +50'
 k = 'resize height +50'
 j = 'resize height -50'
-# フロート/タイリングの切り替え（枠線色もフロート時は補色に更新）
-f = ['layout floating tiling', 'exec-and-forget /Users/nalt/.local/bin/aerospace-launch-borders', 'mode main']
+# フロート/タイリングの切り替え
+f = ['layout floating tiling', 'mode main']
 # ウィンドウサイズの均等化
 b = ['balance-sizes', 'mode main']
 # 設定の再読み込み＋ゴースト枠解消＋開いている全窓へのルール遡及適用

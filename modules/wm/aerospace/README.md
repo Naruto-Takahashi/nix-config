@@ -51,7 +51,7 @@ AeroSpaceデフォルトの `service` モードと同じ考え方で，「たま
 | キー | 動作 |
 | :---: | :--- |
 | `H` / `J` / `K` / `L` | 幅 -50 / 高さ -50 / 高さ +50 / 幅 +50 でリサイズ (モードに留まり連続操作可) |
-| `F` | フローティング⇄タイリング切り替え (フロート中の枠線は補色に変わる) |
+| `F` | フローティング⇄タイリング切り替え |
 | `B` | ワークスペース内の全ウィンドウサイズを均等化 (`balance-sizes`) |
 | `C` | 設定再読み込み (`reload-config`) + ゴースト枠解消 + 開いている全窓へのルール遡及適用 |
 | `Esc` / `Enter` | 何もせずメインモードへ戻る |
@@ -96,20 +96,17 @@ AeroSpaceデフォルトの `service` モードと同じ考え方で，「たま
 
 ---
 
-## 配色連携 (Matugen) と枠線 (JankyBorders)
+## ギャップと枠線
 
-アクティブウィンドウの枠線ハイライトは Homebrew の `borders` (JankyBorders) が担当します．色は壁紙から抽出した [Matugen](../../theming/matugen/README.md) のパレット (`~/.cache/matugen/colors.lua` の `triad`/`complement`/`accent`) に自動追従します．非アクティブウィンドウの枠線 (`inactive_color`) は完全透明 (`0x00000000`) にしています（AeroSpaceが別ワークスペースのウィンドウを画面右下に1px残して退避させる仕様のため，非アクティブ枠線を描画すると画面右下に枠線の角が飛び出して見えるのを防ぐため）．
+アクティブウィンドウの枠線ハイライト (JankyBorders / `borders`) は廃止しました．AutoRaise (マウスホバーでの自動フォーカス切り替え) と併用すると，マウスを動かすだけでフォーカスが切り替わり，枠線が常に動いて目障りだったためです．
 
-- **フローティング中は枠線が補色 (`complement`) に変わります**．タイリング中は `triad` のままです．AeroSpaceにはレイアウト変更通知がないため，`on-focus-changed` とservice モードのフロート切替 (`Option + R` → `F`) から `aerospace-launch-borders` を都度呼び，フォーカス中ウィンドウの `%{window-layout}` が `floating` かどうかで色を切り替えます．
-- 起動スクリプトは [`launch-borders.sh`](launch-borders.sh)．**`borders` は起動中に同じコマンドを再実行するとIPC経由で設定を生きたまま更新する仕様**なので，`pkill`して再起動する必要はありません（`pkill`すると次のインスタンスが上がるまでの一瞬，枠ハイライトが消えるため意図的に避けています）．
-- matugenキャッシュが無い場合は，WSL/NixOS側と同じ青ベースのフォールバック配色を使います．
 - ギャップ (`[gaps]`) は `inner.horizontal/vertical = 10`，`outer.left/bottom/right = 8`，`outer.top = 4`．WSL側komorebiの値 (`default_container_padding=6` / `default_workspace_padding=1`) と揃える案も試しましたが，見た目の好みでMac独自の値に戻しています．
 
 ---
 
 ## 壁紙ピッカー
 
-`Option + W` (`ctrl-cmd-w`) で [`wallpaper-pick-popup.sh`](../../theming/matugen/mac/wallpaper-pick-popup.sh) が起動し，Raycast のサムネイルグリッド拡張機能（`raycast-wallpaper-picker`）が呼び出されます．選択すると即座に壁紙変更とMatugen配色反映（このAeroSpaceの枠線色を含む）が走ります．詳細は [matugen-palette.md](../../theming/matugen/README.md) を参照してください．
+`Option + W` (`ctrl-cmd-w`) で [`wallpaper-pick-popup.sh`](../../theming/matugen/mac/wallpaper-pick-popup.sh) が起動し，Raycast のサムネイルグリッド拡張機能（`raycast-wallpaper-picker`）が呼び出されます．選択すると即座に壁紙変更とMatugen配色反映が走ります．詳細は [matugen-palette.md](../../theming/matugen/README.md) を参照してください．
 
 ```toml
 on-window-detected = [
@@ -121,9 +118,9 @@ on-window-detected = [
 
 ## ログイン時の自動リカバリ (LaunchAgent)
 
-AeroSpace自身の `start-at-login = true` はmacOSのログインアイテムとして働きますが，**ログインセッションが完全に立ち上がる前に起動してしまうことがあります**．その場合，カスタム設定 (キーバインド・gaps・`on-window-detected`等) を読み込めずAeroSpaceの初期値 (ギャップ0・独自バインド無し) のまま起動してしまい，`after-startup-command` (borders起動) も取りこぼされます．
+AeroSpace自身の `start-at-login = true` はmacOSのログインアイテムとして働きますが，**ログインセッションが完全に立ち上がる前に起動してしまうことがあります**．その場合，カスタム設定 (キーバインド・gaps・`on-window-detected`等) を読み込めずAeroSpaceの初期値 (ギャップ0・独自バインド無し) のまま起動してしまいます．
 
-`after-startup-command` はAeroSpace自身の起動時に一度しか実行されず，`reload-config` では再実行されない仕様のため，取りこぼした場合は手動で気づいて直すしかありませんでした．これを防ぐため，ログイン20秒後に `aerospace reload-config` と `aerospace-launch-borders` の両方を確実に実行するLaunchAgent (`launchd.agents.aerospace-reload-config`) を登録しています．
+これを防ぐため，ログイン20秒後に `aerospace reload-config` を確実に実行するLaunchAgent (`launchd.agents.aerospace-reload-config`) を登録しています．
 
 `darwin-rebuild switch` の直後にすぐ変更を見たい場合（次回ログインを待たない場合）は，手動で以下を実行してください．
 
@@ -166,7 +163,6 @@ macOSにおけるマウスホバーによるウィンドウフォーカス追従
 | :--- | :--- |
 | `modules/wm/aerospace/default.nix` | LaunchAgentの定義とシンボリックリンク配線 |
 | `modules/wm/aerospace/aerospace.toml` | AeroSpace の設定ファイル本体 (キーマップ・レイアウト・gaps) |
-| `modules/wm/aerospace/launch-borders.sh` | JankyBordersの起動・matugen配色連携スクリプト |
 | `modules/wm/autoraise/default.nix` | AutoRaise の Home Manager 設定モジュール (設定リンク & defaults) |
 | `modules/wm/autoraise/config` | AutoRaise の設定ファイル本体 (ディレイ・除外アプリ等) |
 | `modules/theming/matugen/mac/wallpaper-pick-popup.sh` | Raycast 壁紙ピッカーの起動スクリプト |

@@ -30,7 +30,7 @@ cd nix-config
 
 3. **Homebrew のインストール**
    nix-darwin は Homebrew 本体を入れてくれず，`darwin.nix` に宣言した cask / brew
-   （AeroSpace, Hammerspoon, Stats, borders, libomp など）を入れるだけなので，事前にインストールしておきます．
+   （AeroSpace, Hammerspoon, Stats, libomp など）を入れるだけなので，事前にインストールしておきます．
    本体は Nix 管理にせず公式インストーラで入れる（sudo が必要）．
    ```bash
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -84,7 +84,7 @@ cd nix-config
    [matugen-palette.md](../modules/theming/matugen/README.md) を参照してください．
 
 9. **AeroSpace設定の再読み込み (通常は不要)**
-   ログイン20秒後にAeroSpaceの設定リロードとborders起動を自動で行うLaunchAgent
+   ログイン20秒後にAeroSpaceの設定リロードを自動で行うLaunchAgent
    (`modules/wm/aerospace/default.nix`) があるため，通常は何もしなくても
    次回ログイン時に最新設定が反映されます．`darwin-rebuild switch` 直後，
    ログアウトを待たずにすぐ反映を見たい場合だけ手動でリロードしてください
@@ -116,7 +116,7 @@ Nix で再現できないもの (認証情報・アプリ内データ・手動�
 - [ ] **機密情報・SSH鍵**: `just restore-secrets` で `~/.env` を，`just restore-ssh` で `~/.ssh/` を復元する (手順 5)．
 - [ ] **Raycast**: 書き出した `.rayconfig` を Raycast のコマンド `Import Settings & Data` で取り込む．
 - [ ] **手動インストールのアプリ**: 自己更新するため，cask では管理せず公式サイトから個別に入れる
-      (Homebrew で入れて `darwin.nix` に宣言するのは，WM 周りの AeroSpace / AeroSpaceBar / Hammerspoon / borders，
+      (Homebrew で入れて `darwin.nix` に宣言するのは，WM 周りの AeroSpace / AeroSpaceBar / Hammerspoon，
       小さなユーティリティの Stats，LightGBM が必要とする libomp)．
   - Vivaldi (<https://vivaldi.com/download/>)
   - Raycast (<https://www.raycast.com/>)
@@ -135,7 +135,7 @@ Nix で再現できないもの (認証情報・アプリ内データ・手動�
 
 ## この構成で有効になるもの
 
-AeroSpace (WM) + JankyBorders，Hammerspoon (トラックパッドジェスチャー)，Karabiner-Elements (キーリマップ，`Ctrl+Cmd`変換)，Matugen壁紙配色 (壁紙ピッカー含む)，Homebrew管理 (WM 周りと小さなユーティリティのみ。他のアプリは手動インストール)。詳細は [aerospace.md](../modules/wm/aerospace/README.md) / [hammerspoon.md](../modules/wm/hammerspoon/README.md) / [kanata.md](../modules/input/kanata/README.md) / [matugen-palette.md](../modules/theming/matugen/README.md) を参照してください。
+AeroSpace (WM)，Hammerspoon (トラックパッドジェスチャー)，Karabiner-Elements (キーリマップ，`Ctrl+Cmd`変換)，Matugen壁紙配色 (壁紙ピッカー含む)，Homebrew管理 (WM 周りと小さなユーティリティのみ。他のアプリは手動インストール)。詳細は [aerospace.md](../modules/wm/aerospace/README.md) / [hammerspoon.md](../modules/wm/hammerspoon/README.md) / [kanata.md](../modules/input/kanata/README.md) / [matugen-palette.md](../modules/theming/matugen/README.md) を参照してください。
 
 ---
 
