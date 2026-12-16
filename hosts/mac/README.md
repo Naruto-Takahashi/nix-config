@@ -26,5 +26,5 @@
 
 ## 補足
 
-- WM 周りと小さなユーティリティ、Codex CLI、Brave (huashu-motion の書き出し用) は Homebrew cask で宣言する。Codex の更新は `brew update && brew upgrade --cask codex` で行う。Claude Code と Antigravity CLI は各自のインストーラーで導入する。
+- WM 周りと小さなユーティリティ、Codex CLI、Blender、Brave (huashu-motion の書き出し用) は Homebrew cask で宣言する。Codex の更新は `brew update && brew upgrade --cask codex` で行う。Claude Code と Antigravity CLI は各自のインストーラーで導入する。
 - Mac mini 固有の設定は無い。MacBook と同じ構成を適用する。
