@@ -36,6 +36,11 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
+    # Apple 流の流れるような動き・ジェスチャー設計を Web 向けに直したスキル (MIT)
+    emilkowalski-skills = {
+      url = "github:emilkowalski/skills";
+      flake = false;
+    };
     # 一次情報までたどるリサーチスキル (MIT)
     imozuru-skills = {
       url = "github:MaryCache/imozuru";
@@ -79,6 +84,7 @@
             anthropic-skills
             vercel-agent-skills
             mattpocock-skills
+            emilkowalski-skills
             imozuru-skills
             huashu-motion-skills
             ;

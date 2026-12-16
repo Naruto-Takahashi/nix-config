@@ -20,6 +20,7 @@ let
   anthropicsSkillsSrc = skillSources.anthropic-skills;
   vercelAgentSkillsSrc = skillSources.vercel-agent-skills;
   mattpocockSkillsSrc = skillSources.mattpocock-skills;
+  emilkowalskiSkillsSrc = skillSources.emilkowalski-skills;
   imozuruSkillsSrc = skillSources.imozuru-skills;
   huashuMotionSrc = skillSources.huashu-motion-skills;
 
@@ -71,6 +72,8 @@ let
     lib.mkMerge [
       (deploySkill "frontend-design" "${anthropicsSkillsSrc}/skills/frontend-design")
       (deploySkill "web-design-guidelines" "${vercelAgentSkillsSrc}/skills/web-design-guidelines")
+      # ジェスチャー・spring・半透明素材などの「動きと手触り」。書体は frontend-design と方針が違う (システムフォント優先) ので、UI の操作感の話のときだけ使う
+      (deploySkill "apple-design" "${emilkowalskiSkillsSrc}/skills/apple-design")
     ]
   );
 
@@ -116,7 +119,7 @@ in
     enableFrontendSkills = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "フロントエンド・UI/UX品質向上スキル (frontend-design / web-design-guidelines) を配置するかどうか。";
+      description = "フロントエンド・UI/UX品質向上スキル (frontend-design / web-design-guidelines / apple-design) を配置するかどうか。";
     };
 
     enableArchitectureSkills = lib.mkOption {

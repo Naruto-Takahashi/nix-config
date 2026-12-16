@@ -9,7 +9,7 @@
 
 | 種類 | スキル | 実体 |
 | :--- | :--- | :--- |
-| 上流 (flake input) | find-skills / frontend-design / web-design-guidelines / codebase-design / improve-codebase-architecture / imozuru / huashu-motion / grill-me / grilling / diagnosing-bugs / skill-creator / xlsx / pdf | `flake.lock` で固定 |
+| 上流 (flake input) | find-skills / frontend-design / web-design-guidelines / apple-design / codebase-design / improve-codebase-architecture / imozuru / huashu-motion / grill-me / grilling / diagnosing-bugs / skill-creator / xlsx / pdf | `flake.lock` で固定 |
 | 自作 (他リポジトリ) | mochi-pet / academic-slides | `~/ghq/github.com/Naruto-Takahashi/` 以下 |
 | 自作 (このリポジトリ) | [docs-site-design](skills/docs-site-design/SKILL.md) / [dads-figure](skills/dads-figure/SKILL.md) | `skills/` 以下 |
 
