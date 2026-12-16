@@ -51,6 +51,11 @@
       url = "github:alchaincyf/huashu-motion";
       flake = false;
     };
+    # X (Twitter) の投稿・スレッド・返信を、ログインも API キーも無しで読むスキル (MIT)。リポジトリ直下がスキル本体
+    x-post-reader-skills = {
+      url = "github:escape9th/x-post-reader";
+      flake = false;
+    };
 
     # Pre-built nix-index データベース (command-not-found / comma 高速化)
     nix-index-database = {
@@ -87,6 +92,7 @@
             emilkowalski-skills
             imozuru-skills
             huashu-motion-skills
+            x-post-reader-skills
             ;
         };
       };

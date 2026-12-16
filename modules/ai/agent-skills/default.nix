@@ -23,6 +23,7 @@ let
   emilkowalskiSkillsSrc = skillSources.emilkowalski-skills;
   imozuruSkillsSrc = skillSources.imozuru-skills;
   huashuMotionSrc = skillSources.huashu-motion-skills;
+  xPostReaderSrc = skillSources.x-post-reader-skills;
 
   orcaChatSkillsDir =
     if pkgs.stdenv.hostPlatform.isDarwin then
@@ -95,6 +96,9 @@ let
     deploySkill "huashu-motion" "${huashuMotionSrc}/skills/huashu-motion"
   );
 
+  # 注意: 非公式のミラー API (fxtwitter) 経由で読むため、ミラーが止まると使えない。読むポストの URL や検索語が外部のミラーに送られる。
+  socialSkillsFiles = lib.mkIf cfg.enableSocialSkills (deploySkill "x-post-reader" xPostReaderSrc);
+
   workflowSkillsFiles = lib.mkIf cfg.enableWorkflowSkills (
     lib.mkMerge [
       (deploySkill "grill-me" "${mattpocockSkillsSrc}/skills/productivity/grill-me")
@@ -140,6 +144,12 @@ in
       description = "動画制作スキル (huashu-motion: プロダクトのローンチ動画を HTML で作る) を配置するかどうか。";
     };
 
+    enableSocialSkills = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "SNS 閲覧スキル (x-post-reader: X の投稿・スレッド・返信を無料で読む) を配置するかどうか。";
+    };
+
     enableLocalSkills = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -164,6 +174,7 @@ in
       workflowSkillsFiles
       researchSkillsFiles
       videoSkillsFiles
+      socialSkillsFiles
       localSkillsFiles
     ];
   };
