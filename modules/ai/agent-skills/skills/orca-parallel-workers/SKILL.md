@@ -1,6 +1,6 @@
 ---
 name: orca-parallel-workers
-description: Orca のワーカー（Claude・Codex・Agy）で Issue や作業を並列に進めるときの運用ルール。worktree の親子付けと Issue 紐付け、エージェント・モデル・エフォートの割り振り、PR 前のクロスモデルレビュー（往復は最大 2 回）、人の判断を decision gate に載せること、終わったワーカーと worktree の片付け、利用上限への対処を定める。「並列で進めて」「ワーカーで片付けて」「Issue をじゃんじゃん」「Codex でレビューして」「クロスモデルレビュー」など、Orca で複数のワーカーを起動・監督するときは、orchestration スキルと一緒に必ず読む。1 行修正や単発の git 操作には使わない。
+description: Orca のワーカー（Claude・Codex・Agy）で Issue や作業を並列に進めるときの運用ルール。worktree の親子付けと Issue・PR の紐付け、worktree を常に少なく保つこと、エージェント・モデル・エフォートの割り振り、PR 前のクロスモデルレビュー（往復は最大 2 回）、人の判断を decision gate に載せること、終わったワーカーと worktree の片付け、利用上限への対処を定める。「並列で進めて」「ワーカーで片付けて」「Issue をじゃんじゃん」「Codex でレビューして」「クロスモデルレビュー」など、Orca で複数のワーカーを起動・監督するときは、orchestration スキルと一緒に必ず読む。1 行修正や単発の git 操作には使わない。
 ---
 
 # orca-parallel-workers: Orca の並列ワーカー運用
@@ -17,9 +17,19 @@ Orca CLI の文法は `orchestration` と `orca-cli` スキルを正本とし、
 ## 2. worktree と Orca の表示
 
 - 新しい worktree は、メインのチェックアウトを親にした子として作る（`worker-start --worktree new-child --name issue-<n> --base-branch origin/main`）。既存の worktree を後から親に付けるときは `orca worktree set --parent-worktree path:<メインのチェックアウト>`。
-- 作ったら `orca worktree set --issue <n>`（PR があれば `--pr <n>`）と `--workspace-status in-progress` を付ける。PR を作ったら `in-review`、マージで `completed`。待ちの理由は `--comment` に 1 行で書く（例: 「Codex レビュー待ち」「人の判断待ち: 既定値」）。
+- 作ったら `orca reference add <Issue の URL> --worktree path:<worktree>` で Issue を付ける。
 - レビュー役は、実装者と同じ worktree で、読み取り専用で起動する（`--worktree path:<実装者の worktree>`）。worktree を増やさない。指示に「ファイルを変更しない、commit・push しない」と書く。
 - 修正のための新しいワーカーも、同じ worktree で起動する。
+
+### worktree の数とボード
+
+worktree は少ないほどユーザーの認知負荷が低い。常にできるだけ少なく保つことを、ボードの見やすさより優先する。
+
+- worktree を持つのは、ワーカーが作業中のもの（実装・調査・レビュー・指摘対応）と、未 push の作業、翌日以降に使う実行用の準備だけにする。
+- PR を作ったら、その場で worktree を消す（§6）。PR のレビュー待ちやマージ待ちは、ボードではなく GitHub で追う。レビュー指摘で直すときは、そのとき新しく worktree を作る。
+- ボードの列は、残っている worktree にだけ使う。作業中は `in-progress`、実行用の準備は `todo`。コメント（`--comment`、1 行）に今の状態を書く（例: 「実装中」「Codex レビュー中」「明日の API 実行用」）。
+- 人の判断を待つ worktree は、`--unread` でサイドバーに点を付け、コメントを「人の判断待ち: <何を>」にする。判断が出たら `--read` で消す。
+- PR を作る前に、変更されたファイルをユーザーの画面にタブで開く。`git -C <worktree> diff --name-only origin/main...HEAD` の各ファイルを `orca file open <path> --worktree path:<worktree>` で開く（`--focus` は付けない）。`file open-changed` は未コミットの変更しか開かないため、commit 済みの差分には使えない。差分は PR の画面で見てもらう。worktree を消すとタブも閉じるため、ユーザーが見たいと言ったときだけ消すのを待つ。
 
 ## 3. エージェント・モデル・エフォートの割り振り
 
@@ -57,13 +67,13 @@ Orca CLI の文法は `orchestration` と `orca-cli` スキルを正本とし、
 
 ## 6. 片付け
 
-ワーカーが終わるたびに、その場で片付ける。
+ワーカーが終わるたびに、その場で片付ける。worktree は常にできるだけ少なく保つ。
 
 1. worktree に未コミットの変更がないこと（`git status --short` が空）と、push 済みであること（`git log @{u}..HEAD` が空、または `HEAD` と `origin/<branch>` が一致）を確かめる。
 2. `orchestration worker-release --dispatch <id>` でワーカーを閉じる。レビュー役は、レポートを受け取ったら閉じる。
-3. PR を作り終えた worktree は `orca worktree rm --worktree path:<path>` で消す。レビュー用に切ったローカルのブランチ（`review-*` など）は `git branch -D` で消す。
+3. PR を作り終えた worktree は、その場で `orca worktree rm --worktree path:<path>` で消す。レビュー用に切ったローカルのブランチ（`review-*` など）は `git branch -D` で消す。
 4. `orchestration worker-list` で `succeeded` のまま残っているものがあれば、まとめて release する。
-5. 未 push の作業や、明日使う準備の worktree（実行用など）は消さず、`--comment` で用途を書いて親の下に置く。
+5. 未 push の作業や、明日使う準備の worktree（実行用など）は消さず、`todo` に置き、`--comment` で用途を書いて親の下に置く。
 
 ## 7. ワーカーへの指示（トークンを節約する）
 
