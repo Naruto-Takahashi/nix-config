@@ -22,7 +22,7 @@ check:
     nix flake check --no-build
 
 # 全リント検証 (CI lint ジョブと同等)
-lint: lint-shell lint-starship check-links check-sync
+lint: lint-shell lint-starship check-links check-sync skills-check
     @echo "✅ すべてのリント検証を通過しました。"
 
 # シェルスクリプトの静的解析 (shellcheck)
@@ -205,3 +205,19 @@ check-sync-changed base="main":
     done < <(git grep -n -I -E 'SYNC-PAIR:' -- . ':!*.md' ':!justfile' ':!.github')
     [ "$warned" -eq 0 ] && echo "✅ 変更したファイルの対になる実装は、同じ変更に含まれています。"
     exit 0
+
+# AI エージェント用スキルの状態・来歴・未管理スキルを一覧表示する
+skills-status:
+    python3 modules/ai/agent-skills/scripts/skills.py status
+
+# AI エージェント用スキルの台帳・メタデータ・README表の整合性を検査する
+skills-check:
+    python3 modules/ai/agent-skills/scripts/skills.py check
+
+# catalog.json から modules/ai/agent-skills/README.md のスキル一覧表を再生成する
+skills-sync-readme:
+    python3 modules/ai/agent-skills/scripts/skills.py sync-readme
+
+# 上流スキル用 flake input のみを更新し、リビジョン差分を表示する (target 未指定で全スキル input)
+skills-update target="":
+    python3 modules/ai/agent-skills/scripts/skills.py update {{target}}

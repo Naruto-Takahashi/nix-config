@@ -67,6 +67,8 @@ jobs:
         # aerospace/hyprland/komorebi など) が、互いを参照し合っているかを検証する。
         # 書式と運用は CONTRIBUTING.md を参照。
         run: nix run nixpkgs#just -- check-sync
+      - name: AI スキル台帳・メタデータ・README 整合性チェック
+        run: nix run nixpkgs#just -- skills-check
       - name: 対になる実装の更新漏れ (警告のみ)
         # PR で、片方だけ変更して対になる実装を変更していないファイルを警告する。
         # 失敗にはしない (意図的に片方だけ直す場合があるため)。

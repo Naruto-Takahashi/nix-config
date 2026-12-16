@@ -1,4 +1,5 @@
-# 週1回 flake.lock を更新する PR を自動作成する。
+# 週1回 OS・パッケージ系の flake.lock を更新する PR を自動作成する。
+# AI スキルの上流 input は更新経路を分離しており、手動で `just skills-update` を使う。
 # check ワークフローが PR 上で全構成を評価するので、緑ならマージするだけでよい。
 name: update-flake-lock
 
@@ -19,5 +20,6 @@ jobs:
       - uses: DeterminateSystems/update-flake-lock@v24
         with:
           token: ${{ secrets.FLAKE_LOCK_PAT }}
+          inputs: "nixpkgs home-manager darwin nix-index-database kanagawa-dragon-yazi"
           pr-title: "🔧 chore: update flake.lock"
           commit-msg: "🔧 chore: update flake.lock"

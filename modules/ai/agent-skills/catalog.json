@@ -1,0 +1,119 @@
+{
+  "localRepoSkills": {
+    "docs-site-design": {
+      "option": "enableLocalSkills",
+      "description": "静かで読みやすいドキュメントサイト・図表集のデザイン一式"
+    },
+    "dads-figure": {
+      "option": "enableLocalSkills",
+      "description": "デジタル庁デザインシステム (DADS) の知見で作る図表スキル"
+    },
+    "ui-interaction-reference": {
+      "option": "enableLocalSkills",
+      "description": "UI・フロントエンド・LP・チャット画面の設計リファレンス"
+    },
+    "avatar-motion-reference": {
+      "option": "enableLocalSkills",
+      "description": "1枚絵からの2Dアバターパーツ設計・リグ・音声反応・UI反応リファレンス"
+    },
+    "engineering-qa-security-reference": {
+      "option": "enableLocalSkills",
+      "description": "品質・テスト・公開前セキュリティ設計リファレンス"
+    },
+    "orca-parallel-workers": {
+      "option": "enableLocalSkills",
+      "description": "Orca の並列ワーカー運用 (worktree 親子付け・割り振り・クロスモデルレビュー・片付け)"
+    }
+  },
+  "externalLocalSkills": {
+    "mochi-pet": {
+      "option": "enableLocalSkills",
+      "repo": "mochi-pet",
+      "subpath": "skills/mochi-pet",
+      "description": "デスクトップペット「もちペット」の開発・拡張の知見と手順"
+    },
+    "academic-slides": {
+      "option": "enableLocalSkills",
+      "repo": "academic-slides",
+      "subpath": "skills/academic-slides",
+      "description": "学術スライドを DADS Wine で作る手順と判断基準"
+    }
+  },
+  "upstreamSkills": {
+    "find-skills": {
+      "option": "enableFindSkills",
+      "input": "vercel-skills",
+      "subpath": "skills/find-skills"
+    },
+    "frontend-design": {
+      "option": "enableFrontendSkills",
+      "input": "anthropic-skills",
+      "subpath": "skills/frontend-design"
+    },
+    "web-design-guidelines": {
+      "option": "enableFrontendSkills",
+      "input": "vercel-agent-skills",
+      "subpath": "skills/web-design-guidelines"
+    },
+    "apple-design": {
+      "option": "enableFrontendSkills",
+      "input": "emilkowalski-skills",
+      "subpath": "skills/apple-design"
+    },
+    "improve-codebase-architecture": {
+      "option": "enableArchitectureSkills",
+      "input": "mattpocock-skills",
+      "subpath": "skills/engineering/improve-codebase-architecture"
+    },
+    "codebase-design": {
+      "option": "enableArchitectureSkills",
+      "input": "mattpocock-skills",
+      "subpath": "skills/engineering/codebase-design"
+    },
+    "imozuru": {
+      "option": "enableResearchSkills",
+      "input": "imozuru-skills",
+      "subpath": "skills/imozuru"
+    },
+    "huashu-motion": {
+      "option": "enableVideoSkills",
+      "input": "huashu-motion-skills",
+      "subpath": "skills/huashu-motion"
+    },
+    "x-post-reader": {
+      "option": "enableSocialSkills",
+      "input": "x-post-reader-skills",
+      "subpath": ""
+    },
+    "grill-me": {
+      "option": "enableWorkflowSkills",
+      "input": "mattpocock-skills",
+      "subpath": "skills/productivity/grill-me"
+    },
+    "grilling": {
+      "option": "enableWorkflowSkills",
+      "input": "mattpocock-skills",
+      "subpath": "skills/productivity/grilling"
+    },
+    "diagnosing-bugs": {
+      "option": "enableWorkflowSkills",
+      "input": "mattpocock-skills",
+      "subpath": "skills/engineering/diagnosing-bugs"
+    },
+    "skill-creator": {
+      "option": "enableWorkflowSkills",
+      "input": "anthropic-skills",
+      "subpath": "skills/skill-creator"
+    },
+    "xlsx": {
+      "option": "enableWorkflowSkills",
+      "input": "anthropic-skills",
+      "subpath": "skills/xlsx"
+    },
+    "pdf": {
+      "option": "enableWorkflowSkills",
+      "input": "anthropic-skills",
+      "subpath": "skills/pdf"
+    }
+  }
+}

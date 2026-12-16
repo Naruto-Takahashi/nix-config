@@ -1,5 +1,8 @@
 ---
 name: docs-site-design
+metadata:
+  origin: local
+  reviewed_at: "2026-12-16"
 description: ドキュメントサイト・図表集・技術解説ページを、静かで読みやすい見た目で作るデザイン一式(白地・黒い帯のヘッダ・余白で区切る・直角に近い角・罫線は最小限・くすんだ5色・番号付き目次ブロック・黒い番号の大見出し・灰のマーカー・パンくず・自前のSVG図)。HTML の Artifact、社内ドキュメントサイト、発表の補助サイト、README の図表ページ、ダッシュボード以外のあらゆる「読むためのウェブページ」を作る・直す・見た目を整えるときは、ユーザーが明示しなくても必ず使うこと。「ウェブサイトにしたい」「図表集」「ドキュメントサイト」「Artifactで作り込む」「デザインを整えて」「ダサい」「シンプルにして」「この雰囲気で」といった依頼、複数ページのメニュー・目次・パンくず・図の描き方に関する相談でも使う。Build docs-style sites, diagram collections and single-file HTML artifacts in this calm monochrome design.
 ---
 

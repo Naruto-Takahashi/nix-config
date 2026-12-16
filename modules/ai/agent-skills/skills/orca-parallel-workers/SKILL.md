@@ -1,6 +1,9 @@
 ---
 name: orca-parallel-workers
 description: Orca のワーカー（Claude・Codex・Agy）で Issue や作業を並列に進めるときの運用ルール。worktree の親子付けと Issue・PR の紐付け、worktree を常に少なく保つこと、エージェント・モデル・エフォートの割り振り、PR 前のクロスモデルレビュー（往復は最大 2 回）、人の判断を decision gate に載せること、終わったワーカーと worktree の片付け、利用上限への対処を定める。「並列で進めて」「ワーカーで片付けて」「Issue をじゃんじゃん」「Codex でレビューして」「クロスモデルレビュー」など、Orca で複数のワーカーを起動・監督するときは、orchestration スキルと一緒に必ず読む。1 行修正や単発の git 操作には使わない。
+metadata:
+  origin: local
+  reviewed_at: "2026-12-21"
 ---
 
 # orca-parallel-workers: Orca の並列ワーカー運用

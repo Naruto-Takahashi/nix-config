@@ -3,15 +3,17 @@
 > **役割**: AI エージェント (Claude Code / Antigravity / Orca) に共通のスキルを宣言的に配置する
 > **対象ホスト**: Mac / NixOS / WSL / distrobox (`profiles/ai-agent.nix` 経由)
 > **対になる実装**: なし
-> **注意**: スキルを足したら、ここの一覧も直す。`localSkills` の実体は各リポジトリ側にあり (シンボリックリンクで配置)、`skills/` 以下の自前スキルも同じ方式で配置する (編集が再 switch なしで反映される)。
+> **注意**: スキルを足す・消すときは `catalog.json` を編集し、`just skills-sync-readme` で下の表を更新する。`localRepoSkills`（`skills/` 以下）と `externalLocalSkills`（別リポジトリ）はシンボリックリンクで配置されるため、編集が再 switch なしで反映される。
 
 ## 配置するスキル
 
+<!-- SKILLS-TABLE:START -->
 | 種類 | スキル | 実体 |
 | :--- | :--- | :--- |
-| 上流 (flake input) | find-skills / frontend-design / web-design-guidelines / apple-design / codebase-design / improve-codebase-architecture / imozuru / huashu-motion / x-post-reader / grill-me / grilling / diagnosing-bugs / skill-creator / xlsx / pdf | `flake.lock` で固定 |
+| 上流 (flake input) | find-skills / frontend-design / web-design-guidelines / apple-design / improve-codebase-architecture / codebase-design / imozuru / huashu-motion / x-post-reader / grill-me / grilling / diagnosing-bugs / skill-creator / xlsx / pdf | `flake.lock` で固定 |
 | 自作 (他リポジトリ) | mochi-pet / academic-slides | `~/ghq/github.com/Naruto-Takahashi/` 以下 |
-| 自作 (このリポジトリ) | [docs-site-design](skills/docs-site-design/SKILL.md) / [dads-figure](skills/dads-figure/SKILL.md) / [orca-parallel-workers](skills/orca-parallel-workers/SKILL.md) | `skills/` 以下 |
+| 自作 (このリポジトリ) | [docs-site-design](skills/docs-site-design/SKILL.md) / [dads-figure](skills/dads-figure/SKILL.md) / [ui-interaction-reference](skills/ui-interaction-reference/SKILL.md) / [avatar-motion-reference](skills/avatar-motion-reference/SKILL.md) / [engineering-qa-security-reference](skills/engineering-qa-security-reference/SKILL.md) / [orca-parallel-workers](skills/orca-parallel-workers/SKILL.md) | `skills/` 以下 |
+<!-- SKILLS-TABLE:END -->
 
 ## huashu-motion
 
