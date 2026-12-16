@@ -1,0 +1,36 @@
+<!-- Zenn の ```html-embed に貼る断片 (html/head/body は書かない)。JS なし。
+     読み手が手順を選ぶと説明が切り替わる。ロード時には何も動かない。
+     幅 720 基準、文字は 16px 以上、ライト/ダーク両対応、高さ 500px 以内、50KB 以内。 -->
+<style>
+.de{--bg:#fff;--ink:#1a1a1a;--sub:#4d4d4d;--line:#4d4d4d;--surface:#edf2f7;--key:#05458a;--on-key:#fff;--tint:#e0efff;
+  background:var(--bg);color:var(--ink);padding:24px;box-sizing:border-box;border-radius:8px;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.7}
+[data-theme="dark"] .de{--bg:#0d223a;--ink:#ecf5ff;--sub:#c9d6e4;--line:#9db7f9;--surface:#162c49;--key:#9db7f9;--on-key:#0d223a;--tint:#09376d}
+.de h3{margin:0 0 16px;font-size:24px;font-weight:700;line-height:1.4}
+.de input{position:absolute;opacity:0;pointer-events:none}
+.de .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.de label{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:2px solid var(--line);
+  border-radius:8px;background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.de input:focus-visible~.tabs label{outline:none}
+#de1:focus-visible~.tabs [for=de1],#de2:focus-visible~.tabs [for=de2],#de3:focus-visible~.tabs [for=de3]{outline:3px solid var(--key);outline-offset:2px}
+#de1:checked~.tabs [for=de1],#de2:checked~.tabs [for=de2],#de3:checked~.tabs [for=de3]{background:var(--key);color:var(--on-key);border-color:var(--key)}
+.de .p{display:none;border:2px solid var(--line);border-radius:8px;background:var(--surface);padding:16px 24px}
+.de .p b{display:block;font-size:20px;margin-bottom:8px}
+.de .p span{color:var(--sub)}
+#de1:checked~.p1,#de2:checked~.p2,#de3:checked~.p3{display:block}
+@media (max-width:640px){.de{padding:16px}.de h3{font-size:20px}}
+</style>
+<div class="de">
+  <h3>結論を言い切る見出し</h3>
+  <input type="radio" name="de" id="de1" checked>
+  <input type="radio" name="de" id="de2">
+  <input type="radio" name="de" id="de3">
+  <div class="tabs">
+    <label for="de1">手順 1</label>
+    <label for="de2">手順 2</label>
+    <label for="de3">手順 3</label>
+  </div>
+  <div class="p p1"><b>手順 1: 名前</b><span>この手順で起きることを 1〜2 文で書く。</span></div>
+  <div class="p p2"><b>手順 2: 名前</b><span>この手順で起きることを 1〜2 文で書く。</span></div>
+  <div class="p p3"><b>手順 3: 名前</b><span>この手順で起きることを 1〜2 文で書く。</span></div>
+</div>

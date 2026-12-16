@@ -11,7 +11,7 @@
 | :--- | :--- | :--- |
 | 上流 (flake input) | find-skills / frontend-design / web-design-guidelines / codebase-design / improve-codebase-architecture / imozuru / huashu-motion / grill-me / grilling / diagnosing-bugs / skill-creator / xlsx / pdf | `flake.lock` で固定 |
 | 自作 (他リポジトリ) | mochi-pet / academic-slides | `~/ghq/github.com/Naruto-Takahashi/` 以下 |
-| 自作 (このリポジトリ) | [docs-site-design](skills/docs-site-design/SKILL.md) / [svg-diagram](skills/svg-diagram/SKILL.md) / [dads-figure](skills/dads-figure/SKILL.md) | `skills/` 以下 |
+| 自作 (このリポジトリ) | [docs-site-design](skills/docs-site-design/SKILL.md) / [dads-figure](skills/dads-figure/SKILL.md) | `skills/` 以下 |
 
 ## huashu-motion
 
@@ -19,12 +19,7 @@
 
 ## dads-figure
 
-デジタル庁デザインシステム (DADS) のコントラスト・色覚多様性・文字・余白・角の規則を、図づくりの手順に落としたスキル。強調1色・直接ラベル・装飾なしで「一目で分かる」図を、手書き SVG のテンプレート (`assets/`) から作る。`scripts/contrast.py` で色の比を、`scripts/render.sh` で PNG 化を行う。根拠は `references/dads-rules.md`。`svg-diagram` (D2) とは独立で、ボックスが多く自動配置したい図だけ D2 に任せる。
-
-## svg-diagram
-
-技術記事・学術スライド向けの SVG の図を、D2 で作る。配色は `docs-site-design` と揃えている。
-スタイル定義 (`assets/style.d2`)、見本 (`assets/example.d2`)、描画スクリプト (`assets/render.sh`) を持つ。
+デジタル庁デザインシステム (DADS) のコントラスト・色覚多様性・文字・余白・角の規則を、図づくりの手順に落としたスキル。強調1色・直接ラベル・装飾なしで「一目で分かる」図を、手書き SVG のテンプレート (`assets/`) から作る。`scripts/contrast.py` で色の比を、`scripts/render.sh` で PNG 化を行う。根拠は `references/dads-rules.md`。Zenn 向けの配色は `assets/palette.json` の `zenn` テーマ。読み手の操作が理解を助けるときや見た目の微調整が要るときだけ、Zenn の `html-embed` (JS なし、ラジオで切り替え。土台は `assets/embed-steps.html`) を使う。Zenn 執筆ボット (`zenn-writer`) は、この `SKILL.md` を絶対パスで直接参照する。ボックスが多く自動配置したい図は、D2 を直接使い、配色だけ `assets/palette.json` に揃える。
 
 ## docs-site-design
 

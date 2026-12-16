@@ -47,8 +47,6 @@ let
     academic-slides = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/academic-slides/skills/academic-slides";
     # 静かで読みやすいドキュメントサイト・図表集のデザイン一式 (白地・黒い帯・くすんだ5色)。実体はこのリポジトリの skills/ 以下
     docs-site-design = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/nix-config/modules/ai/agent-skills/skills/docs-site-design";
-    # 技術記事・学術スライド向けの SVG の図 (D2 + docs-site-design の配色)。実体はこのリポジトリの skills/ 以下
-    svg-diagram = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/nix-config/modules/ai/agent-skills/skills/svg-diagram";
     # デジタル庁デザインシステム (DADS) の知見で作る、一目で分かる図 (強調1色・直接ラベル・コントラスト検査つき)
     dads-figure = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/nix-config/modules/ai/agent-skills/skills/dads-figure";
   };
@@ -142,7 +140,7 @@ in
     enableLocalSkills = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "自作スキル (mochi-pet / academic-slides / docs-site-design / svg-diagram。実体は各リポジトリ側) をシンボリックリンクで配置するかどうか。";
+      description = "自作スキル (mochi-pet / academic-slides / docs-site-design / dads-figure。実体は各リポジトリ側) をシンボリックリンクで配置するかどうか。";
     };
 
     enableWorkflowSkills = lib.mkOption {
