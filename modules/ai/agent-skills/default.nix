@@ -88,7 +88,7 @@ in
     enableArchitectureSkills = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "コードベース設計・アーキテクチャ改善スキル (improve-codebase-architecture / codebase-design) を配置するかどうか。";
+      description = "コードベース設計・アーキテクチャ改善スキル (improve-codebase-architecture / codebase-design / domain-modeling) を配置するかどうか。";
     };
 
     enableResearchSkills = lib.mkOption {
@@ -118,7 +118,7 @@ in
     enableWorkflowSkills = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "開発ワークフロー・データ解析スキル (grill-me, grilling, diagnosing-bugs, skill-creator, xlsx, pdf) を配置するかどうか。";
+      description = "開発ワークフロー・データ解析スキル (grill-me, grilling, grill-with-docs, diagnosing-bugs, skill-creator, xlsx, pdf) を配置するかどうか。";
     };
   };
 

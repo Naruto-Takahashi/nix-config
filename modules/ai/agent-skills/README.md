@@ -10,7 +10,7 @@
 <!-- SKILLS-TABLE:START -->
 | 種類 | スキル | 実体 |
 | :--- | :--- | :--- |
-| 上流 (flake input) | find-skills / frontend-design / web-design-guidelines / apple-design / improve-codebase-architecture / codebase-design / imozuru / huashu-motion / x-post-reader / grill-me / grilling / diagnosing-bugs / skill-creator / xlsx / pdf | `flake.lock` で固定 |
+| 上流 (flake input) | find-skills / frontend-design / web-design-guidelines / apple-design / improve-codebase-architecture / codebase-design / domain-modeling / imozuru / huashu-motion / x-post-reader / grill-me / grilling / grill-with-docs / diagnosing-bugs / skill-creator / xlsx / pdf | `flake.lock` で固定 |
 | 自作 (他リポジトリ) | mochi-pet / academic-slides | `~/ghq/github.com/Naruto-Takahashi/` 以下 |
 | 自作 (このリポジトリ) | [docs-site-design](skills/docs-site-design/SKILL.md) / [dads-figure](skills/dads-figure/SKILL.md) / [ui-interaction-reference](skills/ui-interaction-reference/SKILL.md) / [avatar-motion-reference](skills/avatar-motion-reference/SKILL.md) / [engineering-qa-security-reference](skills/engineering-qa-security-reference/SKILL.md) / [orca-parallel-workers](skills/orca-parallel-workers/SKILL.md) | `skills/` 以下 |
 <!-- SKILLS-TABLE:END -->

@@ -70,6 +70,11 @@
       "input": "mattpocock-skills",
       "subpath": "skills/engineering/codebase-design"
     },
+    "domain-modeling": {
+      "option": "enableArchitectureSkills",
+      "input": "mattpocock-skills",
+      "subpath": "skills/engineering/domain-modeling"
+    },
     "imozuru": {
       "option": "enableResearchSkills",
       "input": "imozuru-skills",
@@ -94,6 +99,11 @@
       "option": "enableWorkflowSkills",
       "input": "mattpocock-skills",
       "subpath": "skills/productivity/grilling"
+    },
+    "grill-with-docs": {
+      "option": "enableWorkflowSkills",
+      "input": "mattpocock-skills",
+      "subpath": "skills/engineering/grill-with-docs"
     },
     "diagnosing-bugs": {
       "option": "enableWorkflowSkills",
