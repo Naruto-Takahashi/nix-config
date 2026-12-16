@@ -51,6 +51,8 @@ let
     docs-site-design = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/nix-config/modules/ai/agent-skills/skills/docs-site-design";
     # デジタル庁デザインシステム (DADS) の知見で作る、一目で分かる図 (強調1色・直接ラベル・コントラスト検査つき)
     dads-figure = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/nix-config/modules/ai/agent-skills/skills/dads-figure";
+    # Orca の並列ワーカー運用 (worktree の親子付け・割り振り・クロスモデルレビュー・decision gate・片付け)
+    orca-parallel-workers = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/nix-config/modules/ai/agent-skills/skills/orca-parallel-workers";
   };
 
   deployLocalSkill = name: path: {

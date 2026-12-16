@@ -11,7 +11,7 @@
 | :--- | :--- | :--- |
 | 上流 (flake input) | find-skills / frontend-design / web-design-guidelines / apple-design / codebase-design / improve-codebase-architecture / imozuru / huashu-motion / x-post-reader / grill-me / grilling / diagnosing-bugs / skill-creator / xlsx / pdf | `flake.lock` で固定 |
 | 自作 (他リポジトリ) | mochi-pet / academic-slides | `~/ghq/github.com/Naruto-Takahashi/` 以下 |
-| 自作 (このリポジトリ) | [docs-site-design](skills/docs-site-design/SKILL.md) / [dads-figure](skills/dads-figure/SKILL.md) | `skills/` 以下 |
+| 自作 (このリポジトリ) | [docs-site-design](skills/docs-site-design/SKILL.md) / [dads-figure](skills/dads-figure/SKILL.md) / [orca-parallel-workers](skills/orca-parallel-workers/SKILL.md) | `skills/` 以下 |
 
 ## huashu-motion
 
@@ -31,3 +31,7 @@ X (Twitter) の投稿・長文記事・スレッド・返信・時間線・検�
 CSS (`assets/site.css`)、骨組み (`assets/skeleton.html`)、ビルド (`assets/build.py`)、シーケンス図の生成 (`assets/seqgen.py`) を持つ。
 
 **切り替え時の注意**: もとは `~/.claude/skills/docs-site-design` に実体のディレクトリがあった。home-manager は既存のディレクトリを上書きしないので、初回の `just switch` の前に、そのディレクトリを退避する (`command mv ~/.claude/skills/docs-site-design ~/.claude/skills/docs-site-design.bak` など。退避先を `skills/` の中に置くとスキルとして二重に読まれるので、`.bak` は switch 後に消す)。
+
+## orca-parallel-workers
+
+Orca のワーカー (Claude・Codex・Agy) で Issue を並列に進めるときの運用ルール。worktree を親の子として作って Issue を紐付けること、作業量・重要度・利用枠によるエージェント・モデル・エフォートの割り振り、PR 前のクロスモデルレビュー (往復は最大 2 回)、人の判断を decision gate に載せること、終わったワーカーと worktree の片付けを定める。ワーカーへの指示の共通部分 (`assets/worker-spec-tail.md`) とレビューの指示 (`assets/review-spec.md`) のテンプレートを持つ。Orca CLI の文法は Orca 同梱の `orchestration`・`orca-cli` スキルが正本。
