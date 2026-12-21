@@ -10,6 +10,7 @@
   imports = [
     ../../profiles/base.nix
     ../../modules/wm/aerospace
+    ../../modules/services/muse-echo
     ../../modules/wm/autoraise
     ../../modules/wm/hammerspoon
     ../../modules/theming/matugen/mac
