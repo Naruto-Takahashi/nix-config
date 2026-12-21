@@ -46,29 +46,6 @@ let
     '';
   };
 
-  # --- 外部脳操作CLI `ob` ラッパー (実体は Vault 内の _scripts/ob.sh) ---
-  ob-cli = pkgs.writeShellApplication {
-    name = "ob";
-    runtimeInputs = [
-      pkgs.bash
-      pkgs.ripgrep
-      pkgs.git
-      pkgs.openssh
-      pkgs.coreutils
-      pkgs.findutils
-      pkgs.gnused
-      pkgs.gitleaks
-    ];
-    text = ''
-      export OBSIDIAN_VAULT_PATH="''${OBSIDIAN_VAULT_PATH:-${cfg.vaultPath}}"
-      if [ ! -f "$OBSIDIAN_VAULT_PATH/_scripts/ob.sh" ]; then
-        echo "ob: $OBSIDIAN_VAULT_PATH/_scripts/ob.sh が見つかりません" >&2
-        exit 1
-      fi
-      exec bash "$OBSIDIAN_VAULT_PATH/_scripts/ob.sh" "$@"
-    '';
-  };
-
   # --- CLAUDE.md / GEMINI.md に注入する最小限の外部脳ポインタ ---
   # ルール本文は Vault 側の正本 (AGENTS.md / SKILL.md) にのみ置き、グローバル指示には
   # 「場所」「発火タイミング」「正本への参照」だけを持たせて二重管理・競合を防ぐ。
@@ -77,14 +54,14 @@ let
 
     ## Obsidian External Brain 連携
 
-    - **外部脳 (Vault) の場所**: `${cfg.vaultPath}`（専用CLI: `ob`、手順スキル: `obsidian-brain`）
-    - **セッション開始時**: まず `ob pickup` を実行し、現在のフォーカスを把握する。
-    - **運用ルール**: Vault の記録・キュレーション規則と作業区切りのルーチンは `${cfg.vaultPath}/AGENTS.md` と `obsidian-brain` スキルを正本とし、それに従う。
+    - **外部脳 (Vault) の場所**: `${cfg.vaultPath}`（CLI: `brain` / `AGENT_BRAIN_VAULT` 設定済み、スキル: `brain-reflect`・`obsidian-brain`）
+    - **セッション開始時**: まず `brain brief` を実行し、進行中案件・未処理 `00-inbox/`・反復シグナルを把握する。
+    - **検索・記録・運用ルール**: 検索は `brain find "<語>"`、閲覧は `brain read`、記録は `brain capture` / `brain journal add` / `brain note new` を使用し、運用規則は `${cfg.vaultPath}/AGENTS.md` を正本とする。
   '';
 in
 {
   options.services.obsidianBrain = {
-    enable = lib.mkEnableOption "Obsidian External Brain 連携 (ob CLI / Skill配線 / 自動git sync)";
+    enable = lib.mkEnableOption "Obsidian External Brain 連携 (brain CLI / Skill配線 / 自動git sync)";
 
     vaultPath = lib.mkOption {
       type = lib.types.str;
@@ -99,13 +76,13 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages = [
-      ob-cli
       obsidian-vault-sync
       pkgs.gitleaks
     ];
 
     home.sessionVariables = {
       OBSIDIAN_VAULT_PATH = cfg.vaultPath;
+      AGENT_BRAIN_VAULT = cfg.vaultPath;
     };
 
     # Claude Code, Codex CLI, Antigravity CLI 各々のグローバル指示に最小ポインタを注入
@@ -125,6 +102,14 @@ in
       config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/obsidian-brain/SKILL.md";
     home.file."${orcaChatSkillsDir}/obsidian-brain/SKILL.md".source =
       config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/obsidian-brain/SKILL.md";
+    home.file.".claude/skills/brain-reflect/SKILL.md".source =
+      config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/brain-reflect/SKILL.md";
+    home.file.".agents/skills/brain-reflect/SKILL.md".source =
+      config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/brain-reflect/SKILL.md";
+    home.file.".gemini/skills/brain-reflect/SKILL.md".source =
+      config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/brain-reflect/SKILL.md";
+    home.file."${orcaChatSkillsDir}/brain-reflect/SKILL.md".source =
+      config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/brain-reflect/SKILL.md";
 
     # 旧 @bitbonsai/mcpvault 設定を空にして不要な Node.js MCP 起動を防ぐ
     home.file.".gemini/config/mcp_config.json".text = builtins.toJSON {
