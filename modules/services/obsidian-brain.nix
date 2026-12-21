@@ -2,13 +2,14 @@
 # Obsidian External Brain (agent-brain CLI: `brain`) 連携モジュール
 # =========================================================================
 # 責務の分離:
-# - Vault構造・ルール (AGENTS.md)・スキル (.agents/skills/brain-reflect/SKILL.md) および
-#   自動同期スクリプト (_scripts/sync.sh) は obsidian-vault リポジトリ側が正本として保持する。
+# - Vault構造・ルール (AGENTS.md)・スキル (.agents/skills/brain-reflect/SKILL.md) は
+#   obsidian-vault リポジトリ側が正本として保持する。
+# - 同期エンジン (`brain sync`) は agent-brain 単一バイナリ側が担う。
 # - 本モジュール (nix-config) は純粋な OS インフラ配線のみを担う:
 #   1. `AGENT_BRAIN_VAULT` / `OBSIDIAN_VAULT_PATH` 環境変数の設定
 #   2. Claude Code / Codex / Antigravity / Orca のグローバルスキルへの `brain-reflect` 結線
 #   3. グローバル指示 (CLAUDE.md / GEMINI.md / AGENTS.md) への最小ポインタ注入
-#   4. 30分おきの自動同期タイマー (`obsidian-vault-sync`、Linux: systemd / macOS: launchd)
+#   4. 30分おきの自動同期タイマー (`obsidian-vault-sync` -> `brain sync`、Linux: systemd / macOS: launchd)
 {
   config,
   pkgs,
@@ -25,23 +26,28 @@ let
     else
       ".config/orca/antigravity-chat/config/skills";
 
-  # --- 双方向Git自動同期ラッパー (実体は Vault 内の _scripts/sync.sh) ---
+  # --- 双方向Git自動同期ラッパー (実体は `brain sync`) ---
   obsidian-vault-sync = pkgs.writeShellApplication {
     name = "obsidian-vault-sync";
     runtimeInputs = [
-      pkgs.bash
       pkgs.git
       pkgs.openssh
       pkgs.coreutils
       pkgs.gitleaks
     ];
     text = ''
-      export OBSIDIAN_VAULT_PATH="''${OBSIDIAN_VAULT_PATH:-${cfg.vaultPath}}"
-      if [ ! -f "$OBSIDIAN_VAULT_PATH/_scripts/sync.sh" ]; then
-        echo "obsidian-vault-sync: $OBSIDIAN_VAULT_PATH/_scripts/sync.sh が見つからないためスキップ"
+      export AGENT_BRAIN_VAULT="''${AGENT_BRAIN_VAULT:-''${OBSIDIAN_VAULT_PATH:-${cfg.vaultPath}}}"
+      export PATH="$HOME/.local/bin:$PATH"
+      if [ ! -d "$AGENT_BRAIN_VAULT/.git" ]; then
+        echo "obsidian-vault-sync: $AGENT_BRAIN_VAULT は git リポジトリではないためスキップ"
         exit 0
       fi
-      exec bash "$OBSIDIAN_VAULT_PATH/_scripts/sync.sh" "$@"
+      BRAIN_BIN="''${BRAIN_BIN:-$(command -v brain 2>/dev/null || echo "$HOME/.local/bin/brain")}"
+      if [ ! -x "$BRAIN_BIN" ]; then
+        echo "obsidian-vault-sync: [ERROR] brain バイナリが見つかりません ($BRAIN_BIN)" >&2
+        exit 1
+      fi
+      exec "$BRAIN_BIN" sync "$@"
     '';
   };
 

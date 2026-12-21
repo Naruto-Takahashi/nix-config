@@ -4,15 +4,15 @@
 
 ## 責務の分離
 
-- **正本（`obsidian-vault` 側）**: Vault 構造・`AGENTS.md`・`_brain/config.toml`・`.agents/skills/brain-reflect/SKILL.md`・`_scripts/sync.sh`
-- **エンジン（`agent-brain`）**: 単一バイナリ CLI `brain`（`~/.local/bin/brain`）
+- **正本（`obsidian-vault` 側）**: Vault 構造・`AGENTS.md`・`_brain/config.toml`・`.agents/skills/brain-reflect/SKILL.md`
+- **エンジン（`agent-brain`）**: 単一バイナリ CLI `brain`（`~/.local/bin/brain`、`brain sync` 含む）
 - **OS 配線（本モジュール `nix-config`）**:
   1. 環境変数 `AGENT_BRAIN_VAULT` / `OBSIDIAN_VAULT_PATH` の設定
   2. Claude Code / Codex / Antigravity / Orca への `brain-reflect` スキル symlink 結線
   3. グローバル指示（`CLAUDE.md` / `GEMINI.md` / `AGENTS.md`）への最小ポインタ注入（`brain brief` 案内）
-  4. 30 分おきの双方向 Git 自動同期タイマー（`obsidian-vault-sync`、macOS: launchd / Linux: systemd）
+  4. 30 分おきの双方向 Git 自動同期タイマー（`obsidian-vault-sync` → `brain sync`、macOS: launchd / Linux: systemd）
 
-## Vault 標準構成（`agent-brain v0.1.1`）
+## Vault 標準構成（`agent-brain v0.1.2`）
 
 ```text
 obsidian-vault/
@@ -36,4 +36,4 @@ obsidian-vault/
 | `brain capture` / `journal add` / `note new` | 安全な追記・新規起票 |
 | `brain reflect --prepare` / `--apply` | `00-inbox/` 整理・スキル昇格・機械チェック卒業と元ルール退役 |
 | `brain check --staged` / `brain doctor` | `pre-commit` ガード（`gitleaks` 含む）・環境診断 |
-| `obsidian-vault-sync` | `brain check --staged` 検査付き双方向 Git 同期（30 分自動実行＋手動実行可） |
+| `brain sync` / `obsidian-vault-sync` | 排他ロック・`pull --rebase`・`check`・commit・push・増分索引更新を一括実行する安全同期（30 分自動実行＋手動実行可） |
