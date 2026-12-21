@@ -54,7 +54,7 @@ let
 
     ## Obsidian External Brain 連携
 
-    - **外部脳 (Vault) の場所**: `${cfg.vaultPath}`（CLI: `brain` / `AGENT_BRAIN_VAULT` 設定済み、スキル: `brain-reflect`・`obsidian-brain`）
+    - **外部脳 (Vault) の場所**: `${cfg.vaultPath}`（CLI: `brain` / `AGENT_BRAIN_VAULT` 設定済み、スキル: `brain-reflect`）
     - **セッション開始時**: まず `brain brief` を実行し、進行中案件・未処理 `00-inbox/`・反復シグナルを把握する。
     - **検索・記録・運用ルール**: 検索は `brain find "<語>"`、閲覧は `brain read`、記録は `brain capture` / `brain journal add` / `brain note new` を使用し、運用規則は `${cfg.vaultPath}/AGENTS.md` を正本とする。
   '';
@@ -90,18 +90,8 @@ in
     programs.codexCli.extraInstructions = [ obsidianBrainInstructions ];
     programs.antigravityCli.extraInstructions = [ obsidianBrainInstructions ];
 
-    # Vault 自体が持つ .agents/skills/obsidian-brain/SKILL.md を
-    # Claude Code, Antigravity CLI, Orca の各グローバルスキルへ直結する。
-    home.file.".claude/skills/obsidian-brain/SKILL.md".source =
-      config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/obsidian-brain/SKILL.md";
-    home.file.".agents/skills/obsidian-brain/SKILL.md".source =
-      config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/obsidian-brain/SKILL.md";
-    home.file.".gemini/skills/obsidian-brain/SKILL.md".source =
-      config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/obsidian-brain/SKILL.md";
-    home.file.".gemini/config/skills/obsidian-brain/SKILL.md".source =
-      config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/obsidian-brain/SKILL.md";
-    home.file."${orcaChatSkillsDir}/obsidian-brain/SKILL.md".source =
-      config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/obsidian-brain/SKILL.md";
+    # Vault 自体が持つ .agents/skills/brain-reflect/SKILL.md を
+    # Claude Code, Codex, Antigravity CLI, Orca の各グローバルスキルへ直結する。
     home.file.".claude/skills/brain-reflect/SKILL.md".source =
       config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/brain-reflect/SKILL.md";
     home.file.".agents/skills/brain-reflect/SKILL.md".source =
