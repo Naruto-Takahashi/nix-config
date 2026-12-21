@@ -1,15 +1,14 @@
 # =========================================================================
-# Obsidian External Brain (Medallion × Johnny.Decimal 1X.YZ) 連携モジュール
+# Obsidian External Brain (agent-brain CLI: `brain`) 連携モジュール
 # =========================================================================
 # 責務の分離:
-# - Vault構造・ルール・Skill (.agents/skills/obsidian-brain/SKILL.md) および
-#   機械実行スクリプト本体 (_scripts/ob.sh, _scripts/sync.sh, _scripts/check-secrets.sh) は
-#   すべて obsidian-vault リポジトリ側が正本として自己完結保持する。
+# - Vault構造・ルール (AGENTS.md)・スキル (.agents/skills/brain-reflect/SKILL.md) および
+#   自動同期スクリプト (_scripts/sync.sh) は obsidian-vault リポジトリ側が正本として保持する。
 # - 本モジュール (nix-config) は純粋な OS インフラ配線のみを担う:
-#   1. ripgrep / git / gitleaks 等の依存を PATH に保証して Vault 内の _scripts/*.sh を呼ぶラッパー
-#   2. Claude Code / Antigravity CLI の skills ディレクトリから Vault 内 SKILL.md への結線
-#   3. グローバル指示 (CLAUDE.md / GEMINI.md) への最小ポインタ注入
-#   4. 30分おきの自動同期タイマー (Linux: systemd.user / macOS: launchd.agents)
+#   1. `AGENT_BRAIN_VAULT` / `OBSIDIAN_VAULT_PATH` 環境変数の設定
+#   2. Claude Code / Codex / Antigravity / Orca のグローバルスキルへの `brain-reflect` 結線
+#   3. グローバル指示 (CLAUDE.md / GEMINI.md / AGENTS.md) への最小ポインタ注入
+#   4. 30分おきの自動同期タイマー (`obsidian-vault-sync`、Linux: systemd / macOS: launchd)
 {
   config,
   pkgs,

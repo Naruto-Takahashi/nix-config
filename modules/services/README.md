@@ -1,79 +1,39 @@
-# Obsidian External Brain (メダリオン構造 × 軽量 Johnny.Decimal)
+# Obsidian External Brain 連携 (`modules/services/obsidian-brain.nix`)
 
-> **役割**: Obsidian を日常管理・AI エージェントの外部脳として使う連携基盤 (`ob` CLI / 共通 Skill / 自動 Git 同期)
-> **対象ホスト**: 全ホスト
-> **対になる実装**: なし
-> **注意**: Vault の記録規則は Vault 側の AGENTS.md が正本
+全 OS 共通で、Obsidian Vault（`obsidian-vault`）を [`agent-brain`](https://github.com/Naruto-Takahashi/agent-brain)（CLI: `brain`）ベースの AI 外部脳として運用するためのインフラ配線モジュール。
 
-**全OS共通 (WSL2 / macOS / NixOS / Distrobox)** です。[modules/services/obsidian-brain.nix](obsidian-brain.nix) および [modules/ai/claude-code/default.nix](../ai/claude-code/default.nix) で管理されている、Obsidian の Vault を日常・大学・研究・開発すべての一元管理基盤および AI エージェントの「外部脳」として使う仕組みです。
+## 責務の分離
 
----
+- **正本（`obsidian-vault` 側）**: Vault 構造・`AGENTS.md`・`_brain/config.toml`・`.agents/skills/brain-reflect/SKILL.md`・`_scripts/sync.sh`
+- **エンジン（`agent-brain`）**: 単一バイナリ CLI `brain`（`~/.local/bin/brain`）
+- **OS 配線（本モジュール `nix-config`）**:
+  1. 環境変数 `AGENT_BRAIN_VAULT` / `OBSIDIAN_VAULT_PATH` の設定
+  2. Claude Code / Codex / Antigravity / Orca への `brain-reflect` スキル symlink 結線
+  3. グローバル指示（`CLAUDE.md` / `GEMINI.md` / `AGENTS.md`）への最小ポインタ注入（`brain brief` 案内）
+  4. 30 分おきの双方向 Git 自動同期タイマー（`obsidian-vault-sync`、macOS: launchd / Linux: systemd）
 
-## 1. 設計思想
-
-1. **入り口の一本化 (`AGENTS.md`)**:
-   - Vault ルートの `AGENTS.md` を唯一の入り口とし、`CLAUDE.md` は `@AGENTS.md` を参照します。
-   - 詳細な手順書は `.agents/skills/obsidian-brain/SKILL.md` に格納され、`nix-config` が `~/.claude/skills/obsidian-brain/SKILL.md` と `~/.gemini/config/skills/obsidian-brain/SKILL.md` へシンボリックリンクで直結します。
-2. **メダリオン3層 × Johnny.Decimal**:
-   - 最上位フォルダは Johnny.Decimal の領域として10刻みの番号を持ちます。GitHub でマシン間共有される領域は `00`〜`40`、Git 管理外（`.gitignore`）の領域は **`90`番台** です。
-   - **ブロンズ層 (`30-resources/`)**: 調べた記録・外部資料の原本（書き換えない一次データ）。
-   - **シルバー層 (`10-knowledge/`)**: 自分に関する事実と、理解・再構成した知識（**分類 `11`〜`17` × ID `1X.YZ` ＋ 日本語タイトル**。ノート間のリンクはファイル名だけで書く）。
-   - **ゴールド層 (`20-output/`)**: 研究・開発プロジェクトや最終成果物。
-3. **安全性 (`90-local/` の Git 除外 ＋ `gitleaks` 検査)**:
-   - 領域 `90-local/` の認証情報・個人情報 (`91-private/`)、大容量ファイル (`92-storage/`)、削除代わりの退避先 (`99-trash/`) は `.gitignore` で保護されます。
-   - さらに `obsidian-vault-sync`（および `_scripts/check-secrets.sh`）がコミット直前に **`gitleaks protect --staged`** を実行し、万一 Git 管理領域に API キー等の機密情報が紛れ込んでいた場合は自動でコミットをブロックします。
-
----
-
-## 2. Vault ディレクトリ構成
+## Vault 標準構成（`agent-brain v0.1.1`）
 
 ```text
 obsidian-vault/
-├── AGENTS.md                        # 唯一の入り口ファイル (CLAUDE.md は @AGENTS.md 参照)
-├── .agents/skills/obsidian-brain/   # エージェントの手順書 (SKILL.md)
-├── _scripts/                        # 機械で動かすスクリプト (ob.sh, sync.sh, check-secrets.sh)
-│
-│  === [Git管理領域: 00〜40 の領域] ===
-├── 00-rules/                        # 運用ルールの正本 (行動原則・キュレーション・記述規約・教訓)
-├── 10-knowledge/                    # 【シルバー層】事実・整理した知識 (分類 1X × ID 1X.YZ × 日本語タイトル。一覧の正本は Vault の AGENTS.md §2)
-│   ├── 11-self/  12-cs-fundamentals/  13-languages/  14-ai-security/
-│   └── 15-devtools-infra/  16-academic-career/  17-life-general/
-├── 20-output/                       # 【ゴールド層】成果物・進行中プロジェクト (<project>/Status.md)
-├── 30-resources/                    # 【ブロンズ層】調べた記録・外部資料の原本 (<project>/ か 1X-<分類>/ に置く。書き換えない)
-├── 40-daily/                        # 日誌 (YYYY/MM/YYYY-MM-DD.md)・現在地 (PICKUP.md)・テンプレート (_templates/)
-│
-│  === [Git管理外領域 (.gitignore): 領域 90] ===
-└── 90-local/                        # 領域 90-99 (Git管理外)
-    ├── 91-private/                  #   認証・個人情報・機密メモ
-    ├── 92-storage/                  #   大容量ファイル：動画・PDF・エクスポート原本等
-    └── 99-trash/                    #   削除の代わりの退避先
+├── 00-inbox/          # Create-only 未処理投入口
+├── 10-journal/        # 人間日誌 (YYYY/MM/YYYY-MM-DD.md) + AI events/
+├── 20-sources/        # Write-once 外部一次情報原本
+├── 30-notes/          # 永続知識・進行中案件 (<project>/<project>.md)・self/
+├── 90-local/          # Git 除外 (private/・blob/・trash/)
+├── _brain/            # config.toml・checks/*.toml・views/*.base・templates/
+├── .agents/skills/    # Agent Skills 標準 (brain-reflect)
+└── _scripts/          # sync.sh・lit_search.py
 ```
 
----
+## 主なコマンド
 
-## 3. 専用 CLI `ob` コマンド
-
-| コマンド | 動作 |
+| コマンド | 役割 |
 | :--- | :--- |
-| `ob` / `ob pickup` | `40-daily/PICKUP.md` と今日の日誌を表示 |
-| `ob path` | 現在の環境の Vault パスを表示 |
-| `ob today [--print]` | 今日の日誌 (`40-daily/YYYY/MM/YYYY-MM-DD.md`) を生成して `$EDITOR` で開く |
-| `ob memo <text...>` | 今日の日誌に `- HH:MM <text>` を1行即追記 |
-| `ob journal <title> [summary...]` | 今日の日誌に AI セッション要約を追記（標準入力も可） |
-| `ob note <cat> <title> [proj]` | 日本語タイトル＋フロントマター付きノートを作成 (`cat`: `10`〜`16` / `output` / `resource` / `daily` / `private`) |
-| `ob search <query>` | `ripgrep` で Vault 内を高速全文検索 |
-| `ob list [subdir]` | Vault 内のノート一覧を表示 |
-| `ob sync` | `gitleaks` 検査付きの双方向 Git 同期を実行 |
-
----
-
-## 4. 関連ファイル
-
-| ファイル | 役割 |
-| :--- | :--- |
-| `<Vault>/AGENTS.md` | Vault 全体の唯一の入り口ファイル (`CLAUDE.md` は `@AGENTS.md` 参照) |
-| `<Vault>/.agents/skills/obsidian-brain/SKILL.md` | 外部脳運用の手順書 (Claude Code / Antigravity 共通 Skill 正本) |
-| `<Vault>/_scripts/ob.sh`, `sync.sh`, `check-secrets.sh` | `ob` CLI 本体・双方向 Git 同期・`gitleaks` 機密検査スクリプトの正本 |
-| `modules/services/obsidian-brain.nix` | `services.obsidianBrain` オプション・Nix 依存解決ラッパー・Skill 配線・自動同期タイマー |
-| `modules/ai/claude-code/default.nix`, `CLAUDE.md` | `~/.claude/CLAUDE.md` の生成・Claude Code 設定 |
-| `modules/ai/antigravity/default.nix`, `GEMINI.md` | `~/.gemini/GEMINI.md` の生成・Antigravity CLI 設定 |
+| `brain brief` | 起動時の進行中案件・未処理 `00-inbox/`・反復シグナルを固定予算で表示 |
+| `brain find "<語>"` | 日本語 2-gram FTS5 検索（`superseded` は最新決定へ自動案内） |
+| `brain read "<target>"` | `rev` 付き閲覧（外部原本は Nonce ラップ） |
+| `brain capture` / `journal add` / `note new` | 安全な追記・新規起票 |
+| `brain reflect --prepare` / `--apply` | `00-inbox/` 整理・スキル昇格・機械チェック卒業と元ルール退役 |
+| `brain check --staged` / `brain doctor` | `pre-commit` ガード（`gitleaks` 含む）・環境診断 |
+| `obsidian-vault-sync` | `brain check --staged` 検査付き双方向 Git 同期（30 分自動実行＋手動実行可） |
