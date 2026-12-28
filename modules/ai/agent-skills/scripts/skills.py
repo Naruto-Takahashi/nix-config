@@ -25,7 +25,16 @@ LIBRARY_DIR = os.path.join(
     os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "agent-skills"
 )
 PROJECT_LINK_DIRS = (".claude/skills", ".agents/skills")
-GLOBAL_SKILL_DIRS = ("~/.claude/skills", "~/.agents/skills", "~/.gemini/skills")
+# default.nix の配置先と揃える
+GLOBAL_SKILL_DIRS = (
+    "~/.claude/skills",
+    "~/.agents/skills",
+    "~/.gemini/skills",
+    "~/.gemini/config/skills",
+    "~/Library/Application Support/orca/antigravity-chat/config/skills"
+    if sys.platform == "darwin"
+    else "~/.config/orca/antigravity-chat/config/skills",
+)
 BUCKETS = ("localRepoSkills", "externalLocalSkills", "upstreamSkills", "projectSkills", "externallyManaged")
 UPDATE_WORKFLOWS = ("update-skills", "update-flake-lock")
 

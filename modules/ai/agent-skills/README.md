@@ -14,7 +14,7 @@
 | 自作 (他リポジトリ) | mochi-pet / academic-slides | `~/ghq/github.com/Naruto-Takahashi/` 以下 |
 | 自作 (このリポジトリ) | [docs-site-design](skills/docs-site-design/SKILL.md) / [dads-figure](skills/dads-figure/SKILL.md) / [ui-interaction-reference](skills/ui-interaction-reference/SKILL.md) / [avatar-motion-reference](skills/avatar-motion-reference/SKILL.md) / [engineering-qa-security-reference](skills/engineering-qa-security-reference/SKILL.md) / [orca-parallel-workers](skills/orca-parallel-workers/SKILL.md) | `skills/` 以下 |
 | プロジェクト単位 | typst / tikz / pgfplots / yomiyasu / scientific-visualization / design-image-to-code / extract-design | `catalog.json` の `rev` で固定。`just skills-link` で有効化 |
-| 対象外 (他が管理) | brain-reflect (obsidian-vault) / orca-cli (Orca) / orca-computer-use (Orca) / orchestration (Orca) / synced (Claude Code) | それぞれの管理元が配置 |
+| 対象外 (他が管理) | brain-reflect (obsidian-vault) / computer-use (Orca) / orca-cli (Orca) / orca-computer-use (Orca) / orchestration (Orca) / synced (Claude Code) | それぞれの管理元が配置 |
 <!-- SKILLS-TABLE:END -->
 
 ## 置き方の決め方
