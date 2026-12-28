@@ -18,43 +18,16 @@
       flake = false;
     };
 
-    # AI エージェント用スキルの上流リポジトリ (modules/ai/agent-skills)。
-    # flake.lock で固定し、採用中のスキルに変更があった週だけ update-skills workflow が PR で更新する。
-    # プロジェクト単位で使うスキルは flake input にせず、catalog.json の projectSkills で固定する。
-    vercel-skills = {
-      url = "github:vercel-labs/skills";
-      flake = false;
-    };
+    # リポジトリに複製を置けない AI スキルだけ、上流を直接取り込む (modules/ai/agent-skills)。
+    # 他のスキルの本体と版は、非公開の agent-skills リポジトリで管理する。
+    # Anthropic の pdf / xlsx (ライセンスが複製の保持を禁じている)
     anthropic-skills = {
       url = "github:anthropics/skills";
-      flake = false;
-    };
-    vercel-agent-skills = {
-      url = "github:vercel-labs/agent-skills";
-      flake = false;
-    };
-    mattpocock-skills = {
-      url = "github:mattpocock/skills";
-      flake = false;
-    };
-    # Apple 流の流れるような動き・ジェスチャー設計を Web 向けに直したスキル (MIT)
-    emilkowalski-skills = {
-      url = "github:emilkowalski/skills";
-      flake = false;
-    };
-    # 一次情報までたどるリサーチスキル (MIT)
-    imozuru-skills = {
-      url = "github:MaryCache/imozuru";
       flake = false;
     };
     # プロダクトのローンチ動画を HTML + GSAP で作るスキル (MIT)。bin/om が repo 直下の cli/ を使うので repo ごと取り込む
     huashu-motion-skills = {
       url = "github:alchaincyf/huashu-motion";
-      flake = false;
-    };
-    # X (Twitter) の投稿・スレッド・返信を、ログインも API キーも無しで読むスキル (MIT)。リポジトリ直下がスキル本体
-    x-post-reader-skills = {
-      url = "github:escape9th/x-post-reader";
       flake = false;
     };
 
@@ -86,14 +59,8 @@
         inherit kanagawa-dragon-yazi;
         skillSources = {
           inherit (inputs)
-            vercel-skills
             anthropic-skills
-            vercel-agent-skills
-            mattpocock-skills
-            emilkowalski-skills
-            imozuru-skills
             huashu-motion-skills
-            x-post-reader-skills
             ;
         };
       };

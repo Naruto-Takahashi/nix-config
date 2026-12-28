@@ -36,22 +36,6 @@
         "type": "github"
       }
     },
-    "emilkowalski-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798327949,
-        "narHash": "sha256-wwI2Vj4vN7mpsE7R67dHyMjGRtdeEvBWMsO8sV3ZgVg=",
-        "owner": "emilkowalski",
-        "repo": "skills",
-        "rev": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
-        "type": "github"
-      },
-      "original": {
-        "owner": "emilkowalski",
-        "repo": "skills",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -88,22 +72,6 @@
         "type": "github"
       }
     },
-    "imozuru-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797272749,
-        "narHash": "sha256-HZUJuvMnwHOrxhSr/x4Q5ceFewaeWi8u51iQbgvjx0g=",
-        "owner": "MaryCache",
-        "repo": "imozuru",
-        "rev": "e9088064ea1ad4bd714d65791c9619a1a856e14b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "MaryCache",
-        "repo": "imozuru",
-        "type": "github"
-      }
-    },
     "kanagawa-dragon-yazi": {
       "flake": false,
       "locked": {
@@ -117,22 +85,6 @@
       "original": {
         "owner": "Naruto-Takahashi",
         "repo": "kanagawa-dragon.yazi",
-        "type": "github"
-      }
-    },
-    "mattpocock-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798407219,
-        "narHash": "sha256-eypp4zpMWzfbE2vC3VZoNG/eOM4QcpPye50PMTPE6L4=",
-        "owner": "mattpocock",
-        "repo": "skills",
-        "rev": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mattpocock",
-        "repo": "skills",
         "type": "github"
       }
     },
@@ -176,65 +128,11 @@
       "inputs": {
         "anthropic-skills": "anthropic-skills",
         "darwin": "darwin",
-        "emilkowalski-skills": "emilkowalski-skills",
         "home-manager": "home-manager",
         "huashu-motion-skills": "huashu-motion-skills",
-        "imozuru-skills": "imozuru-skills",
         "kanagawa-dragon-yazi": "kanagawa-dragon-yazi",
-        "mattpocock-skills": "mattpocock-skills",
         "nix-index-database": "nix-index-database",
-        "nixpkgs": "nixpkgs",
-        "vercel-agent-skills": "vercel-agent-skills",
-        "vercel-skills": "vercel-skills",
-        "x-post-reader-skills": "x-post-reader-skills"
-      }
-    },
-    "vercel-agent-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796992437,
-        "narHash": "sha256-Rb5i3wzD1HGmRdugEaF2CumdKrvGhL836EwHmWmFawQ=",
-        "owner": "vercel-labs",
-        "repo": "agent-skills",
-        "rev": "18e8440f8e9eebe072fe1617bf19af957e942a97",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vercel-labs",
-        "repo": "agent-skills",
-        "type": "github"
-      }
-    },
-    "vercel-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798007125,
-        "narHash": "sha256-KCy9dgiBi7Bi0sVlEYSzTZhrKg3Ign34QrLUkM1PJZs=",
-        "owner": "vercel-labs",
-        "repo": "skills",
-        "rev": "cf40f6eb937e8ec9212250622e95d59b276f6802",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vercel-labs",
-        "repo": "skills",
-        "type": "github"
-      }
-    },
-    "x-post-reader-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792326329,
-        "narHash": "sha256-WwvUSRwipijR2qfOwyXDUYha4lfUdaopu4HXU9sKsnY=",
-        "owner": "escape9th",
-        "repo": "x-post-reader",
-        "rev": "ff67d14ada6bc906640520a9d5de93a2c8cc18d8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "escape9th",
-        "repo": "x-post-reader",
-        "type": "github"
+        "nixpkgs": "nixpkgs"
       }
     }
   },
