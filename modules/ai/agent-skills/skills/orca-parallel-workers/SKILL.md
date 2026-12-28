@@ -1,9 +1,10 @@
 ---
 name: orca-parallel-workers
-description: Orca のワーカー（Claude・Codex・Agy）で Issue や作業を並列に進めるときの運用ルール。worktree の親子付けと Issue・PR の紐付け、worktree を常に少なく保つこと、エージェント・モデル・エフォートの割り振り、PR 前のクロスモデルレビュー（往復は最大 2 回）、人の判断を decision gate に載せること、終わったワーカーと worktree の片付け、利用上限への対処を定める。「並列で進めて」「ワーカーで片付けて」「Issue をじゃんじゃん」「Codex でレビューして」「クロスモデルレビュー」など、Orca で複数のワーカーを起動・監督するときは、orchestration スキルと一緒に必ず読む。1 行修正や単発の git 操作には使わない。
+description: >-
+  Orca で複数のワーカー (Claude・Codex・Agy) を起動・監督するときの運用ルール。worktree の作り方と片付け、モデルの割り振り、PR 前のクロスモデルレビュー、人の判断の扱いを定める。「並列で進めて」「ワーカーで片付けて」「Issue をじゃんじゃん」「Codex でレビューして」「クロスモデルレビュー」で、orchestration と一緒に必ず読む。1 行修正や単発の git 操作には使わない。
 metadata:
   origin: local
-  reviewed_at: "2026-12-21"
+  reviewed_at: "2026-12-28"
 ---
 
 # orca-parallel-workers: Orca の並列ワーカー運用
@@ -38,13 +39,15 @@ worktree は少ないほどユーザーの認知負荷が低い。常にでき�
 
 作業量・重要度・残りの利用枠から、親が自律的に決める。決めた割り振りは報告に 1 行で書く。
 
+現行モデル (2026-12-28 確認。版が上がったらここだけ直す): Sonnet = `claude-sonnet-5-6`、Opus = `claude-opus-5-6`、Codex = `gpt-6.2-sol`、Agy = `gemini-4-neon-<effort>`。
+
 | 作業 | 既定 | 上げる条件 | 下げる条件 |
 | --- | --- | --- | --- |
-| 実装（通常の機能・修正） | Claude Sonnet 5.5 medium | 設計判断・データ境界・判定ロジックに触る → Claude Opus 5.5 high | 機械的な修正 → Sonnet low |
-| PR 前のクロスモデルレビュー | Codex `gpt-6.2-sol` | ― | ― |
-| 実装者が Codex のときのレビュー | Claude Opus 5.5 high | ― | ― |
-| 機械的な作業（件数集計、文書の同期、リンク修正、定型の置換） | Agy Gemini 4 Neon low〜medium | ― | ― |
-| 大量の資料を読む調査・要約 | Agy Gemini 4 Neon medium | 結論が設計判断に直結 → Claude Opus | ― |
+| 実装（通常の機能・修正） | Claude Sonnet medium | 設計判断・データ境界・判定ロジックに触る → Claude Opus high | 機械的な修正 → Sonnet low |
+| PR 前のクロスモデルレビュー | Codex | ― | ― |
+| 実装者が Codex のときのレビュー | Claude Opus high | ― | ― |
+| 機械的な作業（件数集計、文書の同期、リンク修正、定型の置換） | Agy low〜medium | ― | ― |
+| 大量の資料を読む調査・要約 | Agy medium | 結論が設計判断に直結 → Claude Opus | ― |
 | 1 行修正、単発の git 操作、PR 本文の修正 | 親が自分で行う | ― | ― |
 
 - **別ベンダーで見る**: レビュー役は、実装者と別のベンダーのモデルにする。同じモデルは同じ見落としをしやすい。
