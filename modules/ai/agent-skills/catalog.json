@@ -83,7 +83,10 @@
     "huashu-motion": {
       "option": "enableVideoSkills",
       "input": "huashu-motion-skills",
-      "subpath": "skills/huashu-motion"
+      "subpath": "skills/huashu-motion",
+      "extraPaths": [
+        "cli"
+      ]
     },
     "x-post-reader": {
       "option": "enableSocialSkills",
@@ -124,6 +127,60 @@
       "option": "enableWorkflowSkills",
       "input": "anthropic-skills",
       "subpath": "skills/pdf"
+    }
+  },
+  "projectSkills": {
+    "typst": {
+      "repo": "lucifer1004/claude-skill-typst",
+      "rev": "59c0442a4bfa110be7924d9d4035ab774988dcd5",
+      "subpath": "skills/typst"
+    },
+    "tikz": {
+      "repo": "igbuend/grimbard",
+      "rev": "cde088f5d7ca2d4ab780cec1b6cac2f4cedf2007",
+      "subpath": "skills/tikz"
+    },
+    "pgfplots": {
+      "repo": "igbuend/grimbard",
+      "rev": "cde088f5d7ca2d4ab780cec1b6cac2f4cedf2007",
+      "subpath": "skills/pgfplots"
+    },
+    "yomiyasu": {
+      "repo": "nanaism/yomiyasu",
+      "rev": "f0b626fd7f7a4d466e0f6c6abb31dcd282c1164b",
+      "subpath": "skills/yomiyasu"
+    },
+    "scientific-visualization": {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "rev": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+      "subpath": "skills/scientific-visualization"
+    },
+    "design-image-to-code": {
+      "repo": "dkeken/codex-skills-alternative",
+      "rev": "68c441a222d39360e8ed215dac0c141efe7360ff",
+      "subpath": "skills/design-image-to-code"
+    },
+    "extract-design": {
+      "repo": "manavarya09/design-extract",
+      "rev": "a6e441460743aa0db478f01363b2c6876bbd761e",
+      "subpath": "skills/extract-design"
+    }
+  },
+  "externallyManaged": {
+    "brain-reflect": {
+      "owner": "obsidian-vault"
+    },
+    "orca-cli": {
+      "owner": "Orca"
+    },
+    "orca-computer-use": {
+      "owner": "Orca"
+    },
+    "orchestration": {
+      "owner": "Orca"
+    },
+    "synced": {
+      "owner": "Claude Code"
     }
   }
 }

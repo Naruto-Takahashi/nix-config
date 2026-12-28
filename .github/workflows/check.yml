@@ -16,6 +16,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # 自動更新の workflow が、作成した PR のブランチに対して起動する。
+  workflow_dispatch:
 
 jobs:
   eval:

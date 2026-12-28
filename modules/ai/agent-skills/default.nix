@@ -5,6 +5,7 @@
 # Orca (~/.agents/skills & ~/Library/Application Support/orca/antigravity-chat/config/skills)
 # に共通で配備する汎用エンジニアリング・ワークフロースキル群。
 # 台帳の正本は catalog.json に置き、上流リポジトリは flake inputs (flake.lock) で固定する。
+# catalog.json の projectSkills は常時読み込ませないため、ここでは配置しない (just skills-link で有効化)。
 {
   config,
   lib,
@@ -94,7 +95,7 @@ in
     enableResearchSkills = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "リサーチスキル (imozuru: 引用をたどって一次情報まで調べる) を配置するかどうか。";
+      description = "リサーチスキル (imozuru: 引用をたどって一次情報まで調べる / imogui: 集めた原文を統合する) を配置するかどうか。";
     };
 
     enableVideoSkills = lib.mkOption {

@@ -19,7 +19,8 @@
     };
 
     # AI エージェント用スキルの上流リポジトリ (modules/ai/agent-skills)。
-    # flake.lock で固定し、週次の update-flake-lock で他の依存と一緒に更新する。
+    # flake.lock で固定し、採用中のスキルに変更があった週だけ update-skills workflow が PR で更新する。
+    # プロジェクト単位で使うスキルは flake input にせず、catalog.json の projectSkills で固定する。
     vercel-skills = {
       url = "github:vercel-labs/skills";
       flake = false;

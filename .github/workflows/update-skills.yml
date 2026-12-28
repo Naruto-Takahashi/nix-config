@@ -1,0 +1,58 @@
+# 週1回、採用中の AI スキルに変更があった上流だけを更新する PR を作る。
+# スキルはエージェントが従う指示なので、OS の更新 (update-flake-lock) とは PR を分け、
+# 自動マージもしない。差分を読んでからマージする。
+# 判定と PR 本文の生成は modules/ai/agent-skills/scripts/skills.py が行う。
+name: update-skills
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 21 * * 6" # 毎週日曜 06:00 JST
+
+concurrency:
+  group: update-skills
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write # check の起動
+      contents: write
+      pull-requests: write
+    env:
+      BRANCH: automation/update-skills
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: DeterminateSystems/nix-installer-action@v16
+      - name: 上流を確認して更新
+        id: update
+        # 一部の上流が要対応 (SKILL.md の移動など) でも、残りの更新は PR にする。失敗は最後に報告する。
+        continue-on-error: true
+        run: python3 modules/ai/agent-skills/scripts/skills.py update --report "$RUNNER_TEMP/report.md"
+      - name: PR を作成または更新
+        run: |
+          if git diff --quiet; then
+            echo "採用中のスキルに更新はありません。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add flake.lock modules/ai/agent-skills/catalog.json
+          git commit -m "⬆️ chore(ai): 上流スキルを更新"
+          git push --force origin "$BRANCH"
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "⬆️ chore(ai): 上流スキルを更新" --body-file "$RUNNER_TEMP/report.md"
+          fi
+          # GITHUB_TOKEN で作った PR では check が自動起動しないので、明示的に起動する。
+          gh workflow run check.yml --ref "$BRANCH"
+      - name: 要対応の上流があれば失敗にする
+        if: steps.update.outcome == 'failure'
+        run: |
+          echo "::error::更新できなかった上流があります。「上流を確認して更新」のログを確認してください。"
+          exit 1

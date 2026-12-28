@@ -212,12 +212,25 @@ skills-status:
 
 # AI エージェント用スキルの台帳・メタデータ・README表の整合性を検査する
 skills-check:
+    python3 -B modules/ai/agent-skills/scripts/test_skills.py
     python3 modules/ai/agent-skills/scripts/skills.py check
 
 # catalog.json から modules/ai/agent-skills/README.md のスキル一覧表を再生成する
 skills-sync-readme:
     python3 modules/ai/agent-skills/scripts/skills.py sync-readme
 
-# 上流スキル用 flake input のみを更新し、リビジョン差分を表示する (target 未指定で全スキル input)
+# 上流スキルの更新の有無だけを調べる (書き換えない)
+skills-outdated target="":
+    python3 modules/ai/agent-skills/scripts/skills.py update --dry-run {{target}}
+
+# 採用中のスキルに変更がある上流だけを更新する (スキル名・input・リポジトリで絞り込み可)
 skills-update target="":
     python3 modules/ai/agent-skills/scripts/skills.py update {{target}}
+
+# プロジェクト単位のスキルを有効にする (例: just skills-link typst ~/papers)。引数なしは取得済みの版を揃える
+skills-link name="" project=".":
+    python3 modules/ai/agent-skills/scripts/skills.py link --base '{{invocation_directory()}}' {{ if name == "" { "" } else { quote(name) + " " + quote(project) } }}
+
+# プロジェクト単位のスキルを無効にする
+skills-unlink name project=".":
+    python3 modules/ai/agent-skills/scripts/skills.py unlink --base '{{invocation_directory()}}' {{quote(name)}} {{quote(project)}}
