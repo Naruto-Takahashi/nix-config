@@ -137,7 +137,7 @@
   "projectSkills": {
     "typst": {
       "repo": "lucifer1004/claude-skill-typst",
-      "rev": "59c0442a4bfa110be7924d9d4035ab774988dcd5",
+      "rev": "d2721226ef21b15ecbccb440a344302205027366",
       "subpath": "skills/typst"
     },
     "tikz": {
@@ -152,7 +152,7 @@
     },
     "yomiyasu": {
       "repo": "nanaism/yomiyasu",
-      "rev": "f0b626fd7f7a4d466e0f6c6abb31dcd282c1164b",
+      "rev": "c39bffbcac7461f8d93c4f7c0c379d691ad947bc",
       "subpath": "skills/yomiyasu"
     },
     "scientific-visualization": {
