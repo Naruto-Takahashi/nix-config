@@ -80,6 +80,11 @@
       "input": "imozuru-skills",
       "subpath": "skills/imozuru"
     },
+    "imogui": {
+      "option": "enableResearchSkills",
+      "input": "imozuru-skills",
+      "subpath": "skills/imogui"
+    },
     "huashu-motion": {
       "option": "enableVideoSkills",
       "input": "huashu-motion-skills",

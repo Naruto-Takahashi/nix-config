@@ -91,11 +91,11 @@
     "imozuru-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1795666502,
-        "narHash": "sha256-Bb6jSbA8EJ1UKbxdvlvFo9tnL+H6wE9XSmzjrinse70=",
+        "lastModified": 1797272749,
+        "narHash": "sha256-HZUJuvMnwHOrxhSr/x4Q5ceFewaeWi8u51iQbgvjx0g=",
         "owner": "MaryCache",
         "repo": "imozuru",
-        "rev": "d33a9d8b261293b6051ec74f135f6b726d58b1be",
+        "rev": "e9088064ea1ad4bd714d65791c9619a1a856e14b",
         "type": "github"
       },
       "original": {
