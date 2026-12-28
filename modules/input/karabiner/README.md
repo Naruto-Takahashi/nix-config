@@ -31,6 +31,7 @@
 ### Space レイヤー (Space を押したまま)
 
 Space 単押しは、普通のスペース。他のキーと一緒に押すとレイヤーになる (`tap-hold` と同じ判定)。
+**Minecraft (Java 版) が前面にある間は無効**になり、Space はそのまま通常のキーとして届く (`frontmost_application_unless` + `file_paths` で判定。ゲーム本体は `bundle_identifier` を持たない `java` プロセスとして動くため)。
 
 | キー | 動作 | キー | 動作 |
 | :--- | :--- | :--- | :--- |
