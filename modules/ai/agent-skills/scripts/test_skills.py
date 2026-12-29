@@ -19,19 +19,19 @@ class CatalogTest(unittest.TestCase):
         return skills.check_catalog(cat, self.nodes, have)
 
     def test_ok(self):
-        self.assertEqual(self.check(catalog(a={"path": "own/a", "global": True}), {"own/a"}), ([], []))
+        self.assertEqual(self.check(catalog(a={"path": "first-party/a", "global": True}), {"first-party/a"}), ([], []))
 
     def test_missing_body_is_error_only_when_cloned(self):
-        cat = catalog(a={"path": "own/a", "global": True})
+        cat = catalog(a={"path": "first-party/a", "global": True})
         self.assertEqual(len(self.check(cat, set())[0]), 1)
         self.assertEqual(tuple(map(len, self.check(cat, None))), (0, 1))
 
     def test_duplicate_bad_path_and_flag(self):
-        cat = catalog(pdf={"path": "own/pdf", "global": True}, b={"path": "own/x", "global": "true"})
-        self.assertEqual(len(self.check(cat, {"own/pdf"})[0]), 3)
+        cat = catalog(pdf={"path": "first-party/pdf", "global": True}, b={"path": "first-party/x", "global": "true"})
+        self.assertEqual(len(self.check(cat, {"first-party/pdf"})[0]), 3)
 
     def test_unregistered_is_warning(self):
-        self.assertEqual(self.check(catalog(), {"own/new"}), ([], ["catalog.json に未登録のスキル: own/new"]))
+        self.assertEqual(self.check(catalog(), {"first-party/new"}), ([], ["catalog.json に未登録のスキル: first-party/new"]))
 
 
 if __name__ == "__main__":
