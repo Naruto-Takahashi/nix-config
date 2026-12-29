@@ -1,129 +1,47 @@
 {
-  "localRepoSkills": {
-    "docs-site-design": {
-      "option": "enableLocalSkills",
-      "description": "静かで読みやすいドキュメントサイト・図表集のデザイン一式"
-    },
-    "dads-figure": {
-      "option": "enableLocalSkills",
-      "description": "デジタル庁デザインシステム (DADS) の知見で作る図表スキル"
-    },
-    "ui-interaction-reference": {
-      "option": "enableLocalSkills",
-      "description": "UI・フロントエンド・LP・チャット画面の設計リファレンス"
-    },
-    "avatar-motion-reference": {
-      "option": "enableLocalSkills",
-      "description": "1枚絵からの2Dアバターパーツ設計・リグ・音声反応・UI反応リファレンス"
-    },
-    "engineering-qa-security-reference": {
-      "option": "enableLocalSkills",
-      "description": "品質・テスト・公開前セキュリティ設計リファレンス"
-    },
-    "orca-parallel-workers": {
-      "option": "enableLocalSkills",
-      "description": "Orca の並列ワーカー運用 (worktree 親子付け・割り振り・クロスモデルレビュー・片付け)"
-    }
+  "skills": {
+    "docs-site-design": {"path": "own/docs-site-design", "global": true},
+    "dads-figure": {"path": "own/dads-figure", "global": true},
+    "ui-interaction-reference": {"path": "own/ui-interaction-reference", "global": true},
+    "avatar-motion-reference": {"path": "own/avatar-motion-reference", "global": true},
+    "engineering-qa-security-reference": {"path": "own/engineering-qa-security-reference", "global": true},
+    "orca-parallel-workers": {"path": "own/orca-parallel-workers", "global": true},
+    "mochi-pet": {"path": "own/mochi-pet", "global": true},
+    "academic-slides": {"path": "own/academic-slides", "global": true},
+    "find-skills": {"path": "upstream/find-skills", "global": true},
+    "frontend-design": {"path": "upstream/frontend-design", "global": true},
+    "web-design-guidelines": {"path": "upstream/web-design-guidelines", "global": true},
+    "apple-design": {"path": "upstream/apple-design", "global": true},
+    "improve-codebase-architecture": {"path": "upstream/improve-codebase-architecture", "global": true},
+    "codebase-design": {"path": "upstream/codebase-design", "global": true},
+    "domain-modeling": {"path": "upstream/domain-modeling", "global": true},
+    "imozuru": {"path": "upstream/imozuru", "global": true},
+    "imogui": {"path": "upstream/imogui", "global": true},
+    "x-post-reader": {"path": "upstream/x-post-reader", "global": true},
+    "grill-me": {"path": "upstream/grill-me", "global": true},
+    "grilling": {"path": "upstream/grilling", "global": true},
+    "grill-with-docs": {"path": "upstream/grill-with-docs", "global": true},
+    "diagnosing-bugs": {"path": "upstream/diagnosing-bugs", "global": true},
+    "skill-creator": {"path": "upstream/skill-creator", "global": true},
+    "typst": {"path": "upstream/typst", "global": false},
+    "tikz": {"path": "upstream/tikz", "global": false},
+    "pgfplots": {"path": "upstream/pgfplots", "global": false},
+    "yomiyasu": {"path": "upstream/yomiyasu", "global": false},
+    "scientific-visualization": {"path": "upstream/scientific-visualization", "global": false},
+    "design-image-to-code": {"path": "upstream/design-image-to-code", "global": false},
+    "extract-design": {"path": "upstream/extract-design", "global": false}
   },
-  "externalLocalSkills": {
-    "mochi-pet": {
-      "option": "enableLocalSkills",
-      "repo": "mochi-pet",
-      "subpath": "skills/mochi-pet",
-      "description": "デスクトップペット「もちペット」の開発・拡張の知見と手順"
-    },
-    "academic-slides": {
-      "option": "enableLocalSkills",
-      "repo": "academic-slides",
-      "subpath": "skills/academic-slides",
-      "description": "学術スライドを DADS Wine で作る手順と判断基準"
-    }
+  "nixSkills": {
+    "huashu-motion": {"input": "huashu-motion-skills", "subpath": "skills/huashu-motion", "extraPaths": ["cli"], "global": true},
+    "xlsx": {"input": "anthropic-skills", "subpath": "skills/xlsx", "global": true},
+    "pdf": {"input": "anthropic-skills", "subpath": "skills/pdf", "global": true}
   },
-  "upstreamSkills": {
-    "find-skills": {
-      "option": "enableFindSkills",
-      "input": "vercel-skills",
-      "subpath": "skills/find-skills"
-    },
-    "frontend-design": {
-      "option": "enableFrontendSkills",
-      "input": "anthropic-skills",
-      "subpath": "skills/frontend-design"
-    },
-    "web-design-guidelines": {
-      "option": "enableFrontendSkills",
-      "input": "vercel-agent-skills",
-      "subpath": "skills/web-design-guidelines"
-    },
-    "apple-design": {
-      "option": "enableFrontendSkills",
-      "input": "emilkowalski-skills",
-      "subpath": "skills/apple-design"
-    },
-    "improve-codebase-architecture": {
-      "option": "enableArchitectureSkills",
-      "input": "mattpocock-skills",
-      "subpath": "skills/engineering/improve-codebase-architecture"
-    },
-    "codebase-design": {
-      "option": "enableArchitectureSkills",
-      "input": "mattpocock-skills",
-      "subpath": "skills/engineering/codebase-design"
-    },
-    "domain-modeling": {
-      "option": "enableArchitectureSkills",
-      "input": "mattpocock-skills",
-      "subpath": "skills/engineering/domain-modeling"
-    },
-    "imozuru": {
-      "option": "enableResearchSkills",
-      "input": "imozuru-skills",
-      "subpath": "skills/imozuru"
-    },
-    "huashu-motion": {
-      "option": "enableVideoSkills",
-      "input": "huashu-motion-skills",
-      "subpath": "skills/huashu-motion"
-    },
-    "x-post-reader": {
-      "option": "enableSocialSkills",
-      "input": "x-post-reader-skills",
-      "subpath": ""
-    },
-    "grill-me": {
-      "option": "enableWorkflowSkills",
-      "input": "mattpocock-skills",
-      "subpath": "skills/productivity/grill-me"
-    },
-    "grilling": {
-      "option": "enableWorkflowSkills",
-      "input": "mattpocock-skills",
-      "subpath": "skills/productivity/grilling"
-    },
-    "grill-with-docs": {
-      "option": "enableWorkflowSkills",
-      "input": "mattpocock-skills",
-      "subpath": "skills/engineering/grill-with-docs"
-    },
-    "diagnosing-bugs": {
-      "option": "enableWorkflowSkills",
-      "input": "mattpocock-skills",
-      "subpath": "skills/engineering/diagnosing-bugs"
-    },
-    "skill-creator": {
-      "option": "enableWorkflowSkills",
-      "input": "anthropic-skills",
-      "subpath": "skills/skill-creator"
-    },
-    "xlsx": {
-      "option": "enableWorkflowSkills",
-      "input": "anthropic-skills",
-      "subpath": "skills/xlsx"
-    },
-    "pdf": {
-      "option": "enableWorkflowSkills",
-      "input": "anthropic-skills",
-      "subpath": "skills/pdf"
-    }
+  "externallyManaged": {
+    "brain-reflect": {"owner": "obsidian-vault"},
+    "computer-use": {"owner": "Orca"},
+    "orca-cli": {"owner": "Orca"},
+    "orca-computer-use": {"owner": "Orca"},
+    "orchestration": {"owner": "Orca"},
+    "synced": {"owner": "Claude Code"}
   }
 }

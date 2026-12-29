@@ -78,6 +78,7 @@ OS ごとにツールが違うため、同じ役割の実装が複数ある (キ
 | ホストの追加・削除 | `flake.nix`、`justfile` (`switch` のホスト判定)、`.github/workflows/check.yml`、`hosts/<ホスト>/README.md`、[README](README.md) の「対応表」、[docs/README.md](docs/README.md)、`docs/setup-*.md` |
 | ツールの追加・削除 | そのツールの `README.md`、使うホストの `imports`、使うホストの `hosts/<ホスト>/README.md`、[README](README.md) の「対応表」 |
 | 対になる実装の追加・削除 | 該当ファイル両方の `SYNC-PAIR`、[README](README.md) の一覧、関係するホストの `README.md` |
+| AI スキルの追加・削除 | 本体を `agent-skills` リポジトリに置き、`modules/ai/agent-skills/catalog.json` に登録して `just skills-sync-readme` ([手順](modules/ai/agent-skills/README.md#スキルを足す選ぶ)) |
 | ファイル・フォルダの移動 | 他のファイルからのリンクとコメント (`git grep -n <旧パス>` で確認)、`SYNC-PAIR` |
 
 ## 7. 検査コマンド
@@ -88,6 +89,7 @@ OS ごとにツールが違うため、同じ役割の実装が複数ある (キ
 | `just check-links` | 全 `*.md` の相対リンクが実在するか |
 | `just check-sync` | `SYNC-PAIR` の参照先が実在し、相互参照になっているか |
 | `just check-sync-changed [比較元]` | 変更したファイルの対になる実装が、同じ変更に含まれているか (警告のみ) |
+| `just skills-check` | AI スキルの台帳の検査 (`just lint` に含まれる)。本体の検査は `agent-skills` 側の `just check` |
 | `just check` | 全構成の評価 (`nix flake check`) |
 | `just fmt` | Nix コードの整形 |
 

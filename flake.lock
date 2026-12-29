@@ -3,11 +3,11 @@
     "anthropic-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1791571549,
-        "narHash": "sha256-+UIqBnzyeIOvJSKYaDaE3GYPEpLw7qQqyUw5S971AfU=",
+        "lastModified": 1797968997,
+        "narHash": "sha256-xpSuQcB2C81rJ4PZmTVooP7ZImtxVAbYtRzOsiNC2/I=",
         "owner": "anthropics",
         "repo": "skills",
-        "rev": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+        "rev": "719bc4d770751e89b8937629f83a2f87bcdef070",
         "type": "github"
       },
       "original": {
@@ -33,22 +33,6 @@
       "original": {
         "owner": "LnL7",
         "repo": "nix-darwin",
-        "type": "github"
-      }
-    },
-    "emilkowalski-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797165603,
-        "narHash": "sha256-FifY5w/2MoqJJgZE2iy6BjAVxdR+dP8K5iIPfJofjl0=",
-        "owner": "emilkowalski",
-        "repo": "skills",
-        "rev": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "emilkowalski",
-        "repo": "skills",
         "type": "github"
       }
     },
@@ -88,22 +72,6 @@
         "type": "github"
       }
     },
-    "imozuru-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795666502,
-        "narHash": "sha256-Bb6jSbA8EJ1UKbxdvlvFo9tnL+H6wE9XSmzjrinse70=",
-        "owner": "MaryCache",
-        "repo": "imozuru",
-        "rev": "d33a9d8b261293b6051ec74f135f6b726d58b1be",
-        "type": "github"
-      },
-      "original": {
-        "owner": "MaryCache",
-        "repo": "imozuru",
-        "type": "github"
-      }
-    },
     "kanagawa-dragon-yazi": {
       "flake": false,
       "locked": {
@@ -117,22 +85,6 @@
       "original": {
         "owner": "Naruto-Takahashi",
         "repo": "kanagawa-dragon.yazi",
-        "type": "github"
-      }
-    },
-    "mattpocock-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797408440,
-        "narHash": "sha256-V1gRjNynwS7h9vvNZFKvV4q9OqxQ4WM87QyYiLeGOP8=",
-        "owner": "mattpocock",
-        "repo": "skills",
-        "rev": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mattpocock",
-        "repo": "skills",
         "type": "github"
       }
     },
@@ -176,65 +128,11 @@
       "inputs": {
         "anthropic-skills": "anthropic-skills",
         "darwin": "darwin",
-        "emilkowalski-skills": "emilkowalski-skills",
         "home-manager": "home-manager",
         "huashu-motion-skills": "huashu-motion-skills",
-        "imozuru-skills": "imozuru-skills",
         "kanagawa-dragon-yazi": "kanagawa-dragon-yazi",
-        "mattpocock-skills": "mattpocock-skills",
         "nix-index-database": "nix-index-database",
-        "nixpkgs": "nixpkgs",
-        "vercel-agent-skills": "vercel-agent-skills",
-        "vercel-skills": "vercel-skills",
-        "x-post-reader-skills": "x-post-reader-skills"
-      }
-    },
-    "vercel-agent-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787924167,
-        "narHash": "sha256-tTSJf53OQltUfxTH4hdqcnw5ywCjCZP8/JqQ593cyB8=",
-        "owner": "vercel-labs",
-        "repo": "agent-skills",
-        "rev": "063bee94c3f4df8453406c830b0a7df0f2860278",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vercel-labs",
-        "repo": "agent-skills",
-        "type": "github"
-      }
-    },
-    "vercel-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792442059,
-        "narHash": "sha256-YfWThEnWqsb1Dy3D/2m+VwLZdTjglEocyuD58WlZSrY=",
-        "owner": "vercel-labs",
-        "repo": "skills",
-        "rev": "a80e4c9d12d607631249d4d7d059f835d4b2f13a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vercel-labs",
-        "repo": "skills",
-        "type": "github"
-      }
-    },
-    "x-post-reader-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792326329,
-        "narHash": "sha256-WwvUSRwipijR2qfOwyXDUYha4lfUdaopu4HXU9sKsnY=",
-        "owner": "escape9th",
-        "repo": "x-post-reader",
-        "rev": "ff67d14ada6bc906640520a9d5de93a2c8cc18d8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "escape9th",
-        "repo": "x-post-reader",
-        "type": "github"
+        "nixpkgs": "nixpkgs"
       }
     }
   },

@@ -106,11 +106,6 @@ in
     home.file."${orcaChatSkillsDir}/brain-reflect/SKILL.md".source =
       config.lib.file.mkOutOfStoreSymlink "${cfg.vaultPath}/.agents/skills/brain-reflect/SKILL.md";
 
-    # 旧 @bitbonsai/mcpvault 設定を空にして不要な Node.js MCP 起動を防ぐ
-    home.file.".gemini/config/mcp_config.json".text = builtins.toJSON {
-      mcpServers = { };
-    };
-
     # Vault ディレクトリ初期化 & ~/.claude.json に残存する旧 obsidian MCP 定義の自動クリーンアップ
     # (旧 MCP 撤去の移行処理。全ホストで一度 switch した後、2026-12 以降に削除してよい)
     home.activation.setupObsidianBrain = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
