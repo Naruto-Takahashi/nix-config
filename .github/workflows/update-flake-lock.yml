@@ -1,7 +1,8 @@
 # 週1回 OS・パッケージ系の flake.lock を更新する PR を自動作成する。
 # AI スキルの上流 input は update-skills.yml が別の PR で更新する。
 # 認証は期限の無い GITHUB_TOKEN を使う (以前の PAT は期限切れで更新が止まった)。
-# check ワークフローが PR 上で全構成を評価するので、緑ならマージするだけでよい。
+# check ワークフローが PR 上で全構成を評価・ビルドする (NixOS のフルビルドを含む) ので、
+# 緑ならマージするだけでよい。
 name: update-flake-lock
 
 on:
@@ -30,4 +31,4 @@ jobs:
       - if: steps.update.outputs.pull-request-number != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run check.yml --ref update_flake_lock_action
+        run: gh workflow run check.yml --ref update_flake_lock_action -f nixos_full=true

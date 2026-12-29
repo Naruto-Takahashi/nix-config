@@ -5,11 +5,12 @@
 # TUIを自前パッチでビルドしていた頃は重かったが、パッチを撤廃しキャッシュが
 # 効くようになったため常時実行にしている。
 #
-# build-linuxのnixosConfigurations.nixosビルド(カーネルモジュール等含む
-# フルシステム)は変更が無くても毎回イチから作り直され重い。magic-nix-cache-
-# action (2025年2月廃止・実質無効) → flakehub-cache-action と2度キャッシュ
-# 導入を試みたが、後者は初回キャッシュアップロードだけでbuild-macが
-# 24分→30分と大幅に悪化したため撤廃し、素の状態に戻した。
+# NixOS のフルシステムは、NVIDIA ドライバ・CUDA 版 Sunshine などが公式キャッシュに
+# 無く、変更が無くても毎回 22〜35 分かけて作り直される。そのため普段は eval と
+# ホーム環境のビルドだけを行い、フルビルド (build-nixos-full) は flake.lock の
+# 自動更新 PR と手動起動 (nixos_full) に限る。magic-nix-cache-action (2025年2月廃止・
+# 実質無効) と flakehub-cache-action (アップロードで build-mac が 24分→30分に悪化) は
+# 試した上で撤廃した。
 name: check
 
 on:
@@ -18,6 +19,16 @@ on:
   pull_request:
   # 自動更新の workflow が、作成した PR のブランチに対して起動する。
   workflow_dispatch:
+    inputs:
+      nixos_full:
+        description: "NixOS のフルシステムもビルドする (約35分)"
+        type: boolean
+        default: false
+
+# 同じ PR に続けて push したら、古い実行を止める。
+concurrency:
+  group: check-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   eval:
@@ -88,6 +99,15 @@ jobs:
         run: nix build '.#homeConfigurations."distrobox".activationPackage' --no-link
       - name: build sandbox
         run: nix build '.#homeConfigurations."sandbox".activationPackage' --no-link
+      - name: build nixos (ホーム環境のみ)
+        run: nix build '.#nixosConfigurations.nixos.config.home-manager.users.nalt.home.activationPackage' --no-link
+
+  build-nixos-full:
+    if: inputs.nixos_full || github.head_ref == 'update_flake_lock_action'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@v16
       - name: build nixos
         run: nix build '.#nixosConfigurations.nixos.config.system.build.toplevel' --no-link
 
