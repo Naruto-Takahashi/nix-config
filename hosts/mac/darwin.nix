@@ -47,6 +47,7 @@
       "blender" # 3D モデリング・制作
       "brave-browser" # huashu-motion の動画書き出し専用 (普段使いは Vivaldi。Vivaldi では書き出しが止まる)
       "codex" # Codex CLI (更新は brew upgrade --cask codex)
+      "orbstack" # コンテナの実行環境 (docker / docker compose)。商用利用は 30 日の試用の後は有料
       "karabiner-elements" # キーボードリマップ (設定は modules/input/karabiner から配置)
       "aerospace" # タイリングウィンドウマネージャ
       "aerospacebar" # AeroSpaceのワークスペースをメニューバーに表示 (rdrkr/tap。設定は手動，modules/wm/aerospace/README.md参照)

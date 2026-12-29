@@ -32,6 +32,14 @@ let
     inherit name;
     value = 1;
   };
+  # ゲーム中 (Minecraft Java 版) は Space の単押し/長押し判定がジャンプを阻害するため無効化する。
+  # Minecraft 本体は bundle_identifier を持たない java プロセスとして動くため file_paths で判定する。
+  notMinecraft = {
+    type = "frontmost_application_unless";
+    file_paths = [
+      "/Library/Application Support/minecraft/runtime/.*/bin/java$"
+    ];
+  };
   setVar = name: value: {
     set_variable = { inherit name value; };
   };
@@ -216,15 +224,18 @@ let
       ];
     }
     {
-      description = "Nav レイヤー (Space 長押し)";
-      manipulators = mkLayer [ "nav" ] navMap;
+      description = "Nav レイヤー (Space 長押し。Minecraft 実行中は無効)";
+      manipulators = map (m: m // { conditions = (m.conditions or [ ]) ++ [ notMinecraft ]; }) (
+        mkLayer [ "nav" ] navMap
+      );
     }
     {
-      description = "Space: 単押しで Space、長押しで Nav レイヤー";
+      description = "Space: 単押しで Space、長押しで Nav レイヤー (Minecraft 実行中は無効)";
       manipulators = [
         (simple "spacebar" [ (setVar "nav" 1) ] {
           to_if_alone = [ { key_code = "spacebar"; } ];
           to_after_key_up = [ (setVar "nav" 0) ];
+          conditions = [ notMinecraft ];
         })
       ];
     }
