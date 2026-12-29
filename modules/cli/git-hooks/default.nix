@@ -51,9 +51,12 @@ in
         cz_config="${config.home.homeDirectory}/.config/commitizen/cz.toml"
       fi
       exec ${
-        (pkgs.commitizen.overrideAttrs (_: {
+        # nixpkgs の commitizen 4.19.4 は deprecated<2 を要求するが、nixpkgs 側が 3.x に
+        # 上がりビルドできない。上流が直ったら pythonRelaxDeps を外す。
+        (pkgs.commitizen.overridePythonAttrs (old: {
           doCheck = false;
           doInstallCheck = false;
+          pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "deprecated" ];
         }))
       }/bin/cz --config "$cz_config" "$@"
     '')
