@@ -1,8 +1,6 @@
 # Yazi 設計・拡張機能・操作ガイド
 
 > **役割**: Yazi の独自拡張 (rich-preview, compress) と操作チートシート
-> **対象ホスト**: 全ホスト
-> **対になる実装**: なし
 > **注意**: 色の補間 (`blend.lua`) は [theming/lib/blend.lua](../../theming/lib/blend.lua) を Neovim と共有している (Neovim 側はシンボリックリンク)
 
 このドキュメントでは，[modules/cli/yazi/default.nix](default.nix) で管理されている Rust 製高速ファイラー **Yazi** の独自拡張，配色連携，および代表的な操作について解説します．

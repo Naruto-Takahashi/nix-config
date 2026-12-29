@@ -1,8 +1,6 @@
 # Karabiner-Elements キーリマップ設定・キー割り当て詳細
 
 > **役割**: macOS (MacBook / Mac mini 共通) のキーボードリマップ。`~/.config/karabiner/karabiner.json` を Nix で生成する (Esc / Caps / Command / Control / Space レイヤー / Option レイヤー)
-> **対象ホスト**: Mac
-> **対になる実装**: [Kanata](../kanata/README.md) (NixOS / WSL。同じ `config.kbd`) / [AutoHotkey](../ahk/main.ahk) (WSL のフォールバック)。同じ役割の別実装なので、レイヤーを変えたら全部確認する
 > **注意**: `karabiner.json` は Nix が配置する**読み取り専用リンク**。Karabiner の GUI では編集せず、[default.nix](default.nix) を直して `just switch` する。HHKB は**動作モード (Mac / Win) によって送るキーが変わる** (後述)
 
 ## 仕組み

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SYNC-PAIR: modules/theming/matugen/mac/matugen-apply.sh
+# SYNC-PAIR: modules/theming/matugen/mac/matugen-apply.sh, modules/wm/hyprland/config/hypr/scripts/wppicker.sh
 # =========================================================================
 # matugen-apply — 壁紙から matugen でパレットを抽出し、各アプリへ展開する
 # =========================================================================

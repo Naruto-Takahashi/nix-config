@@ -1,8 +1,6 @@
 # komorebi ウィンドウマネージャ キーバインド一覧
 
 > **役割**: WSL2 (Windows 側) の komorebi + YASB のキーバインド
-> **対象ホスト**: WSL
-> **対になる実装**: [AeroSpace](../aerospace/README.md) (Mac) / [Hyprland](../hyprland/README.md) (NixOS)。WM キーバインドの三系統
 > **注意**: Windows 側の設定は `just sync-win` で反映する。`komorebi.ahk` を変えたらここも直す
 
 Windows環境のタイル型ウィンドウマネージャ **komorebi** の操作チートシートです．

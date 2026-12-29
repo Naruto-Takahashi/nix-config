@@ -1,8 +1,6 @@
 # agent-skills
 
 > **役割**: AI エージェント (Claude Code / Antigravity / Orca) に共通のスキルを選び、リンクで配置する
-> **対象ホスト**: Mac / NixOS / WSL / distrobox (`profiles/ai-agent.nix` 経由)
-> **対になる実装**: なし
 > **注意**: スキルの本体はここに置かない。非公開の `agent-skills` リポジトリ (`~/ghq/github.com/Naruto-Takahashi/agent-skills`) が正本。このリポジトリは公開なので、本体を戻さないこと。
 
 ## 分担

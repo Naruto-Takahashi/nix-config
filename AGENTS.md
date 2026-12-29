@@ -11,10 +11,11 @@
 | 知りたいこと | 見る場所 |
 | :--- | :--- |
 | どの機能がどのホストで動くか | [README.md](README.md) の「対応表」 |
-| そのホストが何を使っているか | `hosts/<ホスト>/README.md` と `hosts/<ホスト>/default.nix` の imports |
-| 同じ役割の別実装 (直したら他も確認するもの) | [README.md](README.md) の「同じ役割の別実装」と、各ファイル先頭の `SYNC-PAIR:` |
-| あるツールの設計・使い方 | そのツールのフォルダにある `README.md` (冒頭に役割・対象ホスト・対になる実装・注意) |
-| セットアップ手順 | [docs/README.md](docs/README.md) の索引 |
+| そのホストが何を使っているか | `hosts/<ホスト>/default.nix` の `imports` と、そこから読み込む `profiles/`。システム側の設定は `hosts/nixos/configuration.nix` と `hosts/mac/darwin.nix` |
+| ホストの適用方法と固有の注意 | `hosts/<ホスト>/README.md` |
+| 同じ役割の別実装 (直したら他も確認するもの) | 各ファイル先頭の `SYNC-PAIR:` (一覧は `git grep 'SYNC-PAIR:' modules`) |
+| あるツールの設計・使い方 | そのツールのフォルダにある `README.md` |
+| セットアップ手順 | `docs/setup-<ホスト>.md` |
 
 ## 常に守ること
 

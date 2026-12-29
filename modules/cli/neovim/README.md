@@ -1,8 +1,6 @@
 # Neovim 設計・主要プラグイン・操作ガイド
 
 > **役割**: Neovim の設計方針・独自マクロ・操作チートシート
-> **対象ホスト**: 全ホスト
-> **対になる実装**: なし
 > **注意**: 設定本体 (`nvim/`) は実体にリンクされるので、編集は switch なしで反映される。`nvim/lua/blend.lua` は [theming/lib/blend.lua](../../theming/lib/blend.lua) と同一に保つ (yazi が後者を使う。CI で検査)
 
 このドキュメントでは，[modules/cli/neovim/default.nix](default.nix) で宣言管理されている Neovim の基本設計方針，独自マクロ，および主要なキー操作のエッセンスについて解説します．

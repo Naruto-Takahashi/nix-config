@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SYNC-PAIR: modules/theming/matugen/mac/matugen-apply.sh, modules/theming/matugen/wsl/matugen-apply.sh
 
 # === CONFIG ===
 WALLPAPER_DIR="$HOME/Pictures/wallpapers"

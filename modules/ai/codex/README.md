@@ -1,8 +1,6 @@
 # Codex CLI
 
 > **役割**: Codex CLI のグローバル指示ファイルを生成する
-> **対象ホスト**: 全ホスト
-> **対になる実装**: なし
 > **注意**: CLI 本体は Mac では Homebrew、他のホストでは別途導入する
 
 このモジュールは `~/.codex/AGENTS.md` を生成し、`AGENTS.md` と共通ルール、各機能から追加された指示を結合します。Mac の CLI 本体は [Homebrew cask](../../../hosts/mac/darwin.nix) で宣言し、`brew update && brew upgrade --cask codex` で更新します。他のホストでは CLI 本体を別途導入してください。
