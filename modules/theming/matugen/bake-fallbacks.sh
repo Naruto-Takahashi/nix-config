@@ -256,7 +256,7 @@ bake_functions_zsh() {
 }
 
 bake_base_nix_tealdeer() {
-  local f="$REPO_ROOT/profiles/base.nix"
+  local f="$REPO_ROOT/profiles/core.nix"
   python3 - "$f" "$text" "$accent" "$muted" "$tertiary" "$secondary" << 'PYEOF'
 import re, sys
 f, text, accent, muted, tertiary, secondary = sys.argv[1:7]
@@ -286,7 +286,7 @@ for role, hexval in roles.items():
 with open(f, "w", encoding="utf-8") as fh:
     fh.write(content)
 PYEOF
-  echo "✓ profiles/base.nix (tealdeer)"
+  echo "✓ profiles/core.nix (tealdeer)"
 }
 
 bake_matugen_apply_safety_net() {

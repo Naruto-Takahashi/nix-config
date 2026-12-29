@@ -12,10 +12,13 @@
   # 各種機能・アプリケーションモジュールの読み込み
   # -----------------------------------------------------------------------
   imports = [
-    ../../profiles/base.nix
-    ../../modules/gui/linux.nix
+    ../../profiles/core.nix
+    ../../profiles/ai-agent.nix
+    ../../modules/gui/wezterm
+    ../../modules/theming/matugen
     ../../modules/wm/hyprland
     ../../modules/gui/vivaldi
+    ../../modules/gui/vivaldi/linux.nix
     ../../modules/ai/orca
   ];
 
@@ -29,6 +32,20 @@
 
   # Home Manager 自体の管理を有効化
   programs.home-manager.enable = true;
+
+  # インストールするパッケージの定義 (NixOS固有パッケージ)
+  home.packages = with pkgs; [
+    smassh # タイピング練習 TUI
+    hackgen-nf-font # WezTerm で指定しているフォント
+    feh # 画像ビューア
+    gcc
+    gnumake
+    python3
+    nodejs_22
+    xclip
+    wl-clipboard
+    kanata
+  ];
 
   # Nixでインストールしたフォントを認識させる
   fonts.fontconfig.enable = true;

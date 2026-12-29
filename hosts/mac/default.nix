@@ -8,7 +8,10 @@
   # 各種機能・アプリケーションモジュールの読み込み
   # -----------------------------------------------------------------------
   imports = [
-    ../../profiles/base.nix
+    ../../profiles/core.nix
+    ../../profiles/ai-agent.nix
+    ../../modules/gui/wezterm
+    ../../modules/theming/matugen
     ../../modules/wm/aerospace
     ../../modules/services/muse-echo
     ../../modules/wm/autoraise
@@ -34,6 +37,7 @@
   # hackgen-nf-font は darwin.nix の fonts.packages でシステムフォントとして配置。
   home.packages = with pkgs; [
     nodejs_22
+    smassh # タイピング練習 TUI
   ];
 
   # フォントの設定を有効化
