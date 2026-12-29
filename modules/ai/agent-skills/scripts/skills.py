@@ -62,7 +62,7 @@ def repo_skills():
         return None
     return {
         f"{group}/{name}"
-        for group in ("own", "upstream")
+        for group in ("first-party", "third-party")
         for name in os.listdir(os.path.join(SKILLS_REPO, group))
         if os.path.exists(os.path.join(SKILLS_REPO, group, name, "SKILL.md"))
     }
@@ -81,14 +81,14 @@ def description_length(skill_md):
 
 def render_readme_table(catalog):
     skills = catalog["skills"]
-    own = [n for n, s in skills.items() if s["global"] and s["path"].startswith("own/")]
-    upstream = [n for n, s in skills.items() if s["global"] and s["path"].startswith("upstream/")]
+    own = [n for n, s in skills.items() if s["global"] and s["path"].startswith("first-party/")]
+    upstream = [n for n, s in skills.items() if s["global"] and s["path"].startswith("third-party/")]
     project = [n for n, s in {**skills, **catalog["nixSkills"]}.items() if not s["global"]]
     nix = [n for n, s in catalog["nixSkills"].items() if s["global"]]
     managed = [f"{n} ({s['owner']})" for n, s in catalog["externallyManaged"].items()]
     rows = [
-        ("グローバル (自作)", own, "`agent-skills/own/`"),
-        ("グローバル (上流)", upstream, "`agent-skills/upstream/`"),
+        ("グローバル (自作)", own, "`agent-skills/first-party/`"),
+        ("グローバル (上流)", upstream, "`agent-skills/third-party/`"),
         ("グローバル (Nix 管理)", nix, "flake input (`flake.lock` で固定)"),
         ("プロジェクト単位", project, "`agent-skills/`。`just skills-link` で有効化"),
         ("対象外 (他が管理)", managed, "それぞれの管理元が配置"),
@@ -196,8 +196,8 @@ def check_catalog(catalog, lock_nodes, have):
             if bucket != "externallyManaged" and not isinstance(spec.get("global"), bool):
                 errors.append(f"{name}: global に true か false を書いてください")
     for name, spec in catalog["skills"].items():
-        if spec["path"] not in (f"own/{name}", f"upstream/{name}"):
-            errors.append(f"{name}: path は own/{name} か upstream/{name} にしてください ({spec['path']})")
+        if spec["path"] not in (f"first-party/{name}", f"third-party/{name}"):
+            errors.append(f"{name}: path は first-party/{name} か third-party/{name} にしてください ({spec['path']})")
         elif have is not None and spec["path"] not in have:
             errors.append(f"{name}: agent-skills に {spec['path']}/SKILL.md がありません")
     for name, spec in catalog["nixSkills"].items():

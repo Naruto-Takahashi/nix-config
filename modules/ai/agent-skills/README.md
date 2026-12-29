@@ -22,8 +22,8 @@
 <!-- SKILLS-TABLE:START -->
 | 種類 | スキル | 実体 |
 | :--- | :--- | :--- |
-| グローバル (自作) | docs-site-design / dads-figure / ui-interaction-reference / avatar-motion-reference / engineering-qa-security-reference / orca-parallel-workers / mochi-pet / academic-slides | `agent-skills/own/` |
-| グローバル (上流) | find-skills / frontend-design / web-design-guidelines / apple-design / improve-codebase-architecture / codebase-design / domain-modeling / imozuru / imogui / x-post-reader / grill-me / grilling / grill-with-docs / diagnosing-bugs / skill-creator | `agent-skills/upstream/` |
+| グローバル (自作) | docs-site-design / dads-figure / ui-interaction-reference / avatar-motion-reference / engineering-qa-security-reference / orca-parallel-workers / mochi-pet / academic-slides | `agent-skills/first-party/` |
+| グローバル (上流) | find-skills / frontend-design / web-design-guidelines / apple-design / improve-codebase-architecture / codebase-design / domain-modeling / imozuru / imogui / x-post-reader / grill-me / grilling / grill-with-docs / diagnosing-bugs / skill-creator | `agent-skills/third-party/` |
 | グローバル (Nix 管理) | huashu-motion / xlsx / pdf | flake input (`flake.lock` で固定) |
 | プロジェクト単位 | typst / tikz / pgfplots / yomiyasu / scientific-visualization / design-image-to-code / extract-design | `agent-skills/`。`just skills-link` で有効化 |
 | 対象外 (他が管理) | brain-reflect (obsidian-vault) / computer-use (Orca) / orca-cli (Orca) / orca-computer-use (Orca) / orchestration (Orca) / synced (Claude Code) | それぞれの管理元が配置 |
@@ -35,8 +35,8 @@
 
 エージェントは、グローバルに置いた全スキルの名前と説明文を、毎回コンテキストに読み込む (本文は使うときだけ)。どのプロジェクトでも使うもの以外は `global: false` にする。
 
-1. 本体を `agent-skills` の `own/` か `upstream/` に置く (手順は同リポジトリの README)。
-2. `catalog.json` の `skills` に1行足す: `"名前": {"path": "own/名前", "global": true}`
+1. 本体を `agent-skills` の `first-party/` か `third-party/` に置く (手順は同リポジトリの README)。
+2. `catalog.json` の `skills` に1行足す: `"名前": {"path": "first-party/名前", "global": true}`
 3. `just skills-sync-readme` → `just lint` → `just switch`
 
 グローバルかどうかを変えるときは、`global` を書き換えて `just switch` する。
