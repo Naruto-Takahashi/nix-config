@@ -186,9 +186,9 @@
   };
   networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
-  # Cloudflare WARP (優先度 5209 + inet cloudflare-warp policy drop) が
-  # tailscaled の外向き通信 (fwmark 0x80000 / 41641/udp) を遮断するため、
-  # pref 5205 と最小限の nftables 許可ルールを冪等に差し込んで直通を維持する。
+  # Cloudflare WARP (優先度 5204 等 + inet cloudflare-warp policy drop) が
+  # tailscaled の外向き通信 (fwmark 0x80000 / 41641/udp) を遮断・吸い込みするため、
+  # WARP より小さい pref 5200 と最小限の nftables 許可ルールを冪等に差し込んで直通を維持する。
   # WARP の接続完了待ちや再接続時のテーブル再生成にも追従できるよう 30 秒周期で検査する。
   systemd.services.tailscale-warp-bypass = {
     description = "Allow tailscaled traffic (fwmark 0x80000) to bypass Cloudflare WARP";
@@ -203,9 +203,15 @@
         grep="${pkgs.gnugrep}/bin/grep"
 
         for fam in -4 -6; do
-          if ! "$ip" "$fam" rule list | "$grep" -qE '^5205:'; then
-            "$ip" "$fam" rule add pref 5205 from all fwmark 0x80000/0xff0000 lookup main
+          if ! "$ip" "$fam" rule list | "$grep" -qE '^5200:'; then
+            "$ip" "$fam" rule add pref 5200 from all fwmark 0x80000/0xff0000 lookup main
           fi
+          if ! "$ip" "$fam" rule list | "$grep" -qE '^5201:'; then
+            "$ip" "$fam" rule add pref 5201 from all fwmark 0x80000/0xff0000 unreachable
+          fi
+          while "$ip" "$fam" rule list | "$grep" -qE '^5205:.*fwmark 0x80000'; do
+            "$ip" "$fam" rule del pref 5205
+          done
         done
 
         if "$nft" list table inet cloudflare-warp >/dev/null 2>&1; then
