@@ -1,8 +1,6 @@
 # Hammerspoon (macOS トラックパッドジェスチャー)
 
 > **役割**: macOS の Hammerspoon によるトラックパッドジェスチャー (ワークスペース移動・ウィンドウ操作・コーナータップ)
-> **対象ホスト**: Mac
-> **対になる実装**: なし (Mac 専用)
 > **注意**: AeroSpace のコマンドを呼ぶので、AeroSpace のキーバインドやワークスペース名を変えたら確認する
 
 macOS 専用。Hammerspoon でトラックパッドのジェスチャーを拾い，AeroSpace の操作や

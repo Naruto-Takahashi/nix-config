@@ -1,8 +1,6 @@
 # AeroSpace ウィンドウマネージャ キーバインド・設定詳細
 
 > **役割**: macOS のタイリングウィンドウマネージャ AeroSpace のキーバインド・配色連携・壁紙ピッカー
-> **対象ホスト**: Mac
-> **対になる実装**: [Hyprland](../hyprland/README.md) (NixOS) / [komorebi](../komorebi/README.md) (WSL)。WM キーバインドの三系統で、同じ操作は同じキーになるよう揃える
 > **注意**: キー信号 (Ctrl+Cmd+キー) は [Karabiner](../../input/karabiner/default.nix) が Option 長押しレイヤーから送る。キーバインドを変えたら Karabiner 側と、このドキュメントも直す
 
 **macOS専用**です．[modules/wm/aerospace/default.nix](default.nix) で宣言的に管理されているタイル型ウィンドウマネージャ **AeroSpace** の操作・配色連携・自動化まわりを解説します．NixOSの[Hyprland](../hyprland/README.md)，Windows/WSLの[komorebi](../komorebi/README.md)に相当する役割です．

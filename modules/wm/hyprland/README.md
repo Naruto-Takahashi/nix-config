@@ -1,8 +1,6 @@
 # Hyprland キーバインド・操作詳細 (Hyprland Workflows)
 
 > **役割**: NixOS の Hyprland (Wayland) のキーバインド
-> **対象ホスト**: NixOS
-> **対になる実装**: [AeroSpace](../aerospace/README.md) (Mac) / [komorebi](../komorebi/README.md) (WSL)。WM キーバインドの三系統
 > **注意**: Super 系の信号は [Kanata](../../input/kanata/config.kbd) の alt-layer が送る。設定ファイルから自動生成される文書ではないので、キーバインドを変えたらここも直す
 
 このドキュメントは、NixOS環境で使用する **Hyprland** Waylandコンポジタのキーバインドとワークフローに関する詳細設定を解説します。
