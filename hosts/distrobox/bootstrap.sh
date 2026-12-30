@@ -51,6 +51,6 @@ distrobox enter "$NIXCLI_NAME" -- bash -c '
 
 cat <<EOF
 
-[bootstrap] 完了。続きは docs/setup-distrobox.md の手順3以降 (SSH鍵のコピー，
+[bootstrap] 完了。続きは hosts/distrobox/README.md の手順3以降 (SSH鍵のコピー，
 リポジトリのclone，home-manager switch，yaziテーマ生成) を参照してください。
 EOF

@@ -1,9 +1,40 @@
-# hosts/wsl — WSL2 (Windows)
+# wsl — WSL2
 
-> **役割**: Windows 上の WSL2。Home Manager のスタンドアロン構成 (`homeConfigurations.wsl`)。WSL 側 (Linux) の設定と、Windows 側 (komorebi / YASB / AutoHotkey / Kanata) の設定をまとめて管理し、`sync-win` で Windows に反映する
-> **適用**: `just switch` のあと、`just sync-win` (Windows 側へ設定を同期)
-> **初回セットアップ**: [docs/setup-wsl.md](../../docs/setup-wsl.md)
+Windows 上の WSL2 (Ubuntu) です (`homeConfigurations.wsl`)。Linux 側の CLI に加えて、Windows 側の komorebi、YASB、Kanata、AutoHotkey、WezTerm の設定もここで管理します。
 
-## 補足
+- 適用: `just switch` (最後に `sync-win` も実行される)
+- Windows 側の設定だけを送り直すとき: `just sync-win`
+- WSL からは Windows の物理キーボードを扱えないため、キーリマップは Windows 側の Kanata と AutoHotkey が行う
 
-WSL からは Windows 側の物理キーボードを直接掴めないため、Kanata は Windows 側のバイナリとして動く。Windows 側のファイルを変えたときは `just sync-win` を忘れない。
+## 初回セットアップ
+
+1. Nix を入れます (Determinate Nix)。
+
+   ```bash
+   curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+   . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+   ```
+
+2. リポジトリを取得して適用します。2回目からは `just switch` を使います。
+
+   ```bash
+   mkdir -p ~/ghq/github.com/Naruto-Takahashi
+   cd ~/ghq/github.com/Naruto-Takahashi
+   git clone https://github.com/Naruto-Takahashi/nix-config.git
+   cd nix-config
+   nix run github:nix-community/home-manager -- switch --flake .#wsl
+   ```
+
+3. API キーと SSH 鍵を Bitwarden から復元します。
+
+   ```bash
+   just restore-secrets   # ~/.env
+   just restore-ssh       # ~/.ssh/
+   ```
+
+4. Windows 側へ設定を送り、シェルを開き直します。
+
+   ```bash
+   just sync-win
+   exec zsh
+   ```

@@ -70,11 +70,9 @@ jobs:
             echo "::error::starship.toml のフォールバック版とテンプレート版の内容が乖離しています"
             exit 1
           fi
-      - name: ドキュメント内リンクの死活チェック
-        # 全 *.md の相対リンクが実在ファイルを指しているかを検証する。実装は justfile
-        # (check-links) に一本化している。リポジトリ構成の変更でドキュメント側の
-        # 参照更新を忘れるのを検出するのが目的。
-        run: nix run nixpkgs#just -- check-links
+      - name: 文書のチェック
+        # リンク・見出し・パスが実在するかと、README からたどれるかを検証する。
+        run: nix run nixpkgs#just -- check-docs
       - name: 対になる実装の整合性チェック (SYNC-PAIR)
         # 同じ役割を別ツールで実装しているファイル (kanata/karabiner/ahk、
         # aerospace/hyprland/komorebi など) が、互いを参照し合っているかを検証する。

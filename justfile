@@ -5,7 +5,7 @@
 #   just --list      利用可能なタスク一覧を表示
 #   just switch [host]  現在の環境に合わせて switch を実行 (host で明示指定も可。新規ファイルは git add -N)
 #   just check       全構成の静的評価・構文検証 (CI と同等)
-#   just lint        全リント検証 (shellcheck / starship同期 / ドキュメントリンク)
+#   just lint        全リント検証 (shellcheck / starship同期 / 文書 / 対になる実装)
 #   just fmt         全 Nix ファイルを nixfmt で自動整形
 #   just sync-win    Windows 側へ設定を同期 (WSL 専用)
 #   just restore-secrets [item] [path]  Bitwarden から ~/.env を復元
@@ -22,7 +22,7 @@ check:
     nix flake check --no-build
 
 # 全リント検証 (CI lint ジョブと同等)
-lint: lint-shell lint-starship check-links check-sync skills-check
+lint: lint-shell lint-starship check-docs check-sync skills-check
     @echo "✅ すべてのリント検証を通過しました。"
 
 # シェルスクリプトの静的解析 (shellcheck)
@@ -130,29 +130,9 @@ restore-secrets item="developer-env" target="$HOME/.env":
 restore-ssh item="ssh-id_ed25519" target_dir="$HOME/.ssh" key_name="id_ed25519":
     ./modules/shell/zsh/scripts/restore-ssh.sh "{{item}}" "{{target_dir}}" "{{key_name}}"
 
-# ドキュメント内リンクの死活チェック
-check-links:
-    #!/usr/bin/env bash
-    fail=0
-    while IFS= read -r file; do
-      dir=$(dirname "$file")
-      while IFS= read -r link; do
-        path="${link%%#*}"
-        [ -z "$path" ] && continue
-        case "$path" in
-          http://*|https://*|mailto:*|"...") continue ;;
-        esac
-        target="$dir/$path"
-        if [ ! -e "$target" ]; then
-          echo "broken link in $file -> $link"
-          fail=1
-        fi
-      done < <(grep -oE "\]\([^)]+\)" "$file" | sed -E "s/^\]\((.*)\)$/\1/")
-    done < <(git ls-files "*.md")
-    if [ "$fail" -eq 0 ]; then
-      echo "✅ すべてのドキュメント内リンクが正常です。"
-    fi
-    exit $fail
+# 文書のリンク・見出し・パスが実在するか、README からたどれるかを検査する
+check-docs:
+    python3 scripts/check-docs.py
 
 # 対になる実装 (SYNC-PAIR) の整合性を検査する。
 #   - 参照先のファイルが実在すること
