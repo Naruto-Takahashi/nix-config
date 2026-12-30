@@ -15,7 +15,11 @@
 }:
 
 let
-  cfg = config.programs.agentSkills;
+  # スキル本体のリポジトリを置く場所。変えるときは scripts/skills.py の SKILLS_REPO も揃える。
+  repoDir = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/agent-skills";
+  # repoDir がないときに clone する URL (非公開なので SSH 鍵が必要)。
+  repoUrl = "git@github.com:Naruto-Takahashi/agent-skills.git";
+
   catalog = builtins.fromJSON (builtins.readFile ./catalog.json);
   onlyGlobal = lib.filterAttrs (_: spec: spec.global);
 
@@ -24,12 +28,7 @@ let
     ".agents/skills"
     ".gemini/skills"
     ".gemini/config/skills"
-    (
-      if pkgs.stdenv.hostPlatform.isDarwin then
-        "Library/Application Support/orca/antigravity-chat/config/skills"
-      else
-        ".config/orca/antigravity-chat/config/skills"
-    )
+    (import ../orca-chat-skills-dir.nix pkgs)
   ];
 
   deploy =
@@ -38,7 +37,7 @@ let
 
   # agent-skills の作業ツリーへ直接リンクする。編集が再 switch なしで反映される。
   repoSkills = lib.mapAttrsToList (
-    name: spec: deploy name (config.lib.file.mkOutOfStoreSymlink "${cfg.repoDir}/${spec.path}")
+    name: spec: deploy name (config.lib.file.mkOutOfStoreSymlink "${repoDir}/${spec.path}")
   ) (onlyGlobal catalog.skills);
 
   # リポジトリに複製を置けないもの (ライセンス、上流リポジトリ全体への依存) は Nix ストアから配置する。
@@ -47,38 +46,20 @@ let
   ) (onlyGlobal catalog.nixSkills);
 in
 {
-  options.programs.agentSkills = {
-    enable = lib.mkEnableOption "AI エージェント共通スキルの配置";
+  # huashu-motion の書き出し (動画・音声の合成) に必要。
+  home.packages = lib.mkIf catalog.nixSkills.huashu-motion.global [ pkgs.ffmpeg ];
 
-    repoDir = lib.mkOption {
-      type = lib.types.str;
-      default = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/agent-skills";
-      description = "スキル本体のリポジトリを置く場所。変えるときは scripts/skills.py の SKILLS_REPO も揃える。";
-    };
+  home.file = lib.mkMerge (repoSkills ++ nixSkills);
 
-    repoUrl = lib.mkOption {
-      type = lib.types.str;
-      default = "git@github.com:Naruto-Takahashi/agent-skills.git";
-      description = "repoDir がないときに clone する URL (非公開なので SSH 鍵が必要)。";
-    };
-  };
-
-  config = lib.mkIf cfg.enable {
-    # huashu-motion の書き出し (動画・音声の合成) に必要。
-    home.packages = lib.mkIf catalog.nixSkills.huashu-motion.global [ pkgs.ffmpeg ];
-
-    home.file = lib.mkMerge (repoSkills ++ nixSkills);
-
-    # 本体がない PC では clone する。既にあれば何もしない (編集中の内容に触れない)。
-    # 失敗しても switch は止めない。後から clone すれば、リンクはそのまま有効になる。
-    home.activation.cloneAgentSkills = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      run ${pkgs.bash}/bin/bash ${./clone-skills.sh} \
-        ${lib.escapeShellArg cfg.repoUrl} ${lib.escapeShellArg cfg.repoDir} \
-        ${lib.makeBinPath [
-          pkgs.coreutils
-          pkgs.git
-          pkgs.openssh
-        ]}
-    '';
-  };
+  # 本体がない PC では clone する。既にあれば何もしない (編集中の内容に触れない)。
+  # 失敗しても switch は止めない。後から clone すれば、リンクはそのまま有効になる。
+  home.activation.cloneAgentSkills = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${pkgs.bash}/bin/bash ${./clone-skills.sh} \
+      ${lib.escapeShellArg repoUrl} ${lib.escapeShellArg repoDir} \
+      ${lib.makeBinPath [
+        pkgs.coreutils
+        pkgs.git
+        pkgs.openssh
+      ]}
+  '';
 }
