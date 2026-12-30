@@ -21,7 +21,7 @@
 
   # リポジトリ編集がそのまま反映されるよう mkOutOfStoreSymlink で配置する
   # (WSL側 matugen-apply.sh と同じ流儀。home-manager switch 不要)。
-  # NixOS の hyprland module が ~/.config/matugen を丸ごと専有しているため
+  # NixOS では nixos/ が ~/.config/matugen を丸ごと専有しているため
   # 別の名前空間に置く。
   xdg.configFile."matugen-common/lib" = {
     source = config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/modules/theming/matugen/lib";

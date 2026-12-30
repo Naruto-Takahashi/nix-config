@@ -84,7 +84,7 @@
 ### WSL (Windows / komorebi + YASB)
 
 中核は `modules/theming/matugen/wsl/matugen-apply.sh`
-(home-manager が `~/.local/bin/matugen-apply` として mkOutOfStoreSymlink 配置。
+(`wsl/default.nix` が `~/.local/bin/matugen-apply` として mkOutOfStoreSymlink 配置。
 リポジトリを編集すればそのまま反映され、switch は不要)。
 
 ```
@@ -145,9 +145,13 @@
 ### NixOS (Hyprland)
 
 matugen の**テンプレート機能と post_hook**で完結するもの
-(`modules/wm/hyprland/config/matugen/config.toml`) と、色相回転が必要で
+(`modules/theming/matugen/nixos/config.toml`) と、色相回転が必要で
 matugen 単体では作れないものを分けている。後者は WSL/NixOS 共通モジュール
 `modules/theming/matugen/`（後述）に実装が集約されている。
+
+NixOS 固有の設定と壁紙ピッカーは `modules/theming/matugen/nixos/` にあり、
+`nixos/default.nix` がフォルダごと `~/.config/matugen` にリンクする。壁紙ピッカーは
+`~/.config/matugen/wppicker.sh` として、Hyprland のキーバインドと Waybar から呼ばれる。
 
 ```
 壁紙変更 (rofi の壁紙ピッカー wppicker.sh)
@@ -321,8 +325,10 @@ WSL/Mac は matugen-apply.sh に palette.css からの抽出を足し、NixOS �
 | `modules/theming/matugen/lib/palette.sh` | CSSパレットの抽出・派生色計算・OS共通アプリへの展開 (WSL/Mac の matugen-apply が source する) |
 | `modules/theming/matugen/lib/derive-colors.py` | complement/triad/accent_pale/selection_bgの派生色計算 (全ホスト共通) |
 | `modules/theming/matugen/lib/render-template.sh` | `@@KEY@@`プレースホルダのテンプレート置換エンジン (全ホスト共通) |
+| `modules/theming/matugen/{mac,wsl,nixos}/default.nix` | ホスト別の配置 (リンクとパッケージ) |
 | `modules/theming/matugen/templates/` | starship/lazygit/cz.toml/eza/btop用の共通テンプレート |
 | `modules/theming/matugen/wsl/matugen-apply.sh` | WSL側の壁紙変更〜配色反映パイプライン |
 | `modules/theming/matugen/mac/matugen-apply.sh` | Mac側の壁紙変更〜配色反映パイプライン |
-| `modules/wm/hyprland/config/matugen/config.toml` | NixOS側のmatugenネイティブテンプレート定義 |
+| `modules/theming/matugen/nixos/wppicker.sh` | NixOS側の壁紙変更〜配色反映パイプライン |
+| `modules/theming/matugen/nixos/config.toml` | NixOS側のmatugenネイティブテンプレート定義 |
 | `modules/theming/matugen/bake-fallbacks.sh` | 現在のmatugenキャッシュ値を全フォールバック箇所へ一括反映するスクリプト |

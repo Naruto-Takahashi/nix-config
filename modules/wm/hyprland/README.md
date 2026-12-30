@@ -94,5 +94,5 @@ Kanataキーリマップ（Alt長押しでSuperキーへ変換）と連携し、
 | :--- | :--- |
 | `modules/wm/hyprland/config/hypr/configs/keybinds.conf` | キーバインド本体 (このドキュメントの一次情報源) |
 | `modules/wm/hyprland/config/hypr/hyprland.conf` | `$terminal`/`$menu`等の変数定義 |
-| `modules/wm/hyprland/config/hypr/scripts/wppicker.sh` | 壁紙ピッカー・Matugen配色反映スクリプト |
+| `modules/theming/matugen/nixos/wppicker.sh` | 壁紙ピッカー・Matugen配色反映スクリプト |
 | `modules/wm/hyprland/config/waybar/` | Waybar (ステータスバー) 設定 |
