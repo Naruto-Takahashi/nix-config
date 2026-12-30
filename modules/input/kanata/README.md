@@ -6,7 +6,7 @@
 > **macOS (MacBook / Mac mini とも) は Karabiner-Elements に移行済み** ([`modules/input/karabiner`](../karabiner/README.md))．Kanata は起動時にしかデバイスを掴まず、外付けキーボードの後付け接続や再起動後の接続順に弱かったためです．キー割り当ての意味はこのドキュメントと同じで、全キーボードに一律適用されます (F 行は触らず macOS 標準のまま)．このファイルの macOS 向けの記述 (表の macOS 行・`(platform (macos) ...)`・Fn 行など) は移行前の kanata 実装の記録で、現在は使われていません．レイヤーを変えるときは `config.kbd` (NixOS / WSL) と `karabiner/default.nix` (Mac) の両方を直してください．
 
 
-このドキュメントでは、[modules/input/kanata/config.kbd](config.kbd) に定義されている Kanata デーモンの独自キーレイヤー設定および IME 統合動作について詳細に解説します。
+このドキュメントでは、[linux.kbd](linux.kbd) (NixOS) と [windows.kbd](windows.kbd) (WSL) に定義されている Kanata デーモンの独自キーレイヤー設定および IME 統合動作について詳細に解説します。
 
 ## 対象OS・実装方式の違い (重要)
 

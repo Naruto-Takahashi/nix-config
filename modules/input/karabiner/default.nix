@@ -1,4 +1,4 @@
-# SYNC-PAIR: modules/input/kanata/config.kbd, modules/input/ahk/main.ahk
+# SYNC-PAIR: modules/input/kanata/linux.kbd, modules/input/kanata/windows.kbd, modules/input/ahk/main.ahk
 # =========================================================================
 # Karabiner-Elements 設定 (Mac 共通。~/.config/karabiner/karabiner.json を生成)
 # =========================================================================

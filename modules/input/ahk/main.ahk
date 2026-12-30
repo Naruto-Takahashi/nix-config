@@ -1,4 +1,4 @@
-; SYNC-PAIR: modules/input/kanata/config.kbd, modules/input/karabiner/default.nix
+; SYNC-PAIR: modules/input/kanata/linux.kbd, modules/input/kanata/windows.kbd, modules/input/karabiner/default.nix
 /*
     =============================================================================
     メイン AutoHotkey スクリプト (Main AutoHotkey Script)

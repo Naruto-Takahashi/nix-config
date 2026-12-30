@@ -1,5 +1,12 @@
+;; IME制御 (Windows専用委譲): Win32 API呼び出しが必要なため、
+;; 実績のあるAHKのime_functions.ahk (ime-off.ahk/ime-on.ahk) へ委譲する
+(defalias
+  ime-off (cmd "C:/Program Files/AutoHotkey/v1.1.37.02/AutoHotkeyU64.exe" "@windowsHome@/Tools/Customization/ime-off.ahk")
+  ime-on  (cmd "C:/Program Files/AutoHotkey/v1.1.37.02/AutoHotkeyU64.exe" "@windowsHome@/Tools/Customization/ime-on.ahk")
+)
+
 ;; SYNC-PAIR: modules/input/karabiner/default.nix, modules/input/ahk/main.ahk
-;; Rebinding a key here? Update modules/input/kanata/README.md too (it's a doc, not
+;; Rebinding a key here? Update modules/input/@ime-onta/README.md too (it's a doc, not
 ;; generated from this file, so it drifts silently otherwise). Also
 ;; note the actual WM-side action for a given Super+X signal lives in
 ;; each host's own doc (modules/wm/hyprland/README.md, modules/wm/aerospace/README.md) and can
@@ -8,6 +15,8 @@
 ;; Force Kanata reload
 (defcfg
   process-unmapped-keys yes
+  danger-enable-cmd yes
+  notify-error no
   macos-dev-names-include (
     "HHKB-Hybrid_2"
   )
@@ -18,7 +27,7 @@
 ;; 実際のキーボードの物理配列に沿って視覚的に整列しています．
 ;; -------------------------------------------------------------------
 (defsrc
-  caps  lalt  spc   ralt  lctl  esc
+  f13   lalt  spc   ralt  lctl  esc
   grv   1     2     3     4     5     6     7     8     9
   tab   q     w     e     r     t     y     u     i     o     p     ret
   a     s     d     f     g     h     j     k     l
@@ -32,11 +41,11 @@
 ;; -------------------------------------------------------------------
 (defalias
   ;; 左右Alt単押しでのIME切り替え（Tap：英数/かな / Hold：隠しレイヤー）
-  alt-eng  (tap-hold-press 200 200 eisu (layer-toggle alt-layer))
-  alt-jp   (tap-hold-press 200 200 kana (layer-toggle alt-layer))
+  alt-eng  (tap-hold-press 200 200 @ime-off (multi lalt (layer-while-held alt-layer)))
+  alt-jp   (tap-hold-press 200 200 @ime-on (multi ralt (layer-while-held alt-layer)))
 
   ;; CapsLock長押しでのCtrl化（Tap：Esc -> 英数 / Hold：Left Ctrl。全ホスト共通で素のCtrl）
-  esc-eng  (macro esc eisu)
+  esc-eng  (macro esc @ime-off)
   cap-ctrl (tap-hold-press 200 200 @esc-eng lctl)
 
   ;; スペースキー長押しでのナビゲーションレイヤー移行（Tap：Space / Hold：Nav-Layer）
@@ -54,7 +63,7 @@
 
 ;; -------------------------------------------------------------------
 ;; WMショートカット信号の定義（ホスト別の差分は platform で切り替える）
-;; 以前は Nix 側で "wmmodifier-" を文字列置換していたが、kanata 自身の
+;; 以前は Nix 側で "wmmodifier-" を文字列置換していたが、@ime-onta 自身の
 ;; platform / deftemplate で解決する。引数の意味:
 ;;   p      : 通常のWM修飾子の接頭辞 (macOS=Ctrl+Cmd / Linux=Super / Windows=Alt)
 ;;   close  : Alt+q の信号 (macOSはCmd+Shift+Q=ログアウト衝突回避で w にずらす)
@@ -198,9 +207,9 @@
 ;; -------------------------------------------------------------------
 ;; ファンクション行 (F1-F12)
 ;; macOS 内蔵キーボードの F 行は、単独押しでメディア機能 (輝度・音量等) を送る。
-;; kanata が入力を横取りすると素の F キーとして再送されメディア機能が失われるため、
+;; @ime-onta が入力を横取りすると素の F キーとして再送されメディア機能が失われるため、
 ;; macOS だけ明示的にメディアキーへ割り当てる。他OSは素の F キーのまま。
-;; (Fn 併用で本来の F キーに戻す機能は、kanata が Fn を検知できるか未確認のため未実装)
+;; (Fn 併用で本来の F キーに戻す機能は、@ime-onta が Fn を検知できるか未確認のため未実装)
 ;; -------------------------------------------------------------------
 (deftemplate fkeys (k1 k2 k3 k4 k7 k8 k9 k10 k11 k12)
   (defalias
@@ -219,7 +228,7 @@
 ;; macOS: Fn を押している間だけ F1-F12 を本来の F キーにする
 ;; 内蔵キーボードの F 行は単独押しがメディアキー (上の fkeys)。Fn 併用で素の F キー。
 ;; Fn キー自体も素通しする (multi fn ...) ので、Globe キーの標準機能 (絵文字等) は
-;; 残る想定だが、kanata が Fn を検知・再送できるかは実機確認が必要。
+;; 残る想定だが、@ime-onta が Fn を検知・再送できるかは実機確認が必要。
 ;; fn 列は構造差分なので mac-config.nix が defsrc と各レイヤーの F 行末尾に追加する
 ;; (frow-* コメントを目印に置換)。Linux / WSL には fn 列は無く、この節は評価されない。
 ;; -------------------------------------------------------------------

@@ -1,7 +1,7 @@
 # Hyprland キーバインド・操作詳細 (Hyprland Workflows)
 
 > **役割**: NixOS の Hyprland (Wayland) のキーバインド
-> **注意**: Super 系の信号は [Kanata](../../input/kanata/config.kbd) の alt-layer が送る。設定ファイルから自動生成される文書ではないので、キーバインドを変えたらここも直す
+> **注意**: Super 系の信号は [Kanata](../../input/kanata/linux.kbd) の alt-layer が送る。設定ファイルから自動生成される文書ではないので、キーバインドを変えたらここも直す
 
 このドキュメントは、NixOS環境で使用する **Hyprland** Waylandコンポジタのキーバインドとワークフローに関する詳細設定を解説します。
 

@@ -44,12 +44,11 @@ in
 
   home.file.".local/bin/kanata-windows.exe".source = "${kanataWindows}/kanata.exe";
 
-  # config.kbd はビルド時に生成される (プレースホルダ置換済みの静的テキスト)
-  # ため mkOutOfStoreSymlink ではなく通常の home.file.text にしている。
-  # wsl-config.nix を編集したら home-manager switch が必要
-  xdg.configFile."kanata-wsl/config.kbd".text = import ./wsl-config.nix {
-    inherit (config.platform.wsl) windowsHomeNative;
-  };
+  # キー割り当ては windows.kbd にある。Windows 側のホームのパスだけをここで
+  # 埋め込むため、編集したら home-manager switch が必要。
+  xdg.configFile."kanata-wsl/config.kbd".text =
+    builtins.replaceStrings [ "@windowsHome@" ] [ config.platform.wsl.windowsHomeNative ]
+      (builtins.readFile ./windows.kbd);
 
   # IME制御委譲用の一発実行AHKスクリプト。main.ahkと同じくsync-winで
   # ~/.config/ahk 配下ごとWindows側へコピーされる (modules/input/ahk/default.nix)

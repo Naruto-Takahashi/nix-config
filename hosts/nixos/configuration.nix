@@ -150,13 +150,13 @@
   ];
 
   # Kanata キーボードリマッパーのシステムサービス有効化
-  # 設定は modules/input/kanata/linux-config.nix (config.kbd テンプレートの NixOS 向け置換) から生成する。
+  # キー割り当ては modules/input/kanata/linux.kbd にある。
   services.kanata = {
     enable = true;
     keyboards = {
       default = {
         configFile = pkgs.writeText "kanata-config.kbd" (
-          import ../../modules/input/kanata/linux-config.nix
+          builtins.readFile ../../modules/input/kanata/linux.kbd
         );
       };
     };
