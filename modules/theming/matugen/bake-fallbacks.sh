@@ -21,10 +21,11 @@ set -euo pipefail
 # `sed -i` はGNU/BSDで引数の取り方が違う (BSDは-iの直後をバックアップ拡張子
 # として消費するため、`sed -i -E` と書くと`-E`が拡張子として食われてしまい
 # 通常のBRE解釈に落ちる)。一時ファイル経由の置換に統一して両OSで揃える。
+# mv で置き換えると mktemp の権限 (600) になり実行権限が消えるので、中身だけ書き戻す。
 sedi() {
   local file="${*: -1}"
   local tmp; tmp="$(mktemp)"
-  sed "${@:1:$(($#-1))}" "$file" > "$tmp" && mv "$tmp" "$file"
+  sed "${@:1:$(($#-1))}" "$file" > "$tmp" && cat "$tmp" > "$file" && rm -f "$tmp"
 }
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
@@ -234,7 +235,8 @@ bake_yasb_styles() {
     /\/\* MATUGEN:END \*\//   { skip=0 }
     !skip
   ' "$f" > "$tmp"
-  mv "$tmp" "$f"
+  cat "$tmp" > "$f"
+  rm -f "$tmp"
   # ルート変数ブロック外にある壁紙ギャラリーの背景(surface系)も合わせる
   sedi -E \
     -e "s/(background-color: )#[0-9a-fA-F]{6};(\s*$)/\1${surface};\2/" \
