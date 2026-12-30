@@ -1,0 +1,177 @@
+;; SYNC-PAIR: modules/input/kanata/linux.kbd, modules/input/karabiner/default.nix, modules/input/ahk/main.ahk
+;; Windows (WSL ホスト、komorebi) 用のキー割り当て。wsl.nix が Windows 側のホームのパスだけを埋め込んで配置する。
+;; キーを変えたら modules/input/kanata/README.md も直す。各信号で動く操作は
+;; modules/wm/komorebi/README.md を参照。
+
+(defcfg
+  process-unmapped-keys yes
+  danger-enable-cmd yes ;; IME 制御を AHK に委譲する (cmd ...) に必要
+  notify-error no
+)
+
+;; IME 制御: Win32 API の呼び出しが必要なため、AHK の ime_functions.ahk を使う
+;; ime-off.ahk / ime-on.ahk に委譲する。エイリアスは参照より前に定義する必要がある。
+(defalias
+  ime-off (cmd "C:/Program Files/AutoHotkey/v1.1.37.02/AutoHotkeyU64.exe" "@windowsHome@/Tools/Customization/ime-off.ahk")
+  ime-on  (cmd "C:/Program Files/AutoHotkey/v1.1.37.02/AutoHotkeyU64.exe" "@windowsHome@/Tools/Customization/ime-on.ahk")
+)
+
+;; -------------------------------------------------------------------
+;; 物理キー監視対象の宣言 (defsrc)。キーボードの物理配列に沿って並べる。
+;; CapsLock は、レジストリの Scancode Map で F13 として送出される。
+;; -------------------------------------------------------------------
+(defsrc
+  f13   lalt  spc   ralt  lctl  esc
+  grv   1     2     3     4     5     6     7     8     9
+  tab   q     w     e     r     t     y     u     i     o     p     ret
+  a     s     d     f     g     h     j     k     l
+  z     x     c     v     b     n     m     ,     /
+  left  down  up    rght
+  f1    f2    f3    f4    f5    f6    f7    f8    f9    f10   f11   f12
+)
+
+;; -------------------------------------------------------------------
+;; キーエイリアス（マッピング定義）
+;; -------------------------------------------------------------------
+(defalias
+  ;; 左右Alt単押しでのIME切り替え（Tap：英数/かな / Hold：隠しレイヤー）
+  ;; hold 中は実際の Alt も押したままにし、OS 標準の Alt+Tab の連続切り替えを効かせる
+  alt-eng  (tap-hold-press 200 200 @ime-off (multi lalt (layer-while-held alt-layer)))
+  alt-jp   (tap-hold-press 200 200 @ime-on (multi ralt (layer-while-held alt-layer)))
+
+  ;; CapsLock長押しでのCtrl化（Tap：Esc -> 英数 / Hold：Left Ctrl）
+  esc-eng  (macro esc @ime-off)
+  cap-ctrl (tap-hold-press 200 200 @esc-eng lctl)
+
+  ;; スペースキー長押しでのナビゲーションレイヤー移行（Tap：Space / Hold：Nav-Layer）
+  spc-nav  (tap-hold-press 200 200 spc (layer-toggle nav))
+
+  ;; Superwhisper 起動用マクロ (Right Control / Push-to-Talk)
+  whisper  rctl
+
+  alt-ctrl-toggle (layer-toggle alt-ctrl-layer)
+
+  ;; Moonlight ストリーミング切断 (Ctrl + Alt + Shift + Q)
+  ;; 左右Altが alt-layer 専用で素の Alt を送れないため、alt-ctrl-layer 経由で直接送出する
+  ml-quit  C-A-S-q
+)
+
+;; -------------------------------------------------------------------
+;; WMショートカット信号の定義（Alt + キー。komorebi.ahk のホットキーと同じ信号）
+;; -------------------------------------------------------------------
+(defalias
+  ;; Alt長押し（Alt-Layer）時に送る信号
+  hyp-q       A-S-q
+  hyp-d       A-spc    ;; OS標準の Alt+Space
+  hyp-ret     A-ret
+  hyp-tab     _        ;; 押したままの Alt で OS標準の Alt+Tab になる
+  hyp-f       A-f
+  hyp-t       A-t
+  hyp-sft-spc A-S-spc
+
+  ;; 窓の直接リサイズ
+  hyp-u       A-u
+  hyp-i       A-i
+  hyp-o       A-o
+  hyp-p       A-p
+
+  ;; ワークスペース移動
+  hyp-s       A-s
+  hyp-a       A-a
+  hyp-grv     A-grv
+
+  ;; ワークスペース 1-9 へ切り替え
+  hyp-1       A-1
+  hyp-2       A-2
+  hyp-3       A-3
+  hyp-4       A-4
+  hyp-5       A-5
+  hyp-6       A-6
+  hyp-7       A-7
+  hyp-8       A-8
+  hyp-9       A-9
+
+  ;; ウィンドウの移動・最小化・分割方向
+  hyp-h       A-h
+  hyp-j       A-j
+  hyp-k       A-k
+  hyp-l       A-l
+  hyp-m       A-m
+  hyp-comma   A-,
+  hyp-slash   A-/
+  hyp-v       A-v
+
+  ;; その他のアプリケーション・ツール
+  hyp-w       A-w
+  hyp-b       A-b
+  hyp-c       A-c
+  hyp-r       A-r
+  hyp-e       A-e
+  hyp-y       A-y
+  hyp-n       A-n
+  hyp-left    A-left
+  hyp-down    A-down
+  hyp-up      A-up
+  hyp-rght    A-rght
+  hyp-ctrl-h  C-A-h
+  hyp-ctrl-j  C-A-j
+  hyp-ctrl-k  C-A-k
+  hyp-ctrl-l  C-A-l
+)
+
+;; Nav-Layer の U = Undo
+(defalias undo-key C-z)
+
+;; -------------------------------------------------------------------
+;; デフォルトのベースレイヤー（通常時）
+;; -------------------------------------------------------------------
+(deflayer base
+  @cap-ctrl @alt-eng @spc-nav @alt-jp @cap-ctrl @esc-eng
+  grv   1     2     3     4     5     6     7     8     9
+  tab   q     w     e     r     t     y     u     i     o     p     ret
+  a     s     d     f     g     h     j     k     l
+  _     _     _     _     _     _     _     _     _
+  left  down  up    rght
+  f1    f2    f3    f4    f5    f6    f7    f8    f9    f10   f11   f12
+)
+
+;; -------------------------------------------------------------------
+;; 左右Alt長押し時のエミュレーションレイヤー（Alt-Layer）
+;; すべてのウィンドウマネージャー操作が Alt キーの組み合わせだけで発動します．
+;; -------------------------------------------------------------------
+(deflayer alt-layer
+  @alt-ctrl-toggle _ @hyp-d _ @alt-ctrl-toggle _
+  @hyp-grv @hyp-1 @hyp-2 @hyp-3 @hyp-4 @hyp-5 @hyp-6 @hyp-7 @hyp-8 @hyp-9
+  @hyp-tab @hyp-q @hyp-w @hyp-e @hyp-r @hyp-sft-spc @hyp-y @hyp-u @hyp-i @hyp-o @hyp-p @hyp-ret
+  @hyp-a @hyp-s @hyp-t @hyp-f _     @hyp-h @hyp-j @hyp-k @hyp-l
+  _     _     @hyp-c @hyp-v @hyp-b @hyp-n @hyp-m @hyp-comma @hyp-slash
+  @hyp-left @hyp-down @hyp-up @hyp-rght
+  _     _     _     _     _     _     _     _     _     _     _     _
+)
+
+;; -------------------------------------------------------------------
+;; スペース長押し時の高速ナビゲーションレイヤー（Nav-Layer）
+;; -------------------------------------------------------------------
+(deflayer nav
+  _     _     _     _     _     _
+  _     _     _     _     _     _     _     _     _     _
+  _     _     _     end   _     _     _     @undo-key _     _     _     _
+  home  _     @whisper _  _     left  down  up    right
+  _     del   _     _     bspc  _     _     _     _
+  _     _     _     _
+  _     _     _     _     _     _     _     _     _     _     _     _
+)
+
+;; -------------------------------------------------------------------
+;; Alt + Ctrl が同時に押された際のエミュレーションレイヤー（Alt-Ctrl-Layer）
+;; HJKL は komorebi 側に割り当てがない。
+;; -------------------------------------------------------------------
+(deflayer alt-ctrl-layer
+  _     _     _            _     _     _
+  _     _     _     _     _     _     _     _     _     _
+  _     @ml-quit _  _     _     _     _     _     _     _     _     _
+  _     _     _     _     _     @hyp-ctrl-h @hyp-ctrl-j @hyp-ctrl-k @hyp-ctrl-l
+  _     _     _     _     _     _     _     _     _
+  _     _     _     _
+  _     _     _     _     _     _     _     _     _     _     _     _
+)

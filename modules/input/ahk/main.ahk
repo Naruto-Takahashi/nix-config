@@ -1,4 +1,4 @@
-; SYNC-PAIR: modules/input/kanata/config.kbd, modules/input/karabiner/default.nix
+; SYNC-PAIR: modules/input/kanata/linux.kbd, modules/input/kanata/windows.kbd, modules/input/karabiner/default.nix
 /*
     =============================================================================
     メイン AutoHotkey スクリプト (Main AutoHotkey Script)
@@ -70,7 +70,7 @@ Return
 ; =============================================================================
 ; スペースキー拡張設定 (SandS & Vim Mode)
 ; =============================================================================
-; kanata (modules/input/kanata/config.kbd の nav レイヤー) に完全移植済みの
+; kanata (modules/input/kanata/windows.kbd の nav レイヤー) に完全移植済みの
 ; ため削除。AHKの "Key & Key" カスタムコンビネーションは #If ガードが
 ; false でも物理キー自体を常にフックしてしまう (コンボ検知のため) 仕様が
 ; あり、Space Up::Send, {Space} がkanataのspc-nav (tap-hold-press) と

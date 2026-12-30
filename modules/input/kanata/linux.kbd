@@ -1,0 +1,166 @@
+;; SYNC-PAIR: modules/input/kanata/windows.kbd, modules/input/karabiner/default.nix, modules/input/ahk/main.ahk
+;; NixOS (Hyprland) 用のキー割り当て。hosts/nixos/configuration.nix の services.kanata が読み込む。
+;; キーを変えたら modules/input/kanata/README.md も直す。各信号で動く操作は
+;; modules/wm/hyprland/README.md を参照。
+
+(defcfg
+  process-unmapped-keys yes
+)
+
+;; -------------------------------------------------------------------
+;; 物理キー監視対象の宣言 (defsrc)。キーボードの物理配列に沿って並べる。
+;; -------------------------------------------------------------------
+(defsrc
+  caps  lalt  spc   ralt  lctl  esc
+  grv   1     2     3     4     5     6     7     8     9
+  tab   q     w     e     r     t     y     u     i     o     p     ret
+  a     s     d     f     g     h     j     k     l
+  z     x     c     v     b     n     m     ,     /
+  left  down  up    rght
+  f1    f2    f3    f4    f5    f6    f7    f8    f9    f10   f11   f12
+)
+
+;; -------------------------------------------------------------------
+;; キーエイリアス（マッピング定義）
+;; -------------------------------------------------------------------
+(defalias
+  ;; 左右Alt単押しでのIME切り替え（Tap：英数/かな / Hold：隠しレイヤー）
+  alt-eng  (tap-hold-press 200 200 muhenkan (layer-toggle alt-layer))
+  alt-jp   (tap-hold-press 200 200 henkan (layer-toggle alt-layer))
+
+  ;; CapsLock長押しでのCtrl化（Tap：Esc -> 英数 / Hold：Left Ctrl）
+  esc-eng  (macro esc muhenkan)
+  cap-ctrl (tap-hold-press 200 200 @esc-eng lctl)
+
+  ;; スペースキー長押しでのナビゲーションレイヤー移行（Tap：Space / Hold：Nav-Layer）
+  spc-nav  (tap-hold-press 200 200 spc (layer-toggle nav))
+
+  ;; Superwhisper 起動用マクロ (Right Control / Push-to-Talk)
+  whisper  rctl
+
+  alt-ctrl-toggle (layer-toggle alt-ctrl-layer)
+
+  ;; Moonlight ストリーミング切断 (Ctrl + Alt + Shift + Q)
+  ;; 左右Altが alt-layer 専用で素の Alt を送れないため、alt-ctrl-layer 経由で直接送出する
+  ml-quit  C-A-S-q
+)
+
+;; -------------------------------------------------------------------
+;; WMショートカット信号の定義（Super + キー）
+;; -------------------------------------------------------------------
+(defalias
+  ;; Alt長押し（Alt-Layer）時に送る信号
+  hyp-q       M-S-w    ;; 閉じる
+  hyp-d       M-d      ;; Rofi 起動
+  hyp-ret     M-ret    ;; 端末起動
+  hyp-tab     M-tab    ;; 窓一覧切り替え
+  hyp-f       M-f      ;; フルスクリーン
+  hyp-t       M-t      ;; 浮動切替
+  hyp-sft-spc M-S-spc  ;; 浮動切替
+
+  ;; 窓の直接リサイズ
+  hyp-u       M-u      ;; 幅を縮小
+  hyp-i       M-i      ;; 高さを縮小
+  hyp-o       M-o      ;; 高さを拡大
+  hyp-p       M-p      ;; 幅を拡大
+
+  ;; ワークスペース移動
+  hyp-s       M-s      ;; 次のWSへ
+  hyp-a       M-a      ;; 前のWSへ
+  hyp-grv     M-grv    ;; 直前のWSへ戻る
+
+  ;; ワークスペース 1-9 へ切り替え
+  hyp-1       M-1
+  hyp-2       M-2
+  hyp-3       M-3
+  hyp-4       M-4
+  hyp-5       M-5
+  hyp-6       M-6
+  hyp-7       M-7
+  hyp-8       M-8
+  hyp-9       M-9
+
+  ;; ウィンドウの移動・最小化・分割方向
+  hyp-h       M-h      ;; 左へフォーカス
+  hyp-j       M-j      ;; 下へフォーカス
+  hyp-k       M-k      ;; 上へフォーカス
+  hyp-l       M-l      ;; 右へフォーカス
+  hyp-m       M-m      ;; 最小化
+  hyp-comma   M-,
+  hyp-slash   M-/
+  hyp-v       M-v      ;; ブラウザ (Vivaldi)
+
+  ;; その他のアプリケーション・ツール
+  hyp-w       M-w      ;; 壁紙ピッカー
+  hyp-b       M-b
+  hyp-c       M-c      ;; カラーピッカー
+  hyp-r       M-r      ;; Waybarリスタート
+  hyp-e       M-e
+  hyp-y       M-y      ;; Yazi起動
+  hyp-n       M-n      ;; Neovim起動
+  hyp-left    M-left
+  hyp-down    M-down
+  hyp-up      M-up
+  hyp-rght    M-rght
+  hyp-ctrl-h  M-A-h
+  hyp-ctrl-j  M-A-j
+  hyp-ctrl-k  M-A-k
+  hyp-ctrl-l  M-A-l
+)
+
+;; Nav-Layer の U = Undo
+(defalias undo-key C-z)
+
+;; -------------------------------------------------------------------
+;; デフォルトのベースレイヤー（通常時）
+;; -------------------------------------------------------------------
+(deflayer base
+  @cap-ctrl @alt-eng @spc-nav @alt-jp @cap-ctrl @esc-eng
+  grv   1     2     3     4     5     6     7     8     9
+  tab   q     w     e     r     t     y     u     i     o     p     ret
+  a     s     d     f     g     h     j     k     l
+  _     _     _     _     _     _     _     _     _
+  left  down  up    rght
+  f1    f2    f3    f4    f5    f6    f7    f8    f9    f10   f11   f12
+)
+
+;; -------------------------------------------------------------------
+;; 左右Alt長押し時のエミュレーションレイヤー（Alt-Layer）
+;; すべてのウィンドウマネージャー操作が Alt キーの組み合わせだけで発動します．
+;; -------------------------------------------------------------------
+(deflayer alt-layer
+  @alt-ctrl-toggle _ @hyp-d _ @alt-ctrl-toggle _
+  @hyp-grv @hyp-1 @hyp-2 @hyp-3 @hyp-4 @hyp-5 @hyp-6 @hyp-7 @hyp-8 @hyp-9
+  @hyp-tab @hyp-q @hyp-w @hyp-e @hyp-r @hyp-sft-spc @hyp-y @hyp-u @hyp-i @hyp-o @hyp-p @hyp-ret
+  @hyp-a @hyp-s @hyp-t @hyp-f _     @hyp-h @hyp-j @hyp-k @hyp-l
+  _     _     @hyp-c @hyp-v @hyp-b @hyp-n @hyp-m @hyp-comma @hyp-slash
+  @hyp-left @hyp-down @hyp-up @hyp-rght
+  _     _     _     _     _     _     _     _     _     _     _     _
+)
+
+;; -------------------------------------------------------------------
+;; スペース長押し時の高速ナビゲーションレイヤー（Nav-Layer）
+;; -------------------------------------------------------------------
+(deflayer nav
+  _     _     _     _     _     _
+  _     _     _     _     _     _     _     _     _     _
+  _     _     _     end   _     _     _     @undo-key _     _     _     _
+  home  _     @whisper _  _     left  down  up    right
+  _     del   _     _     bspc  _     _     _     _
+  _     _     _     _
+  _     _     _     _     _     _     _     _     _     _     _     _
+)
+
+;; -------------------------------------------------------------------
+;; Alt + Ctrl が同時に押された際のエミュレーションレイヤー（Alt-Ctrl-Layer）
+;; Hyprland 側で使うのは L (画面ロック) だけ。
+;; -------------------------------------------------------------------
+(deflayer alt-ctrl-layer
+  _     _     _            _     _     _
+  _     _     _     _     _     _     _     _     _     _
+  _     @ml-quit _  _     _     _     _     _     _     _     _     _
+  _     _     _     _     _     @hyp-ctrl-h @hyp-ctrl-j @hyp-ctrl-k @hyp-ctrl-l
+  _     _     _     _     _     _     _     _     _
+  _     _     _     _
+  _     _     _     _     _     _     _     _     _     _     _     _
+)
