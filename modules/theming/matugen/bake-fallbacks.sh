@@ -15,13 +15,14 @@
 #
 # 新しいアプリのフォールバックを追加する場合は、対応する bake_* 関数を追加し、
 # main の最後で呼び出すこと。role→変数名の対応は matugen-apply.sh の
-# 各セクション (komorebi/cava 等) と揃えること。
+# 各セクション (komorebi 等) と揃えること。
 set -euo pipefail
 
 # `sed -i` はGNU/BSDで引数の取り方が違う (BSDは-iの直後をバックアップ拡張子
 # として消費するため、`sed -i -E` と書くと`-E`が拡張子として食われてしまい
 # 通常のBRE解釈に落ちる)。一時ファイル経由の置換に統一して両OSで揃える。
 # mv で置き換えると mktemp の権限 (600) になり実行権限が消えるので、中身だけ書き戻す。
+# BSD sed は `\s` も解釈できない (何も一致しない) ので、[[:space:]] を使う。
 sedi() {
   local file="${*: -1}"
   local tmp; tmp="$(mktemp)"
@@ -77,7 +78,7 @@ sub_kv() {
   for pair in "$@"; do
     key="${pair%%=*}"
     var="${pair#*=}"
-    sedi -E "s/^(\s*${key}\s*=\s*)\"#[0-9a-fA-F]{6}\"/\1\"${!var}\"/" "$file"
+    sedi -E "s/^([[:space:]]*${key}[[:space:]]*=[[:space:]]*)\"#[0-9a-fA-F]{6}\"/\1\"${!var}\"/" "$file"
   done
 }
 
@@ -213,17 +214,6 @@ bake_komorebi() {
   echo "✓ wm/komorebi/komorebi.json"
 }
 
-bake_yasb_cava() {
-  local f="$REPO_ROOT/modules/wm/yasb/config.yaml"
-  sedi -E \
-    -e "s/(foreground: \")#[0-9a-fA-F]{6}/\1${tertiary}/" \
-    -e "s/(gradient_color_1: ')#[0-9a-fA-F]{6}/\1${tertiary}/" \
-    -e "s/(gradient_color_2: ')#[0-9a-fA-F]{6}/\1${tertiary}/" \
-    -e "s/(gradient_color_3: ')#[0-9a-fA-F]{6}/\1${accent}/" \
-    "$f"
-  echo "✓ wm/yasb/config.yaml (cava)"
-}
-
 bake_yasb_styles() {
   # MATUGEN:START..END ブロックは yasb-palette.css をそのまま丸ごと差し替える
   # (matugen-apply.sh のsection3と同じロジック)
@@ -239,7 +229,7 @@ bake_yasb_styles() {
   rm -f "$tmp"
   # ルート変数ブロック外にある壁紙ギャラリーの背景(surface系)も合わせる
   sedi -E \
-    -e "s/(background-color: )#[0-9a-fA-F]{6};(\s*$)/\1${surface};\2/" \
+    -e "s/(background-color: )#[0-9a-fA-F]{6};([[:space:]]*$)/\1${surface};\2/" \
     "$f"
   echo "✓ wm/yasb/styles.css"
 }
@@ -298,8 +288,8 @@ PYEOF
   echo "✓ profiles/core.nix (tealdeer)"
 }
 
-bake_matugen_apply_safety_net() {
-  local f="$REPO_ROOT/modules/theming/matugen/wsl/matugen-apply.sh"
+bake_palette_safety_net() {
+  local f="$REPO_ROOT/modules/theming/matugen/lib/palette.sh"
   sedi -E \
     -e "s/(accent_pale=)\"#[0-9a-fA-F]{6}\"/\1\"${accent_pale}\"/" \
     -e "s/(complement=)\"#[0-9a-fA-F]{6}\"/\1\"${complement}\"/" \
@@ -307,7 +297,7 @@ bake_matugen_apply_safety_net() {
     -e "s/(error=)\"#[0-9a-fA-F]{6}\"/\1\"${error}\"/" \
     -e "s/(outline=)\"#[0-9a-fA-F]{6}\"/\1\"${muted}\"/" \
     "$f"
-  echo "✓ matugen/wsl/matugen-apply.sh (derive失敗時セーフティネット)"
+  echo "✓ matugen/lib/palette.sh (derive失敗時セーフティネット)"
 }
 
 main() {
@@ -321,11 +311,10 @@ main() {
   bake_lazygit
   bake_cz
   bake_komorebi
-  bake_yasb_cava
   bake_yasb_styles
   bake_functions_zsh
   bake_base_nix_tealdeer
-  bake_matugen_apply_safety_net
+  bake_palette_safety_net
   echo
   echo "完了。git diff で結果を確認してください。"
 }

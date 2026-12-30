@@ -281,11 +281,11 @@ commit された配色) は、壁紙を変えるたびに手動で1ファイル�
 - `modules/theming/matugen/fallbacks/btop.theme`
 - `modules/cli/eza/theme.yml` / `modules/cli/lazygit/default.nix` /
   `modules/cli/git-hooks/cz.toml`
-- `modules/wm/komorebi/komorebi.json` (枠色) / `modules/wm/yasb/{styles.css,config.yaml}`
-  (YASBパネル全体 + cavaグラデーション)
+- `modules/wm/komorebi/komorebi.json` (枠色) / `modules/wm/yasb/styles.css`
+  (YASBパネル全体)
 - `modules/shell/zsh/functions.zsh` (`FZF_DEFAULT_OPTS`) /
   `profiles/core.nix` (tealdeerのRGB値)
-- `modules/theming/matugen/wsl/matugen-apply.sh` (色相回転計算が失敗した
+- `modules/theming/matugen/lib/palette.sh` (色相回転計算が失敗した
   ときのセーフティネット値)
 
 新しいアプリのフォールバックを追加したときは、対応する `bake_*` 関数も
