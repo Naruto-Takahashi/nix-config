@@ -265,23 +265,30 @@ def hex_to_rgb(h):
     h = h.lstrip("#")
     return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 
-roles = {
-    "text": text,
-    "accent": accent,
-    "muted": muted,
-    "tertiary": tertiary,
-    "secondary": secondary,
+# programs.tealdeer.settings.style の項目名 → 色 (lib/tealdeer-config.py と同じ割り当て)
+styles = {
+    "description": text,
+    "command_name": accent,
+    "example_text": muted,
+    "example_code": tertiary,
+    "example_variable": secondary,
 }
 with open(f, encoding="utf-8") as fh:
     content = fh.read()
 
-for role, hexval in roles.items():
+for name, hexval in styles.items():
     r, g, b = hex_to_rgb(hexval)
-    # `# text #xxxxxx` のようなコメント直後の行にある rgb = { r = ..; g = ..; b = ..; }; を置換
+    # `<項目>.foreground.rgb = { r = ..; g = ..; b = ..; }` と
+    # `<項目> = { foreground.rgb = { ... }; ... }` の両方に対応する (改行の有無は問わない)
     pattern = re.compile(
-        r'(rgb = \{ r = )\d+(; g = )\d+(; b = )\d+(; \};\s*# ' + role + r' )#[0-9a-fA-F]{6}'
+        r"(\b" + name + r"(?:\.|\s*=\s*\{\s*)foreground\.rgb\s*=\s*\{\s*r = )\d+"
+        r"(;\s*g = )\d+(;\s*b = )\d+(?=;)"
     )
-    content = pattern.sub(lambda m: f"{m.group(1)}{r}{m.group(2)}{g}{m.group(3)}{b}{m.group(4)}#{hexval.lstrip('#')}", content)
+    content, n = pattern.subn(
+        lambda m: f"{m.group(1)}{r}{m.group(2)}{g}{m.group(3)}{b}", content
+    )
+    if n != 1:
+        sys.exit(f"エラー: {f} の tealdeer の {name} を置換できない (一致 {n} 件)")
 
 with open(f, "w", encoding="utf-8") as fh:
     fh.write(content)
