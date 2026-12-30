@@ -9,7 +9,7 @@
 - **OS 配線（本モジュール `nix-config`）**:
   1. 環境変数 `AGENT_BRAIN_VAULT` / `OBSIDIAN_VAULT_PATH` の設定
   2. Claude Code / Codex / Antigravity / Orca への `brain-reflect` スキル symlink 結線
-  3. グローバル指示（`CLAUDE.md` / `GEMINI.md` / `AGENTS.md`）への最小ポインタ注入（`brain brief` 案内）
+  3. グローバル指示（`CLAUDE.md` / `GEMINI.md` / `AGENTS.md`）に載せる最小ポインタ（[obsidian-instructions.nix](obsidian-instructions.nix)。各 AI ツールのモジュールが読み込む）
   4. 30 分おきの双方向 Git 自動同期タイマー（`obsidian-vault-sync` → `brain sync`、macOS: launchd / Linux: systemd）
 
 ## Vault 標準構成（`agent-brain v0.1.2`）

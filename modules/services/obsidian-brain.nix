@@ -5,11 +5,11 @@
 # - Vault構造・ルール (AGENTS.md)・スキル (.agents/skills/brain-reflect/SKILL.md) は
 #   obsidian-vault リポジトリ側が正本として保持する。
 # - 同期エンジン (`brain sync`) は agent-brain 単一バイナリ側が担う。
+# - グローバル指示に載せる文面は obsidian-instructions.nix に置き、modules/ai の各モジュールが読み込む。
 # - 本モジュール (nix-config) は純粋な OS インフラ配線のみを担う:
 #   1. `AGENT_BRAIN_VAULT` / `OBSIDIAN_VAULT_PATH` 環境変数の設定
 #   2. Claude Code / Codex / Antigravity / Orca のグローバルスキルへの `brain-reflect` 結線
-#   3. グローバル指示 (CLAUDE.md / GEMINI.md / AGENTS.md) への最小ポインタ注入
-#   4. 30分おきの自動同期タイマー (`obsidian-vault-sync` -> `brain sync`、Linux: systemd / macOS: launchd)
+#   3. 30分おきの自動同期タイマー (`obsidian-vault-sync` -> `brain sync`、Linux: systemd / macOS: launchd)
 {
   config,
   pkgs,
@@ -20,11 +20,7 @@
 let
   cfg = config.services.obsidianBrain;
 
-  orcaChatSkillsDir =
-    if pkgs.stdenv.hostPlatform.isDarwin then
-      "Library/Application Support/orca/antigravity-chat/config/skills"
-    else
-      ".config/orca/antigravity-chat/config/skills";
+  orcaChatSkillsDir = import ../ai/orca-chat-skills-dir.nix pkgs;
 
   # --- 双方向Git自動同期ラッパー (実体は `brain sync`) ---
   obsidian-vault-sync = pkgs.writeShellApplication {
@@ -50,26 +46,9 @@ let
       exec "$BRAIN_BIN" sync "$@"
     '';
   };
-
-  # --- CLAUDE.md / GEMINI.md に注入する最小限の外部脳ポインタ ---
-  # ルール本文は Vault 側の正本 (AGENTS.md / SKILL.md) にのみ置き、グローバル指示には
-  # 「場所」「発火タイミング」「正本への参照」だけを持たせて二重管理・競合を防ぐ。
-  obsidianBrainInstructions = ''
-    ---
-
-    ## Obsidian External Brain 連携
-
-    - **外部脳 (Vault) の場所**: `${cfg.vaultPath}`（CLI: `brain` / `AGENT_BRAIN_VAULT` 設定済み、スキル: `brain-reflect`）
-    - **セッション開始時**: まず `brain brief` を実行し、進行中案件・未処理 `00-inbox/`・反復シグナルを把握する。
-    - **検索・記録・運用ルール**: 検索は `brain find "<語>"`、閲覧は `brain read`、記録は `brain capture` / `brain journal add` / `brain note new` を使用し、運用規則は `${cfg.vaultPath}/AGENTS.md` を正本とする。
-    - **教訓の記録**: ユーザーに訂正されたとき、または自分の失敗に気づいたときは、その場で `brain note new "<状況と教訓>" --tags mistake,<主題> --by agent:<name> --body "<何が起きたか／次にどう判断するか>"` で1件記録する。対象は今後の別の作業にも当てはまるもの（「いつも」「前にも」と言われた好みを含む）で、その場限りの仕様変更や微調整は記録しない。主題は1つで、`brain reflect --prepare` の一覧にあれば流用し、再発も追記せず新しいノートにする。
-    - **出来事の記録**: `brain journal add` は、後で必要になり、Git・PR・ノートのどこにも残らないことだけに使う。
-  '';
 in
 {
   options.services.obsidianBrain = {
-    enable = lib.mkEnableOption "Obsidian External Brain 連携 (brain CLI / Skill配線 / 自動git sync)";
-
     vaultPath = lib.mkOption {
       type = lib.types.str;
       default = "${config.home.homeDirectory}/ghq/github.com/Naruto-Takahashi/obsidian-vault";
@@ -81,7 +60,7 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable {
+  config = {
     home.packages = [
       obsidian-vault-sync
       pkgs.gitleaks
@@ -91,11 +70,6 @@ in
       OBSIDIAN_VAULT_PATH = cfg.vaultPath;
       AGENT_BRAIN_VAULT = cfg.vaultPath;
     };
-
-    # Claude Code, Codex CLI, Antigravity CLI 各々のグローバル指示に最小ポインタを注入
-    programs.claudeCode.extraInstructions = [ obsidianBrainInstructions ];
-    programs.codexCli.extraInstructions = [ obsidianBrainInstructions ];
-    programs.antigravityCli.extraInstructions = [ obsidianBrainInstructions ];
 
     # Vault 自体が持つ .agents/skills/brain-reflect/SKILL.md を
     # Claude Code, Codex, Antigravity CLI, Orca の各グローバルスキルへ直結する。

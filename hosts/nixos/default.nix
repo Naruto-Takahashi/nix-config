@@ -22,9 +22,6 @@
     ../../modules/ai/orca
   ];
 
-  # Orca デスクトップアプリの有効化
-  programs.orca.enable = true;
-
   # ユーザーメタデータ
   home.username = "nalt";
   home.homeDirectory = "/home/nalt";
