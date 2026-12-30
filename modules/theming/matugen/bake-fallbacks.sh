@@ -21,10 +21,11 @@ set -euo pipefail
 # `sed -i` はGNU/BSDで引数の取り方が違う (BSDは-iの直後をバックアップ拡張子
 # として消費するため、`sed -i -E` と書くと`-E`が拡張子として食われてしまい
 # 通常のBRE解釈に落ちる)。一時ファイル経由の置換に統一して両OSで揃える。
+# mv で置き換えると mktemp の権限 (600) になり実行権限が消えるので、中身だけ書き戻す。
 sedi() {
   local file="${*: -1}"
   local tmp; tmp="$(mktemp)"
-  sed "${@:1:$(($#-1))}" "$file" > "$tmp" && mv "$tmp" "$file"
+  sed "${@:1:$(($#-1))}" "$file" > "$tmp" && cat "$tmp" > "$file" && rm -f "$tmp"
 }
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
@@ -234,7 +235,8 @@ bake_yasb_styles() {
     /\/\* MATUGEN:END \*\//   { skip=0 }
     !skip
   ' "$f" > "$tmp"
-  mv "$tmp" "$f"
+  cat "$tmp" > "$f"
+  rm -f "$tmp"
   # ルート変数ブロック外にある壁紙ギャラリーの背景(surface系)も合わせる
   sedi -E \
     -e "s/(background-color: )#[0-9a-fA-F]{6};(\s*$)/\1${surface};\2/" \
@@ -265,23 +267,30 @@ def hex_to_rgb(h):
     h = h.lstrip("#")
     return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 
-roles = {
-    "text": text,
-    "accent": accent,
-    "muted": muted,
-    "tertiary": tertiary,
-    "secondary": secondary,
+# programs.tealdeer.settings.style の項目名 → 色 (lib/tealdeer-config.py と同じ割り当て)
+styles = {
+    "description": text,
+    "command_name": accent,
+    "example_text": muted,
+    "example_code": tertiary,
+    "example_variable": secondary,
 }
 with open(f, encoding="utf-8") as fh:
     content = fh.read()
 
-for role, hexval in roles.items():
+for name, hexval in styles.items():
     r, g, b = hex_to_rgb(hexval)
-    # `# text #xxxxxx` のようなコメント直後の行にある rgb = { r = ..; g = ..; b = ..; }; を置換
+    # `<項目>.foreground.rgb = { r = ..; g = ..; b = ..; }` と
+    # `<項目> = { foreground.rgb = { ... }; ... }` の両方に対応する (改行の有無は問わない)
     pattern = re.compile(
-        r'(rgb = \{ r = )\d+(; g = )\d+(; b = )\d+(; \};\s*# ' + role + r' )#[0-9a-fA-F]{6}'
+        r"(\b" + name + r"(?:\.|\s*=\s*\{\s*)foreground\.rgb\s*=\s*\{\s*r = )\d+"
+        r"(;\s*g = )\d+(;\s*b = )\d+(?=;)"
     )
-    content = pattern.sub(lambda m: f"{m.group(1)}{r}{m.group(2)}{g}{m.group(3)}{b}{m.group(4)}#{hexval.lstrip('#')}", content)
+    content, n = pattern.subn(
+        lambda m: f"{m.group(1)}{r}{m.group(2)}{g}{m.group(3)}{b}", content
+    )
+    if n != 1:
+        sys.exit(f"エラー: {f} の tealdeer の {name} を置換できない (一致 {n} 件)")
 
 with open(f, "w", encoding="utf-8") as fh:
     fh.write(content)

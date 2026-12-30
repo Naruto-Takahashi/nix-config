@@ -65,7 +65,6 @@ output_path = '~/.cache/matugen/colors.lua'
 #     必要なため matugen ネイティブテンプレートから移行)
 #   - modules/theming/matugen/templates/cz.toml
 #   - modules/theming/matugen/templates/eza-theme.yml
-#   - modules/theming/matugen/templates/atuin-theme.toml
 #   - modules/theming/matugen/templates/btop.theme
 #   - tealdeer は "#hex" を受け付けないため lib/tealdeer-config.py で
 #     専用生成 (render-template.sh は使わない)
