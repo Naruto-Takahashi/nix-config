@@ -64,7 +64,7 @@ let
   mkLayer = layers: attrs: lib.mapAttrsToList (layerKey layers) attrs;
 
   # ---- Alt レイヤー (Option 長押し): WM 操作 ------------------------------
-  # config.kbd の alt-layer と同じ対応 (macOS: C-M- = Ctrl+Cmd)
+  # Kanata の alt-layer と同じ対応 (macOS: C-M- = Ctrl+Cmd)
   digits = lib.genAttrs (map toString (lib.range 1 9)) (k: out k cc);
   letters = lib.genAttrs [
     "w"

@@ -35,7 +35,7 @@ OSレベルのシステム定義から，シェル環境，ウィンドウマネ
 | **ステータスバー** | [Waybar](modules/wm/hyprland/README.md) ✅ | [YASB](modules/wm/komorebi/README.md) (Windows) | macOS標準メニューバー |
 | **キーボードリマップ** | [Kanata](modules/input/kanata/README.md) ✅ | [Kanata](modules/input/kanata/README.md) (Windows)※1 | [Karabiner-Elements](modules/input/karabiner/README.md) ✅※2 |
 | **壁紙連動の動的配色** | [Matugen](modules/theming/matugen/README.md) ✅ | [Matugen](modules/theming/matugen/README.md) ✅ (Windows側) | [Matugen](modules/theming/matugen/README.md) ✅ |
-| **日本語入力** | fcitx5 + Mozc ✅ | Google日本語入力 (Windows) | macOS標準IME ([切替キー](modules/input/kanata/README.md)) |
+| **日本語入力** | fcitx5 + Mozc ✅ | Google日本語入力 (Windows) | macOS標準IME ([切替キー](modules/input/karabiner/README.md)) |
 | **リモートデスクトップ** | [Tailscale+Sunshine](docs/setup-nixos.md#5-リモートデスクトップの初回認証tailscale--sunshine) ✅ | ➖ (接続元クライアント) | ➖ |
 | **Obsidian 外部脳連携** | [Obsidian Brain](modules/services/README.md) ✅ | [Obsidian Brain](modules/services/README.md) ✅ | [Obsidian Brain](modules/services/README.md) ✅ |
 | **Homebrew Cask管理** | ➖ | ➖ | [darwin.nix](hosts/mac/darwin.nix) ✅ |
@@ -46,7 +46,7 @@ OSレベルのシステム定義から，シェル環境，ウィンドウマネ
 | [gitmoji](modules/cli/git-hooks/README.md) (git-hooks) | ✅ | ✅ | ✅ |
 
 ※1 WSLからはWindows側の物理キーボードを直接掴めないため，Windows用のKanataをWindows側で動かします．[AutoHotkey](modules/input/ahk/main.ahk) はWMのホットキーとIME制御を担当し，Kanataの停止時は同等のリマップも引き継ぎます．
-※2 macOSはWM操作の変換先が`Ctrl+Cmd`（NixOSは`Super`単体）になるなど，キー配線が一部異なります．詳細は[kanata.md](modules/input/kanata/README.md)の「対象OS・実装方式の違い」を参照．
+※2 macOSはWM操作の変換先が`Ctrl+Cmd`（NixOSは`Super`単体）になるなど，キー配線が一部異なります．詳細は[karabiner](modules/input/karabiner/README.md)を参照．
 
 ## 運用ルール
 

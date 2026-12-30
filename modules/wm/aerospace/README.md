@@ -5,7 +5,7 @@
 
 **macOS専用**です．[modules/wm/aerospace/default.nix](default.nix) で宣言的に管理されているタイル型ウィンドウマネージャ **AeroSpace** の操作・配色連携・自動化まわりを解説します．NixOSの[Hyprland](../hyprland/README.md)，Windows/WSLの[komorebi](../komorebi/README.md)に相当する役割です．
 
-物理キーは全て `Option` 長押しですが，Kanataがそれを `Ctrl+Cmd` (`ctrl-cmd-*`) に変換してAeroSpaceへ送っています（macOS標準のCmd単体ショートカットと衝突しないようにするため）．変換の仕組みは [kanata.md](../../input/kanata/README.md) の「対象OS・実装方式の違い」を参照してください．
+物理キーは全て `Option` 長押しですが，Karabinerがそれを `Ctrl+Cmd` (`ctrl-cmd-*`) に変換してAeroSpaceへ送っています（macOS標準のCmd単体ショートカットと衝突しないようにするため）．変換の仕組みは [karabiner](../../input/karabiner/README.md) の「Option レイヤー」を参照してください．
 
 ---
 
