@@ -211,7 +211,7 @@ WSL版の簡略版。YASB/komorebi/ロック画面などWindows固有部分を�
 
 派生色計算 (`lib/derive-colors.py`) とテンプレート後処理
 (`lib/render-template.sh`、汎用の `@@KEY@@` 置換エンジン) を1箇所にまとめた
-WM非依存のモジュール。`profiles/base.nix` から全ホスト共通で import され、
+WM非依存のモジュール。mac / nixos / wsl の `default.nix` から import され、
 `~/.config/matugen-common/{lib,templates}` に mkOutOfStoreSymlink 配置される
 (python3 の依存もこのモジュール自身が `home.packages` で宣言する)。
 
@@ -280,7 +280,7 @@ commit された配色) は、壁紙を変えるたびに手動で1ファイル�
 - `modules/wm/komorebi/komorebi.json` (枠色) / `modules/wm/yasb/{styles.css,config.yaml}`
   (YASBパネル全体 + cavaグラデーション)
 - `modules/shell/zsh/functions.zsh` (`FZF_DEFAULT_OPTS`) /
-  `profiles/base.nix` (tealdeerのRGB値)
+  `profiles/core.nix` (tealdeerのRGB値)
 - `modules/theming/matugen/wsl/matugen-apply.sh` (色相回転計算が失敗した
   ときのセーフティネット値)
 

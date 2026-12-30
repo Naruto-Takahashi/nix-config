@@ -24,7 +24,7 @@ OSレベルのシステム定義から，シェル環境，ウィンドウマネ
 ## どれがどのOSで動くか (対応表)
 
 このリポジトリは3つのホスト (`nixosConfigurations.nixos` / `homeConfigurations.wsl` / `darwinConfigurations.mac`) を1つのFlakeから宣言的に管理しています．
-全ホスト共通の土台は [`profiles/base.nix`](profiles/base.nix) で，そこにホストごとの [`hosts/<host>/`](hosts) が個別モジュールを足していく構造です．
+各ホストの [`hosts/<host>/default.nix`](hosts) が，共通の土台 [`profiles/core.nix`](profiles/core.nix) と [`profiles/ai-agent.nix`](profiles/ai-agent.nix)，および個別のモジュールを直接読み込みます．
 **同じ「Alt長押しでウィンドウ操作」のような機能でも，OSごとに実装方式が違う**箇所があるので，表で確認してから各ドキュメントに進んでください．
 
 凡例: ✅ 有効 / ➖ 未導入 (この構成では使っていない) / (Windows) Windows側で動作 (WSLからは同期のみ)
@@ -76,17 +76,15 @@ OSレベルのシステム定義から，シェル環境，ウィンドウマネ
 │   ├── wm/                    # ウィンドウマネージャー設定 (hyprland[Linux], komorebi/yasb[Win], aerospace/hammerspoon[Mac])
 │   ├── ai/                    # AIエージェント開発環境 (claude-code, antigravity, agent-skills)
 │   ├── cli/                   # ターミナルツール・TUI (bat, btop, eza, git, git-hooks, lazygit, neovim, yazi)
-│   ├── gui/                   # デスクトップGUIアプリ (wezterm, vivaldi, linux.nix[Linuxパッケージ])
+│   ├── gui/                   # デスクトップGUIアプリ (wezterm, vivaldi)
 │   ├── input/                 # 入力系 (kanata[NixOS/WSL], karabiner[Mac], ahk[WSL])
 │   ├── platform/              # プラットフォーム共通オプション (wsl.nix: Windows 側ユーザー名・ホーム)
 │   ├── services/              # ユーザーサービス (obsidian-brain 外部脳連携)
 │   ├── shell/                 # シェル・端末環境 (zsh, starship, direnv, atuin)
 │   └── theming/               # Matugen 共通ロジック / テンプレート (lib, templates) とホスト別パイプライン
-├── profiles/                  # 役割別プロファイル
+├── profiles/                  # 複数ホストで使うモジュールの組み合わせ (profile から profile は読み込まない)
 │   ├── core.nix               # 最小共通 CLI (modules/cli/* + modules/shell/*)
-│   ├── desktop.nix            # デスクトップ GUI 共通 (modules/gui/wezterm + modules/theming/*)
-│   ├── ai-agent.nix           # AIエージェント統合 (modules/ai/* + modules/services/obsidian-brain.nix)
-│   └── base.nix               # 開発機向けフルセット (desktop.nix + ai-agent.nix)
+│   └── ai-agent.nix           # AIエージェント統合 (modules/ai/* + modules/services/obsidian-brain.nix)
 └── docs/                      # セットアップ手順書と、複数ツールにまたがる文書
 ```
 

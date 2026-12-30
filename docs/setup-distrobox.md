@@ -129,7 +129,7 @@ nixcli() {
 
 ## この構成で有効になるもの
 
-[`profiles/base.nix`](../profiles/base.nix) のCLIツール一式 (zsh / starship / neovim / yazi /
+[`profiles/core.nix`](../profiles/core.nix) のCLIツール一式 (zsh / starship / neovim / yazi /
 git / lazygit / eza / bat / btop / atuin 等) がコンテナ内で完全な形
 で使える。GUI/ウィンドウマネージャー・systemdユーザーサービス・カーネル入力リマップ
 (kanata) 等，コンテナに乗らないものは含まれない。詳細は [neovim.md](../modules/cli/neovim/README.md) /

@@ -14,7 +14,10 @@
 {
   # HLS計算 (colorsys) に python3 を使う。WSL/Mac には保証がないため
   # このモジュール自身が依存を宣言する。
-  home.packages = [ pkgs.python3 ];
+  home.packages = [
+    pkgs.python3
+    pkgs.imagemagick # 画像処理 (matugenの色抽出補助が使用)
+  ];
 
   # リポジトリ編集がそのまま反映されるよう mkOutOfStoreSymlink で配置する
   # (WSL側 matugen-apply.sh と同じ流儀。home-manager switch 不要)。

@@ -1,34 +1,11 @@
 # =========================================================================
-# パッケージ・アプリケーション管理宣言的モジュール
+# Vivaldi の Linux 用ラッパー (NixOS / WSL)
 # =========================================================================
-{
-  config,
-  pkgs,
-  ...
-}:
+# CSS の設定は全ホスト共通の default.nix にある。
+{ pkgs, ... }:
 
 {
-  # --- 導入パッケージ一覧 ---
   home.packages = [
-    # ターミナルで使用するフォント
-    pkgs.hackgen-nf-font # WezTermで指定されているフォントです．
-
-    # 画像ビューア
-    pkgs.feh
-
-    # 開発環境・コンパイラ
-    pkgs.gcc
-    pkgs.gnumake
-    pkgs.python3
-    pkgs.nodejs_22
-
-    # クリップボード・ユーティリティ
-    pkgs.xclip
-    pkgs.wl-clipboard
-    pkgs.kanata
-
-    # --- カスタムパッケージ定義 ---
-
     # vivaldiのラッパーパッケージ：XRDPセッション（DISPLAY>=10）時はプロファイルを分けて多重起動できるようにします．
     (pkgs.stdenv.mkDerivation {
       name = "vivaldi-wrapped";
