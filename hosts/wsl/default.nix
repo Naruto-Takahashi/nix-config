@@ -16,6 +16,7 @@
     ../../profiles/ai-agent.nix
     ../../modules/gui/wezterm
     ../../modules/theming/matugen
+    ../../modules/theming/matugen/wsl
     ../../modules/input/ahk
     ../../modules/input/kanata/wsl.nix
     ../../modules/wm/komorebi
@@ -66,7 +67,6 @@
     wsl-open # Windowsの規定のアプリでファイルを開くためのコマンド
     sshfs # SSH経由でリモートホストのファイルシステムをマウントするためのツール (raspi-* エイリアスが使用)
     cava
-    matugen # 壁紙から配色を抽出しYASB等へ流し込むツール
     smassh # タイピング練習 TUI
     hackgen-nf-font # WezTerm で指定しているフォント
     feh # 画像ビューア

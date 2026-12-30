@@ -16,6 +16,7 @@
     ../../profiles/ai-agent.nix
     ../../modules/gui/wezterm
     ../../modules/theming/matugen
+    ../../modules/theming/matugen/nixos
     ../../modules/wm/hyprland
     ../../modules/gui/vivaldi
     ../../modules/gui/vivaldi/linux.nix

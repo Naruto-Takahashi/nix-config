@@ -51,7 +51,4 @@ in
 
   # --- wlogout (ログアウトメニュー) 設定のリンク ---
   xdg.configFile."wlogout".source = config.lib.file.mkOutOfStoreSymlink "${cfgPath}/wlogout";
-
-  # --- Matugen (配色ジェネレーター) 設定のリンク ---
-  xdg.configFile."matugen".source = config.lib.file.mkOutOfStoreSymlink "${cfgPath}/matugen";
 }

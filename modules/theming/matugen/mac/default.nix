@@ -1,8 +1,7 @@
 # =========================================================================
 # matugen Mac連携モジュール
 # =========================================================================
-# WSL側 (modules/theming/matugen/wsl/, modules/wm/yasb/default.nix の配線)
-# のMac版。壁紙から抽出したパレットを ~/.local/bin/matugen-apply 経由で
+# WSL側 (modules/theming/matugen/wsl/) のMac版。壁紙から抽出したパレットを ~/.local/bin/matugen-apply 経由で
 # WezTerm/nvim/yazi/starship/lazygit/btop/eza/fzfへ反映する。
 {
   config,

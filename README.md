@@ -81,7 +81,7 @@ OSレベルのシステム定義から，シェル環境，ウィンドウマネ
 │   ├── platform/              # プラットフォーム共通オプション (wsl.nix: Windows 側ユーザー名・ホーム)
 │   ├── services/              # ユーザーサービス (obsidian-brain 外部脳連携)
 │   ├── shell/                 # シェル・端末環境 (zsh, starship, direnv, atuin)
-│   └── theming/               # Matugen 共通ロジック / テンプレート (lib, templates) とホスト別パイプライン
+│   └── theming/               # Matugen 共通ロジック / テンプレート (lib, templates) とホスト別パイプライン (mac, wsl, nixos)
 ├── profiles/                  # 複数ホストで使うモジュールの組み合わせ (profile から profile は読み込まない)
 │   ├── core.nix               # 最小共通 CLI (modules/cli/* + modules/shell/*)
 │   └── ai-agent.nix           # AIエージェント統合 (modules/ai/* + modules/services/obsidian-brain.nix)
