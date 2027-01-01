@@ -7,7 +7,7 @@
 # - 同期エンジン (`brain sync`) は agent-brain 単一バイナリ側が担う。
 # - グローバル指示に載せる文面は obsidian-instructions.nix に置き、modules/ai の各モジュールが読み込む。
 # - 本モジュール (nix-config) は純粋な OS インフラ配線のみを担う:
-#   1. `AGENT_BRAIN_VAULT` / `OBSIDIAN_VAULT_PATH` 環境変数の設定
+#   1. `AGENT_BRAIN_VAULT` / `OBSIDIAN_VAULT_PATH` 環境変数と、`brain` の PATH (`~/.local/bin`) の設定
 #   2. Claude Code / Codex / Antigravity / Orca のグローバルスキルへの `brain-reflect` 結線
 #   3. 30分おきの自動同期タイマー (`obsidian-vault-sync` -> `brain sync`、Linux: systemd / macOS: launchd)
 {
@@ -70,6 +70,10 @@ in
       OBSIDIAN_VAULT_PATH = cfg.vaultPath;
       AGENT_BRAIN_VAULT = cfg.vaultPath;
     };
+
+    # brain の置き場所。functions.zsh の PATH 追加は対話シェルにしか効かず、
+    # `ssh <host> brain ...` のような非対話シェルで見つからないため、ここでも通す。
+    home.sessionPath = [ "$HOME/.local/bin" ];
 
     # Vault 自体が持つ .agents/skills/brain-reflect/SKILL.md を
     # Claude Code, Codex, Antigravity CLI, Orca の各グローバルスキルへ直結する。
