@@ -104,7 +104,7 @@ HHKB (Professional HYBRID / Type-S) は、**動作モード**によって、同�
 3. `just switch` で反映する。**Karabiner は、設定を自動で再読み込みする** (再起動は不要)。
 4. **対になる実装を確認する**: [Kanata の `linux.kbd`](../kanata/linux.kbd)・[`windows.kbd`](../kanata/windows.kbd) と [AutoHotkey](../ahk/main.ahk)。レイヤーの意味を変えたら、このドキュメントと [Kanata の README](../kanata/README.md) も直す。
 
-初回の権限許可 (ドライバの機能拡張・入力監視・バックグラウンド項目) は、[docs/setup-mac.md](../../../docs/setup-mac.md) を参照。
+初回の権限許可 (ドライバの機能拡張・入力監視・バックグラウンド項目) は、[mac の手順](../../../hosts/mac/README.md#手動で許可するもの) を参照。
 
 ## トラブルシュート
 

@@ -40,6 +40,6 @@ macOS 専用。Hammerspoon でトラックパッドのジェスチャーを拾�
 ## 注意
 
 - **権限**: 初回は「システム設定 > プライバシーとセキュリティ」の「アクセシビリティ」で Hammerspoon を許可する
-  （手動．詳しくは [setup-mac.md](../../../docs/setup-mac.md) の「手動作業が残る理由」）．
+  （手動．詳しくは [mac の手順](../../../hosts/mac/README.md#手動で許可するもの)）．
 - AeroSpace の実行ファイルは `/opt/homebrew/bin/aerospace` を直接呼ぶ．AeroSpace 側の設定は
   [aerospace.md](../aerospace/README.md) を参照．

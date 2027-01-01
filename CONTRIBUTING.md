@@ -1,97 +1,77 @@
-# CONTRIBUTING — 変更・追加・保守の手順
+# CONTRIBUTING — 変更するときのルール
 
-このリポジトリを変更するときのルールの正本。人も AI エージェントも、作業の前に読む ([AGENTS.md](AGENTS.md) から誘導している)。
+このリポジトリを変更するときの正本です。人も AI エージェントも、作業の前に読みます。
 
-## 1. 考え方
+## 考え方
 
-- **機能別に整理し、OS ごとの実装は並べて置く。** 例えばキーリマップは `modules/input/` に Kanata / Karabiner / AutoHotkey を並べ、窓管理は `modules/wm/` に AeroSpace / Hyprland / komorebi を並べる。対になる実装が隣り合っているので、直し忘れに気づける。
-- **共通化を無理にしない。** 似ているというだけでは束ねない。同じ内容が実際に複数の場所にあり、片方だけ直すと事故になる場合だけ共通にする (その場合も、後から変えやすいかを優先する)。
-- **同じ情報は1か所だけに書く。** コードを読めば分かる一覧を、文書に書き写さない。正本は次のとおり。
-  - ホストが使うモジュール: `hosts/<ホスト>/default.nix` の `imports` と、そこから読み込む `profiles/`。システム側の設定は `hosts/nixos/configuration.nix` と `hosts/mac/darwin.nix`
-  - どの機能がどのホストで動くか: [README](README.md) の「対応表」
-  - 同じ役割の別実装: ファイル先頭の `SYNC-PAIR:`
+- **機能ごとに置き、OS ごとの実装は並べる。** `modules/input/` に Kanata / Karabiner / AutoHotkey、`modules/wm/` に AeroSpace / Hyprland / komorebi を並べる。対になる実装が隣にあるので、直し忘れに気づける。
+- **無理に共通化しない。** 共通にするのは、同じ内容が複数の場所にあり、片方だけ直すと事故になる場合だけにする。
 - **1つの設定を理解するために開くファイルを減らす。** 1つのツールやホストで完結する設定は、長くても分割しない。
+- **同じ情報は1か所だけに書く。** ほかの場所からはリンクする。
 
-## 2. どこに置くか
+## どこに置くか
 
 | 追加するもの | 置き場所 |
 | :--- | :--- |
-| 新しいツール・アプリの設定 | `modules/<機能>/<ツール>/` (`default.nix` と、解説の `README.md`) |
-| 特定のホストだけの設定 (システム設定、そのホスト固有のパッケージなど) | `hosts/<ホスト>/` |
-| 複数ホストで使うモジュールの組み合わせ | `profiles/` (profile から別の profile は import しない) |
-| セットアップ手順書、複数ツールにまたがる文書 | `docs/` |
-| 1つのツールの解説・キーバインド表 | そのツールのフォルダの `README.md` (`docs/` には置かない) |
+| ツールの設定 | `modules/<機能>/<ツール>/default.nix`。使うホストの `imports` に足す |
+| 1つのホストだけの設定 | `hosts/<ホスト>/` |
+| 複数のホストで使うモジュールの組み合わせ | `profiles/`。profile から別の profile は import しない |
+| ツールの解説 | そのツールのフォルダの `README.md` |
+| ホストの手順と注意 | `hosts/<ホスト>/README.md` |
+| 複数のツールにまたがる文書 | `docs/` |
 
-手順:
+AI のスキルは [agent-skills の手順](modules/ai/agent-skills/README.md#スキルを足す選ぶ)に従う。
 
-1. `modules/<機能>/<ツール>/default.nix` を作る。
-2. 使うホストの `hosts/<ホスト>/default.nix` (または共通なら `profiles/*.nix`) の `imports` に足す。
-3. 同じフォルダに `README.md` を作り、[3. ドキュメントの規約](#3-ドキュメントの規約) に沿って書く。
-4. [6. 更新が必要な場所](#6-追加削除改名したときに更新する場所) を確認する。
+## 変更の手順
 
-## 3. ドキュメントの規約
+1. ブランチを切る。`main` に直接コミットしない。
+2. 編集し、**新しいファイルは `git add` する**。Flake は Git が追跡するファイルしか評価しない。
+3. `just fmt` で整形する。
+4. `just lint` と `just check` を実行し、**終了コードで成否を確認する**。Mac の `just check` は NixOS の構成を評価しないので、NixOS に関わる変更では次も実行する。
 
-各ツールの `README.md` は、`# タイトル` の直後に、何のための設定かを1行で書く。他のファイルとの連動や、変更時に忘れやすいことがあれば、続けて「注意」として書く。決まった書式はない。対象ホストや対になる実装など、コードから分かることは書かない。
+   ```bash
+   nix eval .#nixosConfigurations.nixos.config.system.build.toplevel.drvPath
+   ```
 
-- リンクは相対パスで書く。壊れていないかは `just check-links` が検査する。
-- 設定から自動生成される文書ではない。**コードを直したら、同じフォルダの `README.md` も直す。**
+5. コードを直したら、対になる実装と、文書の記述も確認する。
+6. `type(scope): 説明` の形式でコミットする。絵文字は hook が付けるので、手で付けない。
+7. `just switch` は、人が実機で実行する。
 
-## 4. 対になる実装 (`SYNC-PAIR`)
+ファイルやフォルダを動かしたら、`git grep -n <旧パス>` で参照を探して直す。ホストを足す・消すときは、`flake.nix`、`justfile` の `switch`、`.github/workflows/check.yml`、[README](README.md) の表も直す。
 
-OS ごとにツールが違うため、同じ役割の実装が複数ある (キーリマップ、WM のキーバインド、Matugen の適用スクリプト)。一覧は `git grep 'SYNC-PAIR:' modules` で確認できる。
+## 対になる実装 (`SYNC-PAIR`)
 
-**片方を直したら、対になる実装も確認する。** 忘れないように、該当ファイルの先頭 (シバンがあればその次) に次のコメントを置く。
+キーリマップ、ウィンドウ操作のキー、Matugen の適用スクリプトは、OS ごとに別の実装がある。**片方を直したら、もう片方も確認する。** どの OS でも、同じ操作は同じキーにする。
+
+対になるファイルの先頭 (シバンがあればその次) に、相手のパスを書く。
 
 ```text
 # SYNC-PAIR: <相手のパス>, <相手のパス>
 ```
 
-- コメント記号はそのファイルの言語に合わせる (`#`、`;;`、`;`、`--`、`/* ... */`)。
-- パスはリポジトリのルートからの相対パス。相手が複数なら `,` で区切る。
-- **相互に書く。** A が B を指すなら、B も A を指す。片方向だと `just check-sync` がエラーにする。
-- WM のキーバインドは、どの OS でも同じ操作が同じキーになるように揃える。
-- ファイルを移動・改名・削除したら、相手側のコメントも直す。
-- 片方だけ直すのが正しい場合 (OS 固有の事情など) は、理由をコミットメッセージに書く。CI は PR で、対になる実装を触っていない変更を警告する (失敗にはしない)。
+- リポジトリのルートからのパスを書き、**互いに指し合う**。`just lint` が検査する。
+- 片方だけ直すのが正しいときは、理由をコミットメッセージに書く。片方だけの変更は、CI が警告する。
+- 一覧は `git grep 'SYNC-PAIR:' modules` で見られる。
 
-## 5. 変更の手順
+## 文書の書き方
 
-1. ブランチを切る (`main` に直接コミットしない)。
-2. 編集する。**新しいファイルは `git add` する** (flake は git が追跡するファイルしか評価しない)。
-3. `just fmt` で整形する。
-4. 検査する。**終了コードで成否を確認する** (出力を grep や tail で絞って判断しない)。
-   - `just lint` — リンク切れ、`SYNC-PAIR` の整合性、シェルスクリプトなど
-   - `just check` — 全構成の評価
-   - 影響するホストのビルド: `nix build .#darwinConfigurations.mac.system --no-link` / `nix build .#nixosConfigurations.nixos.config.system.build.toplevel --no-link` / `nix build '.#homeConfigurations."wsl".activationPackage' --no-link`
-5. 対になる実装を触ったか確認する: `just check-sync-changed main` (警告が出たら、相手も直すか、理由を残す)。
-6. コミットする。形式は `type(scope): 説明` (gitmoji は hook が自動で付けるので、手動で絵文字を付けない)。
-7. `switch` (`just switch`) は、実機で人が実行する。反映後に必要な手動の許可がないか、[docs/setup-mac.md](docs/setup-mac.md) などを確認する。
+書くのは、**コードを読んでも分からないこと**だけにする。
 
-## 6. 追加・削除・改名したときに更新する場所
-
-| 変更 | 更新するもの |
+| 書く | 書かない |
 | :--- | :--- |
-| ホストの追加・削除 | `flake.nix`、`justfile` (`switch` のホスト判定)、`.github/workflows/check.yml`、`hosts/<ホスト>/README.md`、[README](README.md) の「対応表」、`docs/setup-*.md` |
-| ツールの追加・削除 | そのツールの `README.md`、使うホストの `imports`、[README](README.md) の「対応表」 |
-| 対になる実装の追加・削除 | 該当ファイルすべての `SYNC-PAIR` |
-| AI スキルの追加・削除 | 本体を `agent-skills` リポジトリに置き、`modules/ai/agent-skills/catalog.json` に登録して `just skills-sync-readme` ([手順](modules/ai/agent-skills/README.md#スキルを足す選ぶ)) |
-| ファイル・フォルダの移動 | 他のファイルからのリンクとコメント (`git grep -n <旧パス>` で確認)、`SYNC-PAIR` |
+| 使い方 (キー、コマンド) | 設定値やファイルの一覧の書き写し |
+| 自動化できない手作業 | 使っているモジュールの一覧 (`imports` を見れば分かる) |
+| はまりやすい点と、その回避方法 | 過去の経緯や、直し終えた不具合 (Git の履歴に残る) |
+| その設計にした理由 | ほかの文書と同じ説明 (リンクにする) |
 
-## 7. 検査コマンド
+- 最初の1〜2文で、何のための設定かを書く。
+- 句読点は「、。」を使う。
+- リポジトリ内のパスは、ルートからの正しいパスで書く。`just lint` が、リンク、見出し、パスの実在と、README からたどれない文書を検査する。
+- 作業中のメモや報告は、Issue か PR に書く。
 
-| コマンド | 内容 |
-| :--- | :--- |
-| `just lint` | リンク切れ・`SYNC-PAIR`・シェルスクリプト・starship の同期 (CI と同等) |
-| `just check-links` | 全 `*.md` の相対リンクが実在するか |
-| `just check-sync` | `SYNC-PAIR` の参照先が実在し、相互参照になっているか |
-| `just check-sync-changed [比較元]` | 変更したファイルの対になる実装が、同じ変更に含まれているか (警告のみ) |
-| `just skills-check` | AI スキルの台帳の検査 (`just lint` に含まれる)。本体の検査は `agent-skills` 側の `just check` |
-| `just check` | 全構成の評価 (`nix flake check`) |
-| `just fmt` | Nix コードの整形 |
+## やってはいけないこと
 
-## 8. やってはいけないこと
-
-- `~/.zshrc` などの設定ファイルを直接編集する (正本はこのリポジトリ)。
-- 秘密情報 (API キー、認証情報) をコミットする。
-- 自動生成のファイル (`hardware-configuration.nix`、`flake.lock` の手書き) を手で直す。
-- 確認なしに `main` へマージ・`push`・`switch` する (AI エージェントは、ユーザーの指示があるまで実行しない)。
-- シェルで `cp` / `rm` を使うとき、対話式のエイリアスで止まらないよう注意する (`command cp -f` など)。消す前に、対象を確認する。
+- `~/.zshrc` など、配置された設定ファイルを直接編集する。
+- API キーなどの秘密情報をコミットする。
+- `flake.lock` と `hardware-configuration.nix` を手で書き換える。
+- AI エージェントが、ユーザーの指示なしに `switch`、`push`、`main` へのマージを行う。
